@@ -1,0 +1,20 @@
+Eligibility check run on 2026-11-29 13:49
+SPDX licence list version 4103e93 (154 OSI-approved licences)
+Repositories checked in shuffled order: 369 (ranks 1 to 369)
+Included: 220 (study 200, development 20); 6 renamed since the SEART export (current names used)
+Excluded: 149
+    README has no code block: 53
+    licence not identified by GitHub: 38
+    README not in English: 22
+    README not Markdown: 15
+    archived: 11
+    not available on GitHub: 2
+    main language now Rust: 2
+    main language now HTML: 2
+    fork: 1
+    main language now Haxe: 1
+    README not in root: 1
+    main language now Go: 1
+Study set by language: {'JavaScript': 40, 'Python': 79, 'TypeScript': 81}
+Study set by licence: {'MIT': 108, 'Apache-2.0': 39, 'AGPL-3.0': 19, 'GPL-3.0': 14, 'BSD-3-Clause': 10, 'BSD-2-Clause': 4, 'ISC': 3, 'MIT-0': 1, 'MPL-2.0': 1, 'GPL-2.0': 1}
+FINAL: final_sample.csv holds the 200 study and 20 development repositories.

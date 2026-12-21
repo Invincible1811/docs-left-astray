@@ -1,0 +1,23 @@
+group,claim_type,pool,drawn
+both,all,56,56
+proposed only,1,35,2
+proposed only,2,16,1
+proposed only,3,37,2
+proposed only,4,31,2
+proposed only,5,7,1
+proposed only,6,25,2
+proposed only,7,195,12
+DOCER-only claim,1,11,1
+DOCER-only claim,2,11,1
+DOCER-only claim,3,78,5
+DOCER-only claim,4,55,3
+DOCER-only claim,6,11,1
+DOCER-only claim,7,2,0
+DOCER-only item,all,1314,11
+neither,1,1087,6
+neither,2,1239,6
+neither,3,2211,12
+neither,4,714,4
+neither,5,40,0
+neither,6,183,1
+neither,7,3971,21

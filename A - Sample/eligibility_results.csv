@@ -1,0 +1,370 @@
+rank,name,language_seart,current_name,language_now,licence_spdx,archived,readme,code_blocks,english,checked_at,status,reason
+1,googleworkspace/apps-script-samples,JavaScript,googleworkspace/apps-script-samples,JavaScript,Apache-2.0,False,README.md,2,Latin letters 100%; English words 17.7% of 277; English 49 vs other languages 1,2026-11-29T18:43:00+00:00,eligible,
+2,codeforequity-at/botium-speech-processing,JavaScript,codeforequity-at/botium-speech-processing,JavaScript,MIT,False,README.md,5,Latin letters 100%; English words 25.1% of 1211; English 304 vs other languages 4,2026-11-29T18:43:01+00:00,eligible,
+3,dracula/visual-studio-code,JavaScript,dracula/visual-studio-code,JavaScript,MIT,False,README.md,0,,2026-11-29T18:43:01+00:00,ineligible,README has no code block
+4,emdgroup/baybe,Python,emdgroup/baybe,Python,Apache-2.0,False,README.md,20,Latin letters 100%; English words 26.9% of 1537; English 414 vs other languages 2,2026-11-29T18:43:02+00:00,eligible,
+5,dwebagents/AgentPipe,Python,dwebagents/AgentPipe,Python,MIT,False,README.md,3,Latin letters 100%; English words 20.8% of 192; English 40 vs other languages 0,2026-11-29T18:43:03+00:00,eligible,
+6,microsoft/accessibility-insights-web,TypeScript,microsoft/accessibility-insights-web,TypeScript,MIT,False,README.md,0,,2026-11-29T18:43:03+00:00,ineligible,README has no code block
+7,rodert/javapub,TypeScript,Rodert/JavaPub,TypeScript,MIT,False,README.md,0,,2026-11-29T18:43:04+00:00,ineligible,README has no code block
+8,microsoft/quicksand,Python,microsoft/quicksand,Python,MIT,False,README.md,12,Latin letters 100%; English words 17.5% of 481; English 84 vs other languages 2,2026-11-29T18:43:05+00:00,eligible,
+9,mohshomis/modo,TypeScript,mohshomis/modo,TypeScript,Apache-2.0,False,README.md,6,Latin letters 100%; English words 15.3% of 972; English 149 vs other languages 6,2026-11-29T18:43:05+00:00,eligible,
+10,MarketSquare/SSHLibrary,Python,MarketSquare/SSHLibrary,Python,Apache-2.0,False,README.rst,,,2026-11-29T18:43:06+00:00,ineligible,README not Markdown (README.rst)
+11,oculus42/short-uuid,JavaScript,oculus42/short-uuid,JavaScript,MIT,False,README.md,8,Latin letters 100%; English words 25.9% of 243; English 63 vs other languages 0,2026-11-29T18:43:06+00:00,eligible,
+12,guaguastandup/zotero-pdf2zh,Python,guaguastandup/zotero-pdf2zh,Python,AGPL-3.0,False,README.md,23,Latin letters 28%; English words 4.0% of 445; English 18 vs other languages 0,2026-11-29T18:43:07+00:00,ineligible,README not in English
+13,openai/parameter-golf,Python,openai/parameter-golf,Python,MIT,False,README.md,6,Latin letters 100%; English words 19.3% of 3717; English 719 vs other languages 2,2026-11-29T18:43:07+00:00,eligible,
+14,nitrino/easysubs,TypeScript,Nitrino/easysubs,TypeScript,MIT,False,README.md,0,,2026-11-29T18:43:08+00:00,ineligible,README has no code block
+15,zenstory-ai/zenstory,Python,zenstory-ai/zenstory,Python,AGPL-3.0,False,README.md,5,Latin letters 24%; English words 0.7% of 147; English 1 vs other languages 1,2026-11-29T18:43:09+00:00,ineligible,README not in English
+16,bholmesdev/hubble.md,TypeScript,bholmesdev/hubble.md,TypeScript,MIT,False,README.md,3,Latin letters 100%; English words 24.9% of 422; English 105 vs other languages 2,2026-11-29T18:43:09+00:00,eligible,
+17,NVIDIA/skills,Python,NVIDIA/skills,Python,Apache-2.0,False,README.md,12,Latin letters 100%; English words 18.5% of 4139; English 765 vs other languages 3,2026-11-29T18:43:10+00:00,eligible,
+18,facebookresearch/multimodal,Python,facebookresearch/multimodal,Python,BSD-3-Clause,False,README.md,6,Latin letters 100%; English words 20.3% of 513; English 104 vs other languages 0,2026-11-29T18:43:11+00:00,eligible,
+19,rello/audioplayer,JavaScript,Rello/audioplayer,JavaScript,AGPL-3.0,False,README.md,0,,2026-11-29T18:43:11+00:00,ineligible,README has no code block
+20,abdessamadbettal/Falah,TypeScript,abdessamadbettal/Falah,TypeScript,MIT,False,README.md,2,Latin letters 100%; English words 24.0% of 1645; English 395 vs other languages 13,2026-11-29T18:43:12+00:00,eligible,
+21,Hommy-master/capcut-mate,Python,Hommy-master/capcut-mate,Python,Apache-2.0,False,README.md,10,Latin letters 100%; English words 12.1% of 1119; English 135 vs other languages 1,2026-11-29T18:43:12+00:00,eligible,
+22,melizeche/ayudapy,JavaScript,melizeche/ayudapy,JavaScript,AGPL-3.0,False,README.md,5,Latin letters 100%; English words 19.0% of 252; English 48 vs other languages 1,2026-11-29T18:43:12+00:00,eligible,
+23,api-platform/api-doc-parser,TypeScript,api-platform/api-doc-parser,TypeScript,MIT,False,README.md,23,Latin letters 100%; English words 20.6% of 617; English 127 vs other languages 2,2026-11-29T18:43:13+00:00,eligible,
+24,Epodonios/v2ray-configs,Python,,,,,,,,2026-11-29T18:43:13+00:00,ineligible,not available on GitHub (HTTP 404)
+25,andreaferrante/orderflow,Python,AndreaFerrante/Orderflow,Python,MIT,False,README.md,3,Latin letters 100%; English words 25.6% of 1015; English 260 vs other languages 0,2026-11-29T18:43:14+00:00,eligible,
+26,deepnotesapp/deepnotes,TypeScript,DeepNotesApp/DeepNotes,TypeScript,AGPL-3.0,False,README.md,1,Latin letters 100%; English words 26.5% of 211; English 56 vs other languages 0,2026-11-29T18:43:14+00:00,eligible,
+27,fgnass/domino,JavaScript,fgnass/domino,JavaScript,BSD-2-Clause,False,README.md,4,Latin letters 100%; English words 28.8% of 489; English 141 vs other languages 2,2026-11-29T18:43:15+00:00,eligible,
+28,left-on-read/leftonread,TypeScript,Left-on-Read/leftonread,TypeScript,NOASSERTION,False,README.md,,,2026-11-29T18:43:15+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+29,Renaissance-Mind/DrawAI,Python,Renaissance-Mind/DrawAI,Python,Apache-2.0,False,README.md,10,Latin letters 39%; English words 2.6% of 115; English 3 vs other languages 0,2026-11-29T18:43:16+00:00,ineligible,README not in English
+30,devmount/third-stats,JavaScript,devmount/third-stats,JavaScript,MIT,False,README.md,0,,2026-11-29T18:43:16+00:00,ineligible,README has no code block
+31,aiverify-foundation/moonshot,Python,aiverify-foundation/moonshot,Python,Apache-2.0,False,README.md,6,Latin letters 100%; English words 21.6% of 745; English 161 vs other languages 0,2026-11-29T18:43:17+00:00,eligible,
+32,kklimuk/docx-cli,TypeScript,kklimuk/docx-cli,TypeScript,MIT,False,README.md,7,Latin letters 100%; English words 25.0% of 1751; English 438 vs other languages 2,2026-11-29T18:43:17+00:00,eligible,
+33,glittercowboy/get-shit-done,JavaScript,gsd-build/get-shit-done,JavaScript,MIT,True,README.md,,,2026-11-29T18:43:18+00:00,ineligible,archived
+34,tetherto/qvac,TypeScript,tetherto/qvac,TypeScript,Apache-2.0,False,README.md,15,Latin letters 100%; English words 21.3% of 1307; English 278 vs other languages 0,2026-11-29T18:43:18+00:00,eligible,
+35,biomedicalmachinelearning/stlearn,Python,BiomedicalMachineLearning/stLearn,Python,NOASSERTION,False,README.md,,,2026-11-29T18:43:19+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+36,anza-xyz/wallet-standard,TypeScript,anza-xyz/wallet-standard,TypeScript,Apache-2.0,False,README.md,5,Latin letters 100%; English words 32.7% of 217; English 71 vs other languages 1,2026-11-29T18:43:20+00:00,eligible,
+37,Gerome-Elassaad/CodingIT,TypeScript,Gerome-Elassaad/CodingIT,TypeScript,Apache-2.0,False,README.md,14,Latin letters 100%; English words 22.5% of 417; English 94 vs other languages 0,2026-11-29T18:43:20+00:00,eligible,
+38,srdjan/react-multistep,TypeScript,srdjan/react-multistep,TypeScript,MIT,False,README.md,20,Latin letters 100%; English words 27.4% of 2467; English 675 vs other languages 1,2026-11-29T18:43:21+00:00,eligible,
+39,aws-samples/sample-OpenClaw-on-AWS-with-Bedrock,Python,aws-samples/sample-OpenClaw-on-AWS-with-Bedrock,Python,MIT-0,False,README.md,7,Latin letters 100%; English words 9.4% of 2358; English 222 vs other languages 4,2026-11-29T18:43:21+00:00,eligible,
+40,github/paste-markdown,JavaScript,github/paste-markdown,JavaScript,MIT,False,README.md,6,Latin letters 100%; English words 21.0% of 200; English 42 vs other languages 1,2026-11-29T18:43:22+00:00,eligible,
+41,hydra-synth/hydra-synth,JavaScript,hydra-synth/hydra-synth,JavaScript,AGPL-3.0,False,README.md,15,Latin letters 100%; English words 32.3% of 452; English 146 vs other languages 0,2026-11-29T18:43:23+00:00,eligible,
+42,pmndrs/math,TypeScript,pmndrs/math,TypeScript,MIT,False,README.md,3,Latin letters 100%; English words 22.5% of 258; English 58 vs other languages 0,2026-11-29T18:43:23+00:00,eligible,
+43,element-hq/element-call,TypeScript,element-hq/element-call,TypeScript,AGPL-3.0,False,README.md,14,Latin letters 100%; English words 28.2% of 2002; English 565 vs other languages 0,2026-11-29T18:43:24+00:00,eligible,
+44,nunchaku-tech/ComfyUI-nunchaku,Python,nunchux-ai/ComfyUI-nunchaku,Python,Apache-2.0,False,README.md,0,,2026-11-29T18:43:24+00:00,ineligible,README has no code block
+45,enterprisedb/barman,Python,EnterpriseDB/barman,Python,GPL-3.0,False,README.rst,,,2026-11-29T18:43:25+00:00,ineligible,README not Markdown (README.rst)
+46,fastrepl/hyprnote,TypeScript,fastrepl/anarlog,Rust,MIT,False,README.md,,,2026-11-29T18:43:26+00:00,ineligible,main language now Rust
+47,jon-brandy/hackthebox,Python,jon-brandy/hackthebox,Python,AGPL-3.0,False,README.md,0,,2026-11-29T18:43:26+00:00,ineligible,README has no code block
+48,contentful/contentful-export,JavaScript,contentful/contentful-export,JavaScript,MIT,False,README.md,14,Latin letters 100%; English words 26.4% of 1631; English 430 vs other languages 3,2026-11-29T18:43:27+00:00,eligible,
+49,wakatime/wakaq,Python,wakatime/wakaq,Python,BSD-3-Clause,False,README.md,5,Latin letters 100%; English words 16.6% of 693; English 115 vs other languages 13,2026-11-29T18:43:27+00:00,eligible,
+50,adh319/lunox,JavaScript,adh319/Lunox,JavaScript,MIT,False,README.md,13,Latin letters 100%; English words 14.4% of 713; English 103 vs other languages 1,2026-11-29T18:43:28+00:00,eligible,
+51,RavelloH/EverydayNews,TypeScript,RavelloH/EverydayNews,TypeScript,MIT,False,README.md,7,Latin letters 47%; English words 0.0% of 45; English 0 vs other languages 0,2026-11-29T18:43:29+00:00,ineligible,README not in English
+52,jc2k/pytest-docker-tools,Python,Jc2k/pytest-docker-tools,Python,Apache-2.0,False,README.md,47,Latin letters 100%; English words 8.8% of 250; English 22 vs other languages 0,2026-11-29T18:43:29+00:00,eligible,
+53,getzep/zep,Python,getzep/zep,Python,Apache-2.0,False,README.md,0,,2026-11-29T18:43:30+00:00,ineligible,README has no code block
+54,danvk/dygraphs,JavaScript,danvk/dygraphs,JavaScript,NOASSERTION,False,README.md,,,2026-11-29T18:43:30+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+55,plastex/plastex,Python,plastex/plastex,Python,NOASSERTION,False,README.md,,,2026-11-29T18:43:31+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+56,funmaker/hybooru,TypeScript,funmaker/Hybooru,TypeScript,MIT,False,README.md,7,Latin letters 100%; English words 28.7% of 1951; English 559 vs other languages 0,2026-11-29T18:43:31+00:00,eligible,
+57,googlecloudplatform/dialogflow-integrations,JavaScript,GoogleCloudPlatform/dialogflow-integrations,JavaScript,Apache-2.0,False,README.md,3,Latin letters 100%; English words 31.5% of 750; English 236 vs other languages 2,2026-11-29T18:43:32+00:00,eligible,
+58,marp-team/marpit,JavaScript,marp-team/marpit,JavaScript,MIT,False,README.md,1,Latin letters 100%; English words 25.9% of 347; English 90 vs other languages 1,2026-11-29T18:43:32+00:00,eligible,
+59,netboxlabs/netbox-mcp-server,Python,netboxlabs/netbox-mcp-server,Python,Apache-2.0,False,README.md,22,Latin letters 100%; English words 26.1% of 1201; English 314 vs other languages 0,2026-11-29T18:43:33+00:00,eligible,
+60,musikanimal/pageviews,JavaScript,MusikAnimal/pageviews,JavaScript,MIT,True,README.md,,,2026-11-29T18:43:33+00:00,ineligible,archived
+61,authlib/authlib,Python,authlib/authlib,Python,BSD-3-Clause,False,README.md,1,Latin letters 100%; English words 13.8% of 479; English 66 vs other languages 2,2026-11-29T18:43:34+00:00,eligible,
+62,chiyuki0325/hexo-theme-stellaris,JavaScript,chiyuki0325/hexo-theme-stellaris,JavaScript,MIT,False,README.md,6,Latin letters 33%; English words 0.0% of 37; English 0 vs other languages 0,2026-11-29T18:43:34+00:00,ineligible,README not in English
+63,mifi/reactive-video,TypeScript,mifi/reactive-video,TypeScript,GPL-3.0,False,README.md,23,Latin letters 100%; English words 27.5% of 1302; English 358 vs other languages 1,2026-11-29T18:43:35+00:00,eligible,
+64,endbug/version-check,TypeScript,EndBug/version-check,TypeScript,MIT,False,README.md,3,Latin letters 100%; English words 33.3% of 592; English 197 vs other languages 3,2026-11-29T18:43:35+00:00,eligible,
+65,tt-a1i/archify,JavaScript,tt-a1i/archify,JavaScript,Apache-2.0,False,README.md,16,Latin letters 100%; English words 20.9% of 3849; English 804 vs other languages 3,2026-11-29T18:43:36+00:00,eligible,
+66,syoius/MaaYuan,Python,syoius/MaaYuan,HTML,MIT,False,README.md,,,2026-11-29T18:43:36+00:00,ineligible,main language now HTML
+67,rapidsai/node,TypeScript,rapidsai/node,TypeScript,Apache-2.0,False,README.md,0,,2026-11-29T18:43:37+00:00,ineligible,README has no code block
+68,wagtail/wagtail-autocomplete,Python,wagtail/wagtail-autocomplete,Python,BSD-3-Clause,False,README.rst,,,2026-11-29T18:43:38+00:00,ineligible,README not Markdown (README.rst)
+69,tensorflow/tfjs-models,TypeScript,tensorflow/tfjs-models,TypeScript,Apache-2.0,False,README.md,0,,2026-11-29T18:43:38+00:00,ineligible,README has no code block
+70,shashwatak/satellite-js,TypeScript,shashwatak/satellite-js,TypeScript,MIT,False,README.md,2,Latin letters 100%; English words 23.5% of 366; English 86 vs other languages 4,2026-11-29T18:43:39+00:00,eligible,
+71,haidra-org/ai-horde-worker,Python,Haidra-Org/AI-Horde-Worker,Python,AGPL-3.0,False,README.md,2,Latin letters 100%; English words 33.3% of 1521; English 507 vs other languages 5,2026-11-29T18:43:39+00:00,eligible,
+72,eval-sys/mcpmark,Python,eval-sys/mcpmark,Python,Apache-2.0,False,README.md,10,Latin letters 100%; English words 21.1% of 965; English 204 vs other languages 0,2026-11-29T18:43:40+00:00,eligible,
+73,Nic13Gamer/better-upload,TypeScript,Nic13Gamer/better-upload,TypeScript,MIT,False,README.md,0,,2026-11-29T18:43:40+00:00,ineligible,README has no code block
+74,intel/intel-ai-builder,JavaScript,intel/intel-ai-builder,JavaScript,NOASSERTION,False,README.md,,,2026-11-29T18:43:41+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+75,google-ai-edge/litert-samples,Python,google-ai-edge/litert-samples,Python,Apache-2.0,False,README.md,3,Latin letters 100%; English words 12.9% of 2308; English 297 vs other languages 0,2026-11-29T18:43:42+00:00,eligible,
+76,babel/babel,TypeScript,babel/babel,TypeScript,MIT,False,README.md,2,Latin letters 100%; English words 24.7% of 372; English 92 vs other languages 1,2026-11-29T18:43:42+00:00,eligible,
+77,moleculerjs/moleculer-db,JavaScript,moleculerjs/moleculer-db,JavaScript,MIT,False,README.md,6,Latin letters 100%; English words 14.2% of 106; English 15 vs other languages 1,2026-11-29T18:43:43+00:00,eligible,
+78,kaibush/grok-register,Python,kaibush/grok-register,Python,MIT,False,README.md,26,Latin letters 39%; English words 0.0% of 220; English 0 vs other languages 6,2026-11-29T18:43:43+00:00,ineligible,README not in English
+79,75lb/command-line-usage,JavaScript,75lb/command-line-usage,JavaScript,MIT,False,README.md,1,Latin letters 100%; English words 22.4% of 322; English 72 vs other languages 0,2026-11-29T18:43:43+00:00,eligible,
+80,ugurkocde/IntuneGet,TypeScript,ugurkocde/IntuneGet,TypeScript,NOASSERTION,False,README.md,,,2026-11-29T18:43:44+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+81,rsi-gear/gear,TypeScript,rsi-gear/gear,TypeScript,MIT,False,README.md,6,Latin letters 100%; English words 21.3% of 1267; English 270 vs other languages 2,2026-11-29T18:43:44+00:00,eligible,
+82,tfukaza/harvest,Python,tfukaza/harvest,Python,MIT,True,README.md,,,2026-11-29T18:43:45+00:00,ineligible,archived
+83,octonezd/oldlander,TypeScript,OctoNezd/oldlander,TypeScript,MIT,False,README.md,0,,2026-11-29T18:43:45+00:00,ineligible,README has no code block
+84,vuetifyjs/vuetify-loader,TypeScript,vuetifyjs/vuetify-loader,TypeScript,MIT,False,README.md,0,,2026-11-29T18:43:46+00:00,ineligible,README has no code block
+85,rivet-dev/agents,TypeScript,rivet-dev/agents,TypeScript,Apache-2.0,False,README.md,0,,2026-11-29T18:43:46+00:00,ineligible,README has no code block
+86,mweinbach/agent-coworker,TypeScript,mweinbach/agent-coworker,Rust,NOASSERTION,False,README.md,,,2026-11-29T18:43:47+00:00,ineligible,main language now Rust
+87,databricks/app-templates,TypeScript,databricks/app-templates,TypeScript,NOASSERTION,False,README.md,,,2026-11-29T18:43:47+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+88,flexxui/pscript,Python,flexxui/pscript,Python,BSD-2-Clause,False,README.md,3,Latin letters 100%; English words 25.3% of 158; English 40 vs other languages 0,2026-11-29T18:43:48+00:00,eligible,
+89,stripe/stripe-node,TypeScript,stripe/stripe-node,TypeScript,MIT,False,README.md,42,Latin letters 100%; English words 31.0% of 2138; English 662 vs other languages 2,2026-11-29T18:43:49+00:00,eligible,
+90,1wheel/roadtolarissa,JavaScript,1wheel/roadtolarissa,JavaScript,MIT,False,README.md,1,Latin letters 100%; English words 17.4% of 23; English 4 vs other languages 1,2026-11-29T18:43:49+00:00,eligible,
+91,undertheseanlp/underthesea,Python,undertheseanlp/underthesea,Python,Apache-2.0,False,README.md,14,Latin letters 100%; English words 16.2% of 321; English 52 vs other languages 0,2026-11-29T18:43:50+00:00,eligible,
+92,vuepress-theme-hope/vuepress-theme-hope,TypeScript,vuepress-theme-hope/vuepress-theme-hope,TypeScript,MIT,False,README.md,0,,2026-11-29T18:43:50+00:00,ineligible,README has no code block
+93,magestudio/mage,JavaScript,MageStudio/Mage,JavaScript,NOASSERTION,False,README.md,,,2026-11-29T18:43:51+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+94,gholtzap/lintapple,TypeScript,gholtzap/lintapple,TypeScript,MIT,False,README.md,20,Latin letters 100%; English words 25.8% of 2829; English 730 vs other languages 1,2026-11-29T18:43:51+00:00,eligible,
+95,EmpiricaAI/empirica,Python,EmpiricaAI/empirica,Python,MIT,False,README.md,16,Latin letters 100%; English words 23.3% of 3738; English 870 vs other languages 10,2026-11-29T18:43:52+00:00,eligible,
+96,psteinroe/supabase-cache-helpers,TypeScript,psteinroe/supabase-cache-helpers,TypeScript,MIT,False,README.md,0,,2026-11-29T18:43:52+00:00,ineligible,README has no code block
+97,naturalnode/natural,JavaScript,NaturalNode/natural,JavaScript,MIT,False,README.md,0,,2026-11-29T18:43:53+00:00,ineligible,README has no code block
+98,reblws/tab-search,JavaScript,reblws/tab-search,JavaScript,MIT,False,README.md,4,Latin letters 100%; English words 20.4% of 343; English 70 vs other languages 1,2026-11-29T18:43:54+00:00,eligible,
+99,django-haystack/celery-haystack,Python,django-haystack/celery-haystack,Python,BSD-3-Clause,False,README.rst,,,2026-11-29T18:43:54+00:00,ineligible,README not Markdown (README.rst)
+100,pipecat-ai/pipecat,Python,pipecat-ai/pipecat,Python,BSD-2-Clause,False,README.md,11,Latin letters 100%; English words 19.7% of 1174; English 231 vs other languages 0,2026-11-29T18:43:55+00:00,eligible,
+101,marilari88/zod-playground,TypeScript,marilari88/zod-playground,TypeScript,MIT,False,README.md,2,Latin letters 100%; English words 29.7% of 266; English 79 vs other languages 1,2026-11-29T18:43:55+00:00,eligible,
+102,testdouble/testdouble.js,JavaScript,testdouble/testdouble.js,JavaScript,MIT,False,README.md,24,Latin letters 100%; English words 30.7% of 2765; English 848 vs other languages 6,2026-11-29T18:43:56+00:00,eligible,
+103,ChristianLempa/boilerplates,Python,ChristianLempa/boilerplates,Python,MIT,False,README.md,5,Latin letters 100%; English words 24.5% of 420; English 103 vs other languages 1,2026-11-29T18:43:56+00:00,eligible,
+104,karimz1/imgcompress,TypeScript,karimz1/imgcompress,TypeScript,GPL-3.0,False,ReadMe.md,1,Latin letters 100%; English words 21.6% of 1758; English 380 vs other languages 1,2026-11-29T18:43:57+00:00,eligible,
+105,mbarkhau/bumpver,Python,mbarkhau/bumpver,Python,MIT,False,README.md,54,Latin letters 100%; English words 31.5% of 2721; English 857 vs other languages 2,2026-11-29T18:43:57+00:00,eligible,
+106,jpush/jpush-phonegap-plugin,JavaScript,jpush/jpush-phonegap-plugin,JavaScript,MIT,False,README.md,10,Latin letters 49%; English words 2.0% of 197; English 4 vs other languages 1,2026-11-29T18:43:58+00:00,ineligible,README not in English
+107,webpack/stylelint-webpack-plugin,JavaScript,webpack/stylelint-webpack-plugin,JavaScript,MIT,True,README.md,,,2026-11-29T18:43:58+00:00,ineligible,archived
+108,jtpereyda/boofuzz,Python,jtpereyda/boofuzz,Python,GPL-2.0,False,README.rst,,,2026-11-29T18:43:59+00:00,ineligible,README not Markdown (README.rst)
+109,nagisanzenin/engram,Python,nagisanzenin/engram,Python,MIT,False,README.md,8,Latin letters 100%; English words 24.0% of 6103; English 1465 vs other languages 20,2026-11-29T18:43:59+00:00,eligible,
+110,netinvent/npbackup,Python,netinvent/npbackup,Python,GPL-3.0,False,README.md,2,Latin letters 100%; English words 22.9% of 1761; English 404 vs other languages 1,2026-11-29T18:44:00+00:00,eligible,
+111,rapi-doc/rapidoc,JavaScript,rapi-doc/RapiDoc,JavaScript,MIT,False,README.md,4,Latin letters 100%; English words 21.1% of 772; English 163 vs other languages 10,2026-11-29T18:44:00+00:00,eligible,
+112,PinelliaChill/Operant,Python,PinelliaChill/Operant,Python,NOASSERTION,False,README.md,,,2026-11-29T18:44:01+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+113,andresayac/botmesh,TypeScript,andresayac/botmesh,TypeScript,MIT,False,README.md,4,Latin letters 100%; English words 16.9% of 1087; English 184 vs other languages 2,2026-11-29T18:44:01+00:00,eligible,
+114,jkingsman/Remote-Terminal-for-MeshCore,Python,jkingsman/Remote-Terminal-for-MeshCore,Python,MIT,False,README.md,16,Latin letters 100%; English words 27.2% of 1256; English 342 vs other languages 0,2026-11-29T18:44:02+00:00,eligible,
+115,nanxiaobei/ant-plus,TypeScript,nanxiaobei/ant-plus,TypeScript,MIT,False,README.md,6,Latin letters 100%; English words 22.8% of 259; English 59 vs other languages 1,2026-11-29T18:44:03+00:00,eligible,
+116,JesusRS1/binance-trade-api,TypeScript,,,,,,,,2026-11-29T18:44:03+00:00,ineligible,not available on GitHub (HTTP 404)
+117,zappa/zappa,Python,zappa/Zappa,Python,MIT,False,README.md,119,Latin letters 100%; English words 29.1% of 8632; English 2508 vs other languages 2,2026-11-29T18:44:03+00:00,eligible,
+118,mailhexu/tb2j,Python,mailhexu/TB2J,Python,BSD-2-Clause,False,README.md,0,,2026-11-29T18:44:04+00:00,ineligible,README has no code block
+119,fraim-dev/fraim,Python,fraim-dev/fraim,Python,MIT,False,README.md,12,Latin letters 100%; English words 20.3% of 933; English 189 vs other languages 1,2026-11-29T18:44:04+00:00,eligible,
+120,bindsnet/bindsnet,Python,BindsNET/bindsnet,Python,AGPL-3.0,False,README.md,10,Latin letters 100%; English words 21.3% of 315; English 67 vs other languages 0,2026-11-29T18:44:05+00:00,eligible,
+121,greenbone/gsa,TypeScript,greenbone/gsa,TypeScript,AGPL-3.0,False,README.md,16,Latin letters 100%; English words 30.8% of 1836; English 566 vs other languages 0,2026-11-29T18:44:06+00:00,eligible,
+122,robotpy/crossenv,Python,robotpy/crossenv,Python,MIT,False,README.rst,,,2026-11-29T18:44:06+00:00,ineligible,README not Markdown (README.rst)
+123,KarlZhu-ZXC/ark-funds-monitor,TypeScript,KarlZhu-ZXC/ark-funds-monitor,TypeScript,AGPL-3.0,False,README.md,5,Latin letters 100%; English words 27.2% of 419; English 114 vs other languages 0,2026-11-29T18:44:07+00:00,eligible,
+124,readest/readest,TypeScript,readest/readest,TypeScript,AGPL-3.0,False,README.md,4,Latin letters 100%; English words 21.1% of 1431; English 302 vs other languages 8,2026-11-29T18:44:07+00:00,eligible,
+125,maproulette/maproulette-frontend,TypeScript,maproulette/maproulette-frontend,TypeScript,MIT,False,README.md,0,,2026-11-29T18:44:08+00:00,ineligible,README has no code block
+126,saltbo/zpan,TypeScript,saltbo/zpan,TypeScript,AGPL-3.0,False,README.md,2,Latin letters 100%; English words 19.3% of 1070; English 206 vs other languages 0,2026-11-29T18:44:08+00:00,eligible,
+127,archmonger/conreq,Python,Archmonger/Conreq,Python,GPL-3.0,False,README.md,0,,2026-11-29T18:44:09+00:00,ineligible,README has no code block
+128,ddh0/easy-llama,Python,ddh0/easy-llama,Python,MIT,False,README.md,14,Latin letters 100%; English words 33.0% of 560; English 185 vs other languages 1,2026-11-29T18:44:10+00:00,eligible,
+129,maxritter/qualitylayer,TypeScript,maxritter/qualitylayer,TypeScript,NOASSERTION,False,README.md,,,2026-11-29T18:44:10+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+130,rafaelmardojai/forge-sparks,TypeScript,rafaelmardojai/forge-sparks,TypeScript,MIT,False,README.md,1,Latin letters 100%; English words 31.3% of 115; English 36 vs other languages 0,2026-11-29T18:44:11+00:00,eligible,
+131,pokeapi/pokeapi,Python,PokeAPI/pokeapi,Python,BSD-3-Clause,False,README.md,18,Latin letters 100%; English words 27.2% of 959; English 261 vs other languages 0,2026-11-29T18:44:11+00:00,eligible,
+132,cyface/django-termsandconditions,Python,cyface/django-termsandconditions,Python,BSD-3-Clause,False,README.md,23,Latin letters 100%; English words 29.3% of 1083; English 317 vs other languages 0,2026-11-29T18:44:12+00:00,eligible,
+133,mikepenz/release-changelog-builder-action,TypeScript,mikepenz/release-changelog-builder-action,TypeScript,Apache-2.0,False,README.md,26,Latin letters 100%; English words 31.2% of 3963; English 1238 vs other languages 2,2026-11-29T18:44:12+00:00,eligible,
+134,erxes/erxes,TypeScript,erxes/erxes,TypeScript,NOASSERTION,False,README.md,,,2026-11-29T18:44:13+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+135,mavlink/mavlink-devguide,Python,mavlink/mavlink-devguide,Python,NOASSERTION,False,README.md,,,2026-11-29T18:44:14+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+136,rich-harris/magic-string,TypeScript,Rich-Harris/magic-string,TypeScript,MIT,False,README.md,16,Latin letters 100%; English words 30.3% of 1953; English 591 vs other languages 1,2026-11-29T18:44:14+00:00,eligible,
+137,lobehub/lobe-chat-agents,TypeScript,lobehub/lobe-chat-agents,TypeScript,MIT,False,README.md,1,Latin letters 100%; English words 19.1% of 7678; English 1465 vs other languages 3,2026-11-29T18:44:15+00:00,eligible,
+138,jmaupetit/Watson,Python,jmaupetit/Watson,Python,MIT,False,README.md,7,Latin letters 100%; English words 36.4% of 217; English 79 vs other languages 1,2026-11-29T18:44:15+00:00,eligible,
+139,enzonotario/esjs-argentina-datos,JavaScript,enzonotario/argentinadatos.com,JavaScript,MIT,False,README.md,0,,2026-11-29T18:44:16+00:00,ineligible,README has no code block
+140,AgwaB/pi-workflow,JavaScript,AgwaB/pi-workflow,JavaScript,MIT,False,README.md,14,Latin letters 100%; English words 19.9% of 1317; English 262 vs other languages 0,2026-11-29T18:44:17+00:00,eligible,
+141,tbsniller/piccap,JavaScript,TBSniller/piccap,JavaScript,MIT,False,README.md,2,Latin letters 100%; English words 27.1% of 679; English 184 vs other languages 0,2026-11-29T18:44:17+00:00,eligible,
+142,Curbob/LobsterBoard,JavaScript,Curbob/LobsterBoard,JavaScript,NOASSERTION,False,README.md,,,2026-11-29T18:44:18+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+143,bitranox/wrapt_timeout_decorator,Python,bitranox/wrapt_timeout_decorator,Python,MIT,False,README.rst,,,2026-11-29T18:44:18+00:00,ineligible,README not Markdown (README.rst)
+144,lucasrodes/whatstk,Python,lucasrodes/whatstk,Python,GPL-3.0,False,README.md,7,Latin letters 100%; English words 23.7% of 279; English 66 vs other languages 0,2026-11-29T18:44:19+00:00,eligible,
+145,gimli-org/pyGIMLi,Python,gimli-org/pyGIMLi,Python,NOASSERTION,False,README.md,,,2026-11-29T18:44:19+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+146,biobakery/metaphlan,Python,biobakery/MetaPhlAn,Python,MIT,False,README.md,1,Latin letters 100%; English words 15.1% of 285; English 43 vs other languages 0,2026-11-29T18:44:20+00:00,eligible,
+147,ga-mo/react-confirm-alert,TypeScript,GA-MO/react-confirm-alert,TypeScript,MIT,False,Readme.md,7,Latin letters 100%; English words 25.6% of 219; English 56 vs other languages 1,2026-11-29T18:44:20+00:00,eligible,
+148,orkunisitmak/banana-studio,TypeScript,orkunisitmak/banana-studio,TypeScript,MIT,False,README.md,0,,2026-11-29T18:44:21+00:00,ineligible,README has no code block
+149,andreidrang/python3-anticaptcha,Python,AndreiDrang/python3-anticaptcha,Python,MIT,False,README.md,9,Latin letters 100%; English words 15.4% of 241; English 37 vs other languages 0,2026-11-29T18:44:21+00:00,eligible,
+150,Anionex/banana-slides,Python,Anionex/banana-slides,Python,AGPL-3.0,False,README.md,20,Latin letters 37%; English words 5.4% of 405; English 22 vs other languages 3,2026-11-29T18:44:22+00:00,ineligible,README not in English
+151,AlexandrErohin/TP-Link-Archer-C6U,Python,AlexandrErohin/TP-Link-Archer-C6U,Python,GPL-3.0,False,README.md,2,Latin letters 100%; English words 12.8% of 7359; English 945 vs other languages 1,2026-11-29T18:44:22+00:00,eligible,
+152,assistant-ui/assistant-ui,TypeScript,assistant-ui/assistant-ui,TypeScript,MIT,False,README.md,3,Latin letters 100%; English words 18.4% of 348; English 64 vs other languages 1,2026-11-29T18:44:23+00:00,eligible,
+153,dimforge/rapier.js,TypeScript,dimforge/rapier.js,TypeScript,Apache-2.0,True,README.md,,,2026-11-29T18:44:23+00:00,ineligible,archived
+154,r-wasm/webr,TypeScript,r-wasm/webr,TypeScript,NOASSERTION,False,README.md,,,2026-11-29T18:44:24+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+155,github/hotkey,JavaScript,github/hotkey,JavaScript,MIT,False,README.md,11,Latin letters 100%; English words 31.8% of 635; English 202 vs other languages 1,2026-11-29T18:44:25+00:00,eligible,
+156,Kludex/python-multipart,Python,Kludex/python-multipart,Python,Apache-2.0,False,README.md,6,Latin letters 100%; English words 25.6% of 446; English 114 vs other languages 0,2026-11-29T18:44:25+00:00,eligible,
+157,duckduckgo/autoconsent,TypeScript,duckduckgo/autoconsent,TypeScript,MPL-2.0,False,readme.md,5,Latin letters 100%; English words 30.6% of 673; English 206 vs other languages 0,2026-11-29T18:44:26+00:00,eligible,
+158,kra-mo/cartridges,Python,kra-mo/cartridges,Python,GPL-3.0,True,README.md,,,2026-11-29T18:44:26+00:00,ineligible,archived
+159,csstools/cssdb,JavaScript,csstools/cssdb,JavaScript,MIT-0,False,README.md,0,,2026-11-29T18:44:27+00:00,ineligible,README has no code block
+160,pathwaycom/serviette,Python,pathwaycom/serviette,Python,MIT,False,README.md,7,Latin letters 100%; English words 23.1% of 3452; English 799 vs other languages 2,2026-11-29T18:44:28+00:00,eligible,
+161,mdbootstrap/material-design-for-bootstrap,JavaScript,mdbootstrap/material-design-for-bootstrap,JavaScript,MIT,False,README.md,0,,2026-11-29T18:44:28+00:00,ineligible,README has no code block
+162,openwisp/netjsongraph.js,JavaScript,openwisp/netjsongraph.js,JavaScript,BSD-3-Clause,False,README.md,31,Latin letters 100%; English words 31.5% of 3707; English 1168 vs other languages 0,2026-11-29T18:44:29+00:00,eligible,
+163,browserify/resolve,JavaScript,browserify/resolve,JavaScript,MIT,False,readme.markdown,8,Latin letters 100%; English words 27.9% of 1237; English 345 vs other languages 1,2026-11-29T18:44:29+00:00,eligible,
+164,hyperiongray/python-chrome-devtools-protocol,Python,HyperionGray/python-chrome-devtools-protocol,Python,MIT,False,README.md,4,Latin letters 100%; English words 20.0% of 594; English 119 vs other languages 2,2026-11-29T18:44:30+00:00,eligible,
+165,hossein-zare/react-native-dropdown-picker,JavaScript,hossein-zare/react-native-dropdown-picker,JavaScript,MIT,False,README.md,1,Latin letters 100%; English words 30.3% of 175; English 53 vs other languages 0,2026-11-29T18:44:30+00:00,eligible,
+166,H3CoF6/WeQ,TypeScript,weq-devs/WeQ,TypeScript,NOASSERTION,False,README.md,,,2026-11-29T18:44:31+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+167,grantholle/moviedb-promise,TypeScript,grantholle/moviedb-promise,TypeScript,NOASSERTION,False,README.md,,,2026-11-29T18:44:32+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+168,a2aproject/a2a-python,Python,a2aproject/a2a-python,Python,Apache-2.0,False,README.md,2,Latin letters 100%; English words 20.3% of 266; English 54 vs other languages 0,2026-11-29T18:44:32+00:00,eligible,
+169,openstack/python-swiftclient,Python,openstack/python-swiftclient,Python,Apache-2.0,False,README.rst,,,2026-11-29T18:44:33+00:00,ineligible,README not Markdown (README.rst)
+170,awdr74100/figwright,TypeScript,awdr74100/figwright,TypeScript,MIT,False,README.md,10,Latin letters 100%; English words 26.4% of 2643; English 699 vs other languages 3,2026-11-29T18:44:33+00:00,eligible,
+171,OpenMLRL/CoMLRL,Python,OpenMLRL/CoMLRL,Python,BSD-3-Clause,False,README.md,3,Latin letters 100%; English words 18.4% of 392; English 72 vs other languages 0,2026-11-29T18:44:34+00:00,eligible,
+172,ZenGuard-AI/fast-llm-security-guardrails,Python,ZenGuard-AI/fast-llm-security-guardrails,Python,MIT,False,README.md,3,Latin letters 100%; English words 23.7% of 490; English 116 vs other languages 0,2026-11-29T18:44:34+00:00,eligible,
+173,spaansba/ForesightJS,TypeScript,spaansba/ForesightJS,TypeScript,MIT,False,README.md,1,Latin letters 100%; English words 24.0% of 304; English 73 vs other languages 0,2026-11-29T18:44:35+00:00,eligible,
+174,robvanderleek/create-issue-branch,JavaScript,robvanderleek/create-issue-branch,JavaScript,ISC,False,README.md,45,Latin letters 100%; English words 34.0% of 3132; English 1066 vs other languages 2,2026-11-29T18:44:35+00:00,eligible,
+175,hsandhu/mobilecode,TypeScript,hsandhu/mobilecode,TypeScript,MIT,False,README.md,4,Latin letters 100%; English words 27.0% of 771; English 208 vs other languages 2,2026-11-29T18:44:36+00:00,eligible,
+176,banzeh/cielo,TypeScript,banzeh/cielo,TypeScript,MIT,False,README.md,27,Latin letters 100%; English words 10.9% of 541; English 59 vs other languages 72,2026-11-29T18:44:36+00:00,ineligible,README not in English
+177,stoatchat/for-legacy-web,TypeScript,stoatchat/for-legacy-web,TypeScript,AGPL-3.0,False,README.md,2,Latin letters 100%; English words 26.2% of 225; English 59 vs other languages 0,2026-11-29T18:44:37+00:00,eligible,
+178,abnamro/repository-scanner,Python,abnamro/repository-scanner,Python,MIT,False,README.md,1,Latin letters 100%; English words 21.9% of 919; English 201 vs other languages 8,2026-11-29T18:44:37+00:00,eligible,
+179,judahpaul16/gpt-home,Python,judahpaul16/gpt-home,Python,GPL-3.0,False,README.md,14,Latin letters 100%; English words 22.2% of 1033; English 229 vs other languages 5,2026-11-29T18:44:38+00:00,eligible,
+180,UNLINEARITY/Obsidian-CodeSpace,TypeScript,UNLINEARITY/Obsidian-CodeSpace,TypeScript,AGPL-3.0,False,README.md,2,Latin letters 100%; English words 19.8% of 2600; English 515 vs other languages 1,2026-11-29T18:44:38+00:00,eligible,
+181,zaczero/cbbi,Python,Zaczero/CBBI,Python,AGPL-3.0,False,README.md,5,Latin letters 100%; English words 24.9% of 334; English 83 vs other languages 0,2026-11-29T18:44:39+00:00,eligible,
+182,webstrates/webstrates,JavaScript,Webstrates/Webstrates,JavaScript,NOASSERTION,False,README.md,,,2026-11-29T18:44:39+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+183,juanfranblanco/vscode-solidity,TypeScript,juanfranblanco/vscode-solidity,TypeScript,MIT,False,README.md,15,Latin letters 100%; English words 30.8% of 2771; English 853 vs other languages 0,2026-11-29T18:44:40+00:00,eligible,
+184,mblayman/homeschool,Python,mblayman/homeschool,Python,MIT,False,README.md,8,Latin letters 100%; English words 15.4% of 840; English 129 vs other languages 1,2026-11-29T18:44:40+00:00,eligible,
+185,stoqey/ibkr,TypeScript,stoqey/ibkr,TypeScript,MIT,False,README.md,19,Latin letters 100%; English words 22.5% of 574; English 129 vs other languages 0,2026-11-29T18:44:41+00:00,eligible,
+186,sierrasoftworks/iridium,TypeScript,SierraSoftworks/Iridium,TypeScript,NOASSERTION,True,README.md,,,2026-11-29T18:44:42+00:00,ineligible,archived
+187,stefanw/bibbot,TypeScript,stefanw/bibbot,TypeScript,GPL-3.0,False,README.md,3,Latin letters 100%; English words 33.3% of 189; English 63 vs other languages 0,2026-11-29T18:44:42+00:00,eligible,
+188,runonflux/flux,JavaScript,RunOnFlux/flux,JavaScript,AGPL-3.0,False,README.md,18,Latin letters 100%; English words 22.8% of 435; English 99 vs other languages 0,2026-11-29T18:44:42+00:00,eligible,
+189,marcoroth/stimulus-lsp,TypeScript,marcoroth/stimulus-lsp,TypeScript,MIT,False,README.md,1,Latin letters 100%; English words 24.0% of 313; English 75 vs other languages 0,2026-11-29T18:44:43+00:00,eligible,
+190,mozilla/firefox-mcp,TypeScript,mozilla/firefox-mcp,TypeScript,NOASSERTION,False,README.md,,,2026-11-29T18:44:43+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+191,pymc-labs/causalpy,Python,pymc-labs/CausalPy,Python,Apache-2.0,False,README.md,5,Latin letters 100%; English words 22.0% of 905; English 199 vs other languages 0,2026-11-29T18:44:44+00:00,eligible,
+192,shopify/web-configs,JavaScript,Shopify/web-configs,JavaScript,MIT,False,README.md,1,Latin letters 100%; English words 27.2% of 393; English 107 vs other languages 1,2026-11-29T18:44:45+00:00,eligible,
+193,kantord/SeaGOAT,Python,kantord/SeaGOAT,Python,MIT,False,README.md,12,Latin letters 100%; English words 33.1% of 1293; English 428 vs other languages 0,2026-11-29T18:44:45+00:00,eligible,
+194,pyapp-kit/superqt,Python,pyapp-kit/superqt,Python,BSD-3-Clause,False,README.md,0,,2026-11-29T18:44:46+00:00,ineligible,README has no code block
+195,HKUDS/DeepCode,Python,HKUDS/DeepCode,Python,MIT,False,README.md,6,Latin letters 100%; English words 21.4% of 2443; English 524 vs other languages 3,2026-11-29T18:44:46+00:00,eligible,
+196,phil294/GitLG,JavaScript,phil294/GitLG,JavaScript,MIT,False,README.md,3,Latin letters 100%; English words 27.7% of 997; English 276 vs other languages 3,2026-11-29T18:44:47+00:00,eligible,
+197,django-commons/django-polymorphic,Python,django-commons/django-polymorphic,Python,NOASSERTION,False,README.md,,,2026-11-29T18:44:48+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+198,pappasam/jedi-language-server,Python,pappasam/jedi-language-server,Python,MIT,False,README.md,20,Latin letters 100%; English words 23.4% of 1472; English 345 vs other languages 0,2026-11-29T18:44:48+00:00,eligible,
+199,open-webui/mcpo,Python,open-webui/mcpo,Python,MIT,False,README.md,9,Latin letters 100%; English words 23.5% of 561; English 132 vs other languages 1,2026-11-29T18:44:49+00:00,eligible,
+200,kelektiv/node-cron,TypeScript,kelektiv/node-cron,TypeScript,MIT,False,README.md,9,Latin letters 100%; English words 25.7% of 1128; English 290 vs other languages 1,2026-11-29T18:44:49+00:00,eligible,
+201,ChiChou/grapefruit,TypeScript,ChiChou/grapefruit,TypeScript,MIT,False,README.md,4,Latin letters 100%; English words 16.4% of 701; English 115 vs other languages 1,2026-11-29T18:44:50+00:00,eligible,
+202,VoidenHQ/voiden,TypeScript,VoidenHQ/voiden,TypeScript,Apache-2.0,False,README.md,18,Latin letters 100%; English words 21.4% of 1171; English 251 vs other languages 0,2026-11-29T18:44:50+00:00,eligible,
+203,mysociety/mapit,Python,mysociety/mapit,Python,NOASSERTION,False,README.rst,,,2026-11-29T18:44:51+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+204,payload-auth/payload-auth,TypeScript,payload-auth/payload-auth,TypeScript,MIT,False,README.md,5,Latin letters 100%; English words 21.7% of 83; English 18 vs other languages 1,2026-11-29T18:44:52+00:00,eligible,
+205,sh1zicus/dots-hyprland,JavaScript,sh1zicus/dots-hyprland,QML,GPL-3.0,False,.github/README.md,,,2026-11-29T18:44:52+00:00,ineligible,fork
+206,diegopvlk/Cine,Python,diegopvlk/Cine,Python,GPL-3.0,False,README.md,0,,2026-11-29T18:44:53+00:00,ineligible,README has no code block
+207,borewit/musicbrainz-api,TypeScript,Borewit/musicbrainz-api,TypeScript,MIT,False,README.md,35,Latin letters 100%; English words 23.8% of 1811; English 431 vs other languages 2,2026-11-29T18:44:53+00:00,eligible,
+208,bitsocialhq/5chan,TypeScript,bitsocialnet/5chan,TypeScript,GPL-3.0,False,README.md,1,Latin letters 100%; English words 25.4% of 1668; English 424 vs other languages 0,2026-11-29T18:44:54+00:00,eligible,
+209,chrisgoringe/cg-image-filter,JavaScript,chrisgoringe/cg-image-filter,JavaScript,Apache-2.0,False,README.md,0,,2026-11-29T18:44:55+00:00,ineligible,README has no code block
+210,skpm/skpm,JavaScript,skpm/skpm,JavaScript,MIT,False,README.md,8,Latin letters 100%; English words 30.3% of 380; English 115 vs other languages 1,2026-11-29T18:44:55+00:00,eligible,
+211,pavelzbornik/whisperX-FastAPI,Python,pavelzbornik/whisperX-FastAPI,Python,MIT,True,README.md,,,2026-11-29T18:44:56+00:00,ineligible,archived
+212,gabrielcnr/pytest-datadir,Python,gabrielcnr/pytest-datadir,Python,NOASSERTION,False,README.md,,,2026-11-29T18:44:56+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+213,provinzio/cointaxman,Python,provinzio/CoinTaxman,Python,AGPL-3.0,False,README.md,0,,2026-11-29T18:44:57+00:00,ineligible,README has no code block
+214,exon-research/genomi,Python,exon-research/genomi,Python,Apache-2.0,False,README.md,11,Latin letters 100%; English words 22.2% of 3638; English 809 vs other languages 5,2026-11-29T18:44:57+00:00,eligible,
+215,0xku/kon,Python,0xku/kon,Python,MIT,False,README.md,21,Latin letters 100%; English words 23.4% of 1822; English 426 vs other languages 1,2026-11-29T18:44:58+00:00,eligible,
+216,just1and0/react-native-paystack-webview,TypeScript,just1and0/React-Native-Paystack-WebView,TypeScript,MIT,False,README.md,6,Latin letters 100%; English words 25.1% of 786; English 197 vs other languages 3,2026-11-29T18:44:58+00:00,eligible,
+217,mayswind/ariang,JavaScript,mayswind/AriaNg,JavaScript,MIT,False,README.md,2,Latin letters 99%; English words 22.2% of 510; English 113 vs other languages 5,2026-11-29T18:44:59+00:00,eligible,
+218,muxinc/mux-node-sdk,TypeScript,muxinc/mux-ts,TypeScript,Apache-2.0,False,README.md,23,Latin letters 100%; English words 30.9% of 1284; English 397 vs other languages 1,2026-11-29T18:44:59+00:00,eligible,
+219,giusepperaso/structura.js,TypeScript,giusepperaso/structura.js,TypeScript,MIT,False,README.md,0,,2026-11-29T18:45:00+00:00,ineligible,README has no code block
+220,xiaoyuanda666-ship-it/BaiLongma,JavaScript,xiaoyuanda666-ship-it/BaiLongma,JavaScript,MIT,False,README.md,13,Latin letters 25%; English words 0.0% of 171; English 0 vs other languages 1,2026-11-29T18:45:00+00:00,ineligible,README not in English
+221,limbopro/adblock4limbo,JavaScript,limbopro/Adblock4limbo,JavaScript,MIT,False,README.md,5,Latin letters 33%; English words 4.0% of 173; English 7 vs other languages 1,2026-11-29T18:45:01+00:00,ineligible,README not in English
+222,hnordt/smalldots,JavaScript,hnordt/smalldots,JavaScript,MIT,False,README.md,0,,2026-11-29T18:45:02+00:00,ineligible,README has no code block
+223,wannesmalfait/blender-add-ons,Python,WannesMalfait/Blender-Add-ons,Python,MIT,False,README.md,0,,2026-11-29T18:45:02+00:00,ineligible,README has no code block
+224,romankurnovskii/brewmate,TypeScript,romankurnovskii/BrewMate,TypeScript,MIT,False,README.md,10,Latin letters 100%; English words 28.9% of 558; English 161 vs other languages 1,2026-11-29T18:45:03+00:00,eligible,
+225,opengvlab/ask-anything,Python,OpenGVLab/Ask-Anything,Python,MIT,False,README.md,1,Latin letters 100%; English words 23.1% of 594; English 137 vs other languages 0,2026-11-29T18:45:03+00:00,eligible,
+226,dsphper/lanhu-mcp,Python,dsphper/lanhu-mcp,Python,MIT,False,README.md,47,Latin letters 31%; English words 3.4% of 467; English 16 vs other languages 3,2026-11-29T18:45:04+00:00,ineligible,README not in English
+227,hyperai/vllm-cn,TypeScript,hyperai/vllm-cn,TypeScript,MIT,False,README.md,2,Latin letters 15%; English words 0.0% of 15; English 0 vs other languages 0,2026-11-29T18:45:04+00:00,ineligible,README not in English
+228,farahat80/react-open-weather,JavaScript,farahat80/react-open-weather,JavaScript,MIT,False,README.md,8,Latin letters 100%; English words 31.0% of 571; English 177 vs other languages 4,2026-11-29T18:45:05+00:00,eligible,
+229,tri-amdd/beep,Python,TRI-AMDD/beep,Python,Apache-2.0,False,README.md,3,Latin letters 100%; English words 16.8% of 113; English 19 vs other languages 0,2026-11-29T18:45:05+00:00,eligible,
+230,ecoron/serpscrap,Python,ecoron/SerpScrap,Python,MIT,False,README.rst,,,2026-11-29T18:45:06+00:00,ineligible,README not Markdown (README.rst)
+231,rickbergfalk/postgrator,TypeScript,rickbergfalk/postgrator,TypeScript,MIT,False,README.md,11,Latin letters 100%; English words 28.7% of 607; English 174 vs other languages 2,2026-11-29T18:45:06+00:00,eligible,
+232,TheKing-OfTime/YandexMusicModClient,JavaScript,TheKing-OfTime/YandexMusicModClient,JavaScript,MIT,True,README.md,,,2026-11-29T18:45:07+00:00,ineligible,archived
+233,AIGNE-io/aigne-web-smith,JavaScript,AIGNE-io/aigne-web-smith,JavaScript,NOASSERTION,False,README.md,,,2026-11-29T18:45:08+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+234,codsen/codsen,JavaScript,codsen/codsen,JavaScript,MIT,False,README.md,0,,2026-11-29T18:45:08+00:00,ineligible,README has no code block
+235,bkrem/react-d3-tree,JavaScript,bkrem/react-d3-tree,JavaScript,MIT,False,README.md,11,Latin letters 100%; English words 26.6% of 605; English 161 vs other languages 0,2026-11-29T18:45:09+00:00,eligible,
+236,home-assistant-ecosystem/home-assistant-cli,Python,home-assistant-ecosystem/home-assistant-cli,Python,NOASSERTION,False,README.rst,,,2026-11-29T18:45:09+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+237,google-gemini/genai-processors,Python,google-gemini/genai-processors,Python,Apache-2.0,False,README.md,3,Latin letters 100%; English words 26.0% of 681; English 177 vs other languages 0,2026-11-29T18:45:10+00:00,eligible,
+238,magicasaservice/vue-equipment,TypeScript,magicasaservice/vue-equipment,TypeScript,MIT,False,README.md,0,,2026-11-29T18:45:11+00:00,ineligible,README has no code block
+239,mortennordbye/homelab,TypeScript,mortennordbye/homelab,TypeScript,Apache-2.0,False,README.md,2,Latin letters 100%; English words 18.0% of 1280; English 230 vs other languages 2,2026-11-29T18:45:11+00:00,eligible,
+240,xflr6/concepts,Python,xflr6/concepts,Python,MIT,False,README.rst,,,2026-11-29T18:45:12+00:00,ineligible,README not Markdown (README.rst)
+241,somastllc/apr-python-for-everyone-bootcamp,Python,somastllc/apr-python-for-everyone-bootcamp,Python,NOASSERTION,False,README.md,,,2026-11-29T18:45:12+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+242,aerleon/aerleon,Python,aerleon/aerleon,Python,Apache-2.0,False,README.md,2,Latin letters 100%; English words 22.6% of 393; English 89 vs other languages 2,2026-11-29T18:45:13+00:00,eligible,
+243,c3js/c3,JavaScript,c3js/c3,JavaScript,MIT,False,README.md,1,Latin letters 100%; English words 26.4% of 307; English 81 vs other languages 2,2026-11-29T18:45:13+00:00,eligible,
+244,code2rich/jpage,JavaScript,code2rich/jpage,JavaScript,MIT,False,README.md,15,Latin letters 72%; English words 0.8% of 493; English 4 vs other languages 2,2026-11-29T18:45:14+00:00,ineligible,README not in English
+245,joe-re/sql-language-server,TypeScript,joe-re/sql-language-server,TypeScript,MIT,False,README.md,21,Latin letters 100%; English words 27.3% of 909; English 248 vs other languages 0,2026-11-29T18:45:14+00:00,eligible,
+246,shaka-project/shaka-player,JavaScript,shaka-project/shaka-player,JavaScript,Apache-2.0,False,README.md,0,,2026-11-29T18:45:15+00:00,ineligible,README has no code block
+247,chemplexity/molecules,JavaScript,chemplexity/molecules,JavaScript,MIT,False,README.md,3,Latin letters 100%; English words 18.7% of 283; English 53 vs other languages 0,2026-11-29T18:45:15+00:00,eligible,
+248,cognitive-engineering-lab/mdbook-quiz,TypeScript,cognitive-engineering-lab/mdbook-quiz,TypeScript,Apache-2.0,False,README.md,15,Latin letters 100%; English words 28.0% of 443; English 124 vs other languages 0,2026-11-29T18:45:16+00:00,eligible,
+249,dequelabs/axe-core,JavaScript,dequelabs/axe-core,HTML,MPL-2.0,False,README.md,,,2026-11-29T18:45:17+00:00,ineligible,main language now HTML
+250,forestadmin/forest-express-sequelize,JavaScript,ForestAdmin/forest-express-sequelize,JavaScript,Apache-2.0,False,README.md,3,Latin letters 100%; English words 25.2% of 163; English 41 vs other languages 0,2026-11-29T18:45:17+00:00,eligible,
+251,microsoft/microsoft-iq-solution-accelerator,Python,microsoft/microsoft-iq-solution-accelerator,Python,MIT,False,README.md,0,,2026-11-29T18:45:18+00:00,ineligible,README has no code block
+252,openfl/lime,JavaScript,openfl/lime,Haxe,MIT,False,README.md,,,2026-11-29T18:45:19+00:00,ineligible,main language now Haxe
+253,RushB-fr/freekiosk,TypeScript,RushB-fr/freekiosk,TypeScript,MIT,False,README.md,1,Latin letters 100%; English words 20.6% of 869; English 179 vs other languages 4,2026-11-29T18:45:19+00:00,eligible,
+254,cicirello/user-statistician,Python,cicirello/user-statistician,Python,MIT,False,README.md,14,Latin letters 100%; English words 34.7% of 6184; English 2146 vs other languages 7,2026-11-29T18:45:20+00:00,eligible,
+255,antvis/g2,TypeScript,antvis/G2,TypeScript,MIT,False,README.md,5,Latin letters 100%; English words 22.2% of 424; English 94 vs other languages 2,2026-11-29T18:45:20+00:00,eligible,
+256,mjswensen/themer,TypeScript,mjswensen/themer,TypeScript,MIT,False,README.md,11,Latin letters 100%; English words 23.1% of 870; English 201 vs other languages 0,2026-11-29T18:45:21+00:00,eligible,
+257,ory/mocksaml,TypeScript,ory/mocksaml,TypeScript,Apache-2.0,False,README.md,7,Latin letters 100%; English words 26.6% of 259; English 69 vs other languages 0,2026-11-29T18:45:21+00:00,eligible,
+258,missingfaktor/akar,Python,missingfaktor/akar,Python,Apache-2.0,False,README.md,1,Latin letters 100%; English words 23.5% of 221; English 52 vs other languages 0,2026-11-29T18:45:22+00:00,eligible,
+259,jasrusable/openwrt-configurator,TypeScript,jasrusable/openwrt-configurator,TypeScript,AGPL-3.0,False,README.md,1,Latin letters 100%; English words 25.2% of 992; English 250 vs other languages 0,2026-11-29T18:45:22+00:00,eligible,
+260,the1812/touhou-tagger,TypeScript,the1812/Touhou-Tagger,TypeScript,MIT,False,README.md,25,Latin letters 15%; English words 0.0% of 70; English 0 vs other languages 0,2026-11-29T18:45:23+00:00,ineligible,README not in English
+261,antoninoLorenzo/AI-OPS,Python,antoninoLorenzo/AI-OPS,Python,MIT,False,README.md,2,Latin letters 100%; English words 31.9% of 554; English 177 vs other languages 1,2026-11-29T18:45:23+00:00,eligible,
+262,Ciuntuc-BIM-Studio/lapin,TypeScript,Ciuntuc-BIM-Studio/lapin,TypeScript,MIT,False,README.md,2,Latin letters 100%; English words 26.1% of 505; English 132 vs other languages 5,2026-11-29T18:45:24+00:00,eligible,
+263,Linzwcs/EvoPolicyGym,Python,Linzwcs/EvoPolicyGym,Python,MIT,False,README.md,9,Latin letters 100%; English words 20.6% of 1347; English 278 vs other languages 2,2026-11-29T18:45:24+00:00,eligible,
+264,ai-sdlc-framework/ai-sdlc,TypeScript,ai-sdlc-framework/ai-sdlc,TypeScript,Apache-2.0,False,README.md,1,Latin letters 100%; English words 18.9% of 1214; English 230 vs other languages 0,2026-11-29T18:45:25+00:00,eligible,
+265,upstash/ratelimit-js,TypeScript,upstash/ratelimit-js,TypeScript,MIT,False,README.md,5,Latin letters 100%; English words 29.0% of 276; English 80 vs other languages 0,2026-11-29T18:45:25+00:00,eligible,
+266,apideck-libraries/portman,TypeScript,apideck-libraries/portman,TypeScript,Apache-2.0,False,README.md,32,Latin letters 100%; English words 31.1% of 6600; English 2053 vs other languages 0,2026-11-29T18:45:26+00:00,eligible,
+267,DaleStudy/leetcode-study,Python,DaleStudy/leetcode-study,Python,MIT,False,README.md,0,,2026-11-29T18:45:26+00:00,ineligible,README has no code block
+268,Ackee-Blockchain/wake,Python,Ackee-Blockchain/wake,Python,ISC,False,README.md,7,Latin letters 100%; English words 12.8% of 678; English 87 vs other languages 2,2026-11-29T18:45:27+00:00,eligible,
+269,dw-0/kiauh,Python,dw-0/kiauh,Python,GPL-3.0,False,README.md,3,Latin letters 100%; English words 33.1% of 889; English 294 vs other languages 4,2026-11-29T18:45:27+00:00,eligible,
+270,mstan/MetroidPrimeHuntersRecomp,Python,mstan/MetroidPrimeHuntersRecomp,Python,MIT,False,README.md,0,,2026-11-29T18:45:28+00:00,ineligible,README has no code block
+271,tadashi-aikawa/obsidian-another-quick-switcher,TypeScript,tadashi-aikawa/obsidian-another-quick-switcher,TypeScript,MIT,False,README.md,9,Latin letters 100%; English words 20.2% of 2933; English 592 vs other languages 0,2026-11-29T18:45:28+00:00,eligible,
+272,czy0729/bangumi,TypeScript,czy0729/Bangumi,TypeScript,MIT,False,README.MD,2,Latin letters 25%; English words 0.8% of 128; English 1 vs other languages 0,2026-11-29T18:45:29+00:00,ineligible,README not in English
+273,voila-dashboards/voila,Python,voila-dashboards/voila,Python,NOASSERTION,False,README.md,,,2026-11-29T18:45:29+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+274,zaykenyon/valorant-rank-yoinker,Python,zayKenyon/VALORANT-rank-yoinker,Python,ISC,False,README.md,0,,2026-11-29T18:45:30+00:00,ineligible,README has no code block
+275,GuillaumeSD/Chesskit,TypeScript,GuillaumeSD/Chesskit,TypeScript,AGPL-3.0,False,README.md,7,Latin letters 100%; English words 31.4% of 245; English 77 vs other languages 1,2026-11-29T18:45:30+00:00,eligible,
+276,online-ml/deep-river,Python,online-ml/deep-river,Python,BSD-3-Clause,False,README.md,8,Latin letters 100%; English words 31.3% of 217; English 68 vs other languages 0,2026-11-29T18:45:31+00:00,eligible,
+277,iamrahulmahato/master-web-development,JavaScript,iamrahulmahato/master-web-development,JavaScript,MIT,False,README.md,4,Latin letters 100%; English words 25.1% of 849; English 213 vs other languages 1,2026-11-29T18:45:31+00:00,eligible,
+278,abyzovlab/cnvpytor,Python,abyzovlab/CNVpytor,Python,MIT,False,README.md,18,Latin letters 100%; English words 19.2% of 537; English 103 vs other languages 1,2026-11-29T18:45:32+00:00,eligible,
+279,nukeop/nuclear,TypeScript,nukeop/nuclear,TypeScript,AGPL-3.0,False,README.md,6,Latin letters 100%; English words 15.7% of 459; English 72 vs other languages 0,2026-11-29T18:45:32+00:00,eligible,
+280,wojtekmaj/react-datetimerange-picker,TypeScript,wojtekmaj/react-datetimerange-picker,TypeScript,MIT,False,README.md,3,Latin letters 100%; English words 27.7% of 1034; English 286 vs other languages 1,2026-11-29T18:45:33+00:00,eligible,
+281,nextcloud/calendar,JavaScript,nextcloud/calendar,JavaScript,AGPL-3.0,False,README.md,4,Latin letters 100%; English words 26.5% of 520; English 138 vs other languages 0,2026-11-29T18:45:33+00:00,eligible,
+282,finos/FDC3,TypeScript,finos/FDC3,TypeScript,NOASSERTION,False,README.md,,,2026-11-29T18:45:34+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+283,junkurihara/jscu,TypeScript,junkurihara/jscu,TypeScript,MIT,False,README.md,0,,2026-11-29T18:45:35+00:00,ineligible,README has no code block
+284,fjogeleit/http-request-action,JavaScript,fjogeleit/http-request-action,JavaScript,MIT,False,README.md,3,Latin letters 100%; English words 24.6% of 447; English 110 vs other languages 0,2026-11-29T18:45:35+00:00,eligible,
+285,alangrainger/immich-public-proxy,TypeScript,alangrainger/immich-public-proxy,TypeScript,AGPL-3.0,False,README.md,0,,2026-11-29T18:45:35+00:00,ineligible,README has no code block
+286,pawamoy/aria2p,Python,pawamoy/aria2p,Python,ISC,False,README.md,25,Latin letters 100%; English words 30.6% of 607; English 186 vs other languages 0,2026-11-29T18:45:36+00:00,eligible,
+287,lullabyX/sone,TypeScript,lullabyX/sone,TypeScript,GPL-3.0,False,README.md,29,Latin letters 100%; English words 24.8% of 3611; English 896 vs other languages 7,2026-11-29T18:45:36+00:00,eligible,
+288,OpenWAM-Official/OpenWAM,Python,OpenWAM-Official/OpenWAM,Python,Apache-2.0,False,README.md,22,Latin letters 100%; English words 22.0% of 1689; English 371 vs other languages 0,2026-11-29T18:45:37+00:00,eligible,
+289,pytest-dev/pytest-timeout,Python,pytest-dev/pytest-timeout,Python,MIT,False,README.rst,,,2026-11-29T18:45:38+00:00,ineligible,README not Markdown (README.rst)
+290,geekdada/yasd,TypeScript,geekdada/yasd,TypeScript,MIT,False,README.md,0,,2026-11-29T18:45:38+00:00,ineligible,README has no code block
+291,joinmarket-org/joinmarket-clientserver,Python,JoinMarket-Org/joinmarket-clientserver,Python,GPL-3.0,True,README.md,,,2026-11-29T18:45:38+00:00,ineligible,archived
+292,pyinfra-dev/pyinfra,Python,pyinfra-dev/pyinfra,Python,MIT,False,README.md,7,Latin letters 100%; English words 25.8% of 225; English 58 vs other languages 0,2026-11-29T18:45:39+00:00,eligible,
+293,MacRimi/ProxMenux,Python,MacRimi/ProxMenux,Python,GPL-3.0,False,README.md,6,Latin letters 100%; English words 25.3% of 665; English 168 vs other languages 0,2026-11-29T18:45:39+00:00,eligible,
+294,bioinform/somaticseq,Python,bioinform/somaticseq,Python,BSD-2-Clause,False,README.md,5,Latin letters 100%; English words 27.3% of 1387; English 378 vs other languages 14,2026-11-29T18:45:40+00:00,eligible,
+295,vinta/hal-9000,Python,vinta/hal-9000,Python,MIT,False,README.md,7,Latin letters 100%; English words 16.0% of 456; English 73 vs other languages 0,2026-11-29T18:45:41+00:00,eligible,
+296,cardano-foundation/veridian-wallet,TypeScript,veridian-id/veridian-wallet,TypeScript,Apache-2.0,False,README.md,3,Latin letters 100%; English words 22.7% of 616; English 140 vs other languages 1,2026-11-29T18:45:41+00:00,eligible,
+297,777arc/PySDR,Python,777arc/PySDR,Python,NOASSERTION,False,README.md,,,2026-11-29T18:45:42+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+298,quasarframework/quasar-testing,TypeScript,quasarframework/quasar-testing,TypeScript,MIT,False,README.md,6,Latin letters 100%; English words 29.8% of 878; English 262 vs other languages 2,2026-11-29T18:45:42+00:00,eligible,
+299,golang-design/under-the-hood,JavaScript,golang-design/under-the-hood,JavaScript,MIT,False,README.md,0,,2026-11-29T18:45:43+00:00,ineligible,README has no code block
+300,AD-Security/AD_Miner,JavaScript,AD-Security/AD_Miner,JavaScript,GPL-3.0,False,README.md,11,Latin letters 100%; English words 21.5% of 1499; English 323 vs other languages 4,2026-11-29T18:45:43+00:00,eligible,
+301,johansan/obsidian-featured-image,TypeScript,johansan/obsidian-featured-image,TypeScript,MIT,False,README.md,0,,2026-11-29T18:45:44+00:00,ineligible,README has no code block
+302,zapier/zapier-platform,JavaScript,zapier/zapier-platform,JavaScript,NOASSERTION,False,README.md,,,2026-11-29T18:45:44+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+303,rob--w/crxviewer,JavaScript,Rob--W/crxviewer,JavaScript,MPL-2.0,False,README.md,0,,2026-11-29T18:45:45+00:00,ineligible,README has no code block
+304,akpw/mktxp,Python,akpw/mktxp,Python,NOASSERTION,False,README.md,,,2026-11-29T18:45:45+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+305,debba/tabularis,TypeScript,TabularisDB/tabularis,TypeScript,Apache-2.0,False,README.md,11,Latin letters 100%; English words 18.9% of 2583; English 487 vs other languages 1,2026-11-29T18:45:46+00:00,eligible,
+306,coleifer/peewee,Python,coleifer/peewee,Python,MIT,False,README.rst,,,2026-11-29T18:45:47+00:00,ineligible,README not Markdown (README.rst)
+307,homarr-labs/homarr,TypeScript,homarr-labs/homarr,TypeScript,Apache-2.0,False,docs/README.md,,,2026-11-29T18:45:47+00:00,ineligible,README not in root (docs/README.md)
+308,shioyadan/konata,TypeScript,shioyadan/Konata,TypeScript,BSD-3-Clause,False,README.md,9,Latin letters 100%; English words 25.2% of 1112; English 280 vs other languages 1,2026-11-29T18:45:48+00:00,eligible,
+309,orsinium-labs/svg.py,Python,orsinium-labs/svg.py,Python,MIT,False,README.md,2,Latin letters 100%; English words 27.4% of 124; English 34 vs other languages 0,2026-11-29T18:45:48+00:00,eligible,
+310,termux/proot-distro,Python,termux/proot-distro,Python,GPL-3.0,False,README.md,47,Latin letters 100%; English words 17.2% of 2934; English 505 vs other languages 12,2026-11-29T18:45:49+00:00,eligible,
+311,hubspot/hubspot-cli,TypeScript,HubSpot/hubspot-cli,TypeScript,NOASSERTION,False,README.md,,,2026-11-29T18:45:49+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+312,ticlo/rc-dock,TypeScript,ticlo/rc-dock,TypeScript,Apache-2.0,False,README.md,12,Latin letters 100%; English words 22.4% of 738; English 165 vs other languages 0,2026-11-29T18:45:50+00:00,eligible,
+313,openmdao/openmdao,Python,OpenMDAO/OpenMDAO,Python,NOASSERTION,False,README.md,,,2026-11-29T18:45:51+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+314,konnected-io/konnected-esphome,JavaScript,konnected-io/konnected-esphome,JavaScript,NOASSERTION,False,README.md,,,2026-11-29T18:45:51+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+315,codeforreal1/compressO,TypeScript,codeforreal1/compressO,TypeScript,AGPL-3.0,False,README.md,8,Latin letters 100%; English words 30.7% of 773; English 237 vs other languages 0,2026-11-29T18:45:52+00:00,eligible,
+316,react-component/select,TypeScript,react-component/select,TypeScript,MIT,False,README.md,6,Latin letters 100%; English words 15.2% of 541; English 82 vs other languages 1,2026-11-29T18:45:52+00:00,eligible,
+317,galenmaly/lighterpack,JavaScript,galenmaly/lighterpack,JavaScript,GPL-2.0,False,README.md,1,Latin letters 100%; English words 27.9% of 43; English 12 vs other languages 0,2026-11-29T18:45:53+00:00,eligible,
+318,bogdanp/django_dramatiq,Python,Bogdanp/django_dramatiq,Python,NOASSERTION,False,README.md,,,2026-11-29T18:45:53+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+319,chrisjtwomey/inkplate10-weather-cal,Python,chrisjtwomey/inkplate10-weather-cal,Python,MIT,False,README.md,4,Latin letters 100%; English words 27.6% of 1271; English 351 vs other languages 2,2026-11-29T18:45:54+00:00,eligible,
+320,fzi-forschungszentrum-informatik/ros2_ros_bt_py,Python,fzi-forschungszentrum-informatik/ros2_ros_bt_py,Python,BSD-3-Clause,False,README.md,3,Latin letters 100%; English words 26.5% of 486; English 129 vs other languages 0,2026-11-29T18:45:55+00:00,eligible,
+321,xrkseek/XRK-AGT,JavaScript,xrkseek/XRK-AGT,JavaScript,MIT,False,README.md,7,Latin letters 47%; English words 0.0% of 275; English 0 vs other languages 0,2026-11-29T18:45:55+00:00,ineligible,README not in English
+322,safe-global/safe-deployments,TypeScript,safe-global/safe-deployments,TypeScript,MIT,False,README.md,11,Latin letters 100%; English words 26.5% of 279; English 74 vs other languages 1,2026-11-29T18:45:56+00:00,eligible,
+323,NaverPayDev/code-style,JavaScript,NaverPayDev/code-style,JavaScript,MIT,False,README.md,0,,2026-11-29T18:45:56+00:00,ineligible,README has no code block
+324,keta1930/agent-graph,TypeScript,keta1930/agent-graph,TypeScript,Apache-2.0,False,README.md,9,Latin letters 100%; English words 11.7% of 973; English 114 vs other languages 14,2026-11-29T18:45:57+00:00,eligible,
+325,raindropio/android,JavaScript,raindropio/android,JavaScript,MIT,False,README.md,0,,2026-11-29T18:45:57+00:00,ineligible,README has no code block
+326,liuzhao1225/YouDub-Desktop,TypeScript,liuzhao1225/YouDub-Desktop,TypeScript,Apache-2.0,False,README.md,4,Latin letters 30%; English words 2.9% of 105; English 3 vs other languages 0,2026-11-29T18:45:58+00:00,ineligible,README not in English
+327,swiftstream/IDE,TypeScript,swiftstream/IDE,TypeScript,MIT,False,README.md,0,,2026-11-29T18:45:58+00:00,ineligible,README has no code block
+328,flowing-abyss/obsidian-hybrid-search,TypeScript,flowing-abyss/obsidian-hybrid-search,TypeScript,MIT,False,README.md,17,Latin letters 100%; English words 22.7% of 1716; English 390 vs other languages 1,2026-11-29T18:45:59+00:00,eligible,
+329,wbopan/cui,TypeScript,wbopan/cui,TypeScript,Apache-2.0,True,docs/README.md,,,2026-11-29T18:45:59+00:00,ineligible,archived
+330,fivetran/airflow-provider-great-expectations,Python,fivetran/airflow-provider-great-expectations,Python,Apache-2.0,False,README.md,0,,2026-11-29T18:46:00+00:00,ineligible,README has no code block
+331,rsxdalv/TTS-WebUI,TypeScript,rsxdalv/TTS-WebUI,Go,MIT,False,README.md,,,2026-11-29T18:46:00+00:00,ineligible,main language now Go
+332,mandiant/capa,Python,mandiant/capa,Python,Apache-2.0,False,README.md,4,Latin letters 100%; English words 27.1% of 746; English 202 vs other languages 2,2026-11-29T18:46:01+00:00,eligible,
+333,ihabunek/twitch-dl,Python,ihabunek/twitch-dl,Python,GPL-3.0,False,README.md,6,Latin letters 100%; English words 22.5% of 111; English 25 vs other languages 0,2026-11-29T18:46:01+00:00,eligible,
+334,NatLabRockies/rdtools,Python,NatLabRockies/rdtools,Python,MIT,False,README.md,4,Latin letters 100%; English words 18.7% of 519; English 97 vs other languages 0,2026-11-29T18:46:02+00:00,eligible,
+335,pycqa/flake8-import-order,Python,PyCQA/flake8-import-order,Python,LGPL-3.0,False,README.rst,,,2026-11-29T18:46:03+00:00,ineligible,README not Markdown (README.rst)
+336,myfanhua/turb-gpt-free-register,Python,myfanhua/turb-gpt-free-register,Python,MIT,False,README.md,67,Latin letters 30%; English words 2.4% of 620; English 15 vs other languages 1,2026-11-29T18:46:03+00:00,ineligible,README not in English
+337,htmlhint/htmlhint,JavaScript,htmlhint/HTMLHint,JavaScript,MIT,False,README.md,11,Latin letters 100%; English words 35.6% of 222; English 79 vs other languages 1,2026-11-29T18:46:04+00:00,eligible,
+338,enmanuelmag/agent-harness-kit,TypeScript,enmanuelmag/agent-harness-kit,TypeScript,Apache-2.0,False,README.md,6,Latin letters 100%; English words 20.9% of 3621; English 755 vs other languages 2,2026-11-29T18:46:04+00:00,eligible,
+339,crshdn/mission-control,TypeScript,crshdn/mission-control,TypeScript,MIT,False,README.md,20,Latin letters 100%; English words 14.5% of 2398; English 348 vs other languages 3,2026-11-29T18:46:05+00:00,eligible,
+340,Luligu/matterbridge-hass,TypeScript,Luligu/matterbridge-hass,TypeScript,Apache-2.0,False,README.md,0,,2026-11-29T18:46:05+00:00,ineligible,README has no code block
+341,etianen/logot,Python,etianen/logot,Python,MIT,False,README.md,1,Latin letters 100%; English words 28.0% of 93; English 26 vs other languages 1,2026-11-29T18:46:06+00:00,eligible,
+342,serhatbolsu/robotframework-appiumlibrary,Python,serhatbolsu/robotframework-appiumlibrary,Python,Apache-2.0,False,README.rst,,,2026-11-29T18:46:06+00:00,ineligible,README not Markdown (README.rst)
+343,stan-dev/pystan,Python,stan-dev/pystan,Python,ISC,False,README.rst,,,2026-11-29T18:46:07+00:00,ineligible,README not Markdown (README.rst)
+344,forestdb/forestdb.org,JavaScript,forestdb/forestdb.org,JavaScript,NOASSERTION,False,README.md,,,2026-11-29T18:46:07+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+345,volodymyrbaydalka/docxjs,TypeScript,VolodymyrBaydalka/docxjs,TypeScript,Apache-2.0,False,README.md,3,Latin letters 100%; English words 29.2% of 312; English 91 vs other languages 0,2026-11-29T18:46:08+00:00,eligible,
+346,Shopify/theme-tools,TypeScript,Shopify/theme-tools,TypeScript,MIT,False,README.md,0,,2026-11-29T18:46:08+00:00,ineligible,README has no code block
+347,internxt/drive-desktop,TypeScript,internxt/drive-desktop,TypeScript,MIT,False,README.md,7,Latin letters 100%; English words 24.7% of 154; English 38 vs other languages 0,2026-11-29T18:46:09+00:00,eligible,
+348,mulesoft/data-weave-cli,TypeScript,mulesoft/data-weave-cli,TypeScript,BSD-3-Clause,False,README.md,18,Latin letters 100%; English words 33.8% of 716; English 242 vs other languages 1,2026-11-29T18:46:10+00:00,eligible,
+349,lmstudio-ai/lmstudio-js,TypeScript,lmstudio-ai/lmstudio-js,TypeScript,MIT,False,README.md,3,Latin letters 100%; English words 21.4% of 220; English 47 vs other languages 0,2026-11-29T18:46:10+00:00,eligible,
+350,NVIDIA-TAO/tao-skill-bank,Python,NVIDIA-TAO/tao-skill-bank,Python,Apache-2.0,False,README.md,14,Latin letters 100%; English words 25.0% of 2307; English 576 vs other languages 2,2026-11-29T18:46:11+00:00,eligible,
+351,mollie/mollie-api-node,TypeScript,mollie/mollie-api-node,TypeScript,BSD-3-Clause,False,README.md,14,Latin letters 100%; English words 25.4% of 1030; English 262 vs other languages 0,2026-11-29T18:46:12+00:00,eligible,
+352,aave/interface,TypeScript,aave/interface,TypeScript,NOASSERTION,False,README.md,,,2026-11-29T18:46:12+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+353,oratis/LISA,TypeScript,oratis/LISA,TypeScript,MIT,False,README.md,5,Latin letters 100%; English words 19.9% of 1430; English 284 vs other languages 2,2026-11-29T18:46:13+00:00,eligible,
+354,openeverest/openeverest,TypeScript,openeverest/openeverest,TypeScript,Apache-2.0,False,README.md,15,Latin letters 100%; English words 27.3% of 609; English 166 vs other languages 0,2026-11-29T18:46:14+00:00,eligible,
+355,sd0xdev/sd0x-dev-flow,JavaScript,sd0xdev/sd0x-harness,JavaScript,MIT,False,README.md,10,Latin letters 100%; English words 18.8% of 5126; English 966 vs other languages 1,2026-11-29T18:46:14+00:00,eligible,
+356,olivos-team/olivos,Python,OlivOS-Team/OlivOS,Python,AGPL-3.0,False,README.md,7,Latin letters 45%; English words 28.5% of 144; English 41 vs other languages 0,2026-11-29T18:46:15+00:00,ineligible,README not in English
+357,covagashi/eplan-rag-mcp,Python,Canary-ECAD/eplan-mcp,Python,MIT,False,README.md,11,Latin letters 100%; English words 21.9% of 2021; English 443 vs other languages 1,2026-11-29T18:46:16+00:00,eligible,
+358,Piebald-AI/gemini-cli-desktop,TypeScript,Piebald-AI/gemini-cli-desktop,TypeScript,MIT,False,README.md,3,Latin letters 100%; English words 15.5% of 328; English 51 vs other languages 1,2026-11-29T18:46:16+00:00,eligible,
+359,lintsinghua/DeepAudit,Python,lintsinghua/DeepAudit,Python,AGPL-3.0,False,README.md,11,Latin letters 51%; English words 0.6% of 462; English 3 vs other languages 1,2026-11-29T18:46:17+00:00,ineligible,README not in English
+360,odoomates/odooapps,Python,odoomates/odooapps,Python,LGPL-3.0,False,README.md,0,,2026-11-29T18:46:17+00:00,ineligible,README has no code block
+361,rasendubi/uniorg,TypeScript,rasendubi/uniorg,TypeScript,GPL-3.0,False,README.md,2,Latin letters 100%; English words 19.1% of 439; English 84 vs other languages 1,2026-11-29T18:46:18+00:00,eligible,
+362,mystor/git-revise,Python,mystor/git-revise,Python,MIT,False,README.md,3,Latin letters 100%; English words 29.8% of 124; English 37 vs other languages 0,2026-11-29T18:46:18+00:00,eligible,
+363,signalapp/signal-desktop,TypeScript,signalapp/Signal-Desktop,TypeScript,AGPL-3.0,False,README.md,0,,2026-11-29T18:46:19+00:00,ineligible,README has no code block
+364,chao921125/vue-vite,TypeScript,chao921125/vue-vite,TypeScript,BSD-3-Clause,False,README.md,1,Latin letters 75%; English words 0.3% of 908; English 3 vs other languages 0,2026-11-29T18:46:20+00:00,ineligible,README not in English
+365,peted-davis/weatherflow_piconsole,Python,peted-davis/WeatherFlow_PiConsole,Python,GPL-3.0,False,README.md,11,Latin letters 100%; English words 37.6% of 1887; English 710 vs other languages 10,2026-11-29T18:46:20+00:00,eligible,
+366,electrode-io/electrode-native,TypeScript,electrode-io/electrode-native,TypeScript,NOASSERTION,False,README.md,,,2026-11-29T18:46:21+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+367,ManukMinasyan/vue-functional-calendar,JavaScript,ManukMinasyan/vue-functional-calendar,JavaScript,MIT,False,README.md,2,Latin letters 100%; English words 27.6% of 98; English 27 vs other languages 1,2026-11-29T18:46:21+00:00,eligible,
+368,wevm/viem,TypeScript,wevm/viem,TypeScript,NOASSERTION,False,README.md,,,2026-11-29T18:46:22+00:00,ineligible,licence not identified by GitHub (NOASSERTION)
+369,akalongman/sublimetext-codeformatter,Python,akalongman/sublimetext-codeformatter,Python,MIT,False,README.md,14,Latin letters 100%; English words 26.2% of 898; English 235 vs other languages 3,2026-11-29T18:46:22+00:00,eligible,

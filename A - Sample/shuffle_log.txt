@@ -1,0 +1,24 @@
+Shuffle repositories: run on 2026-11-29 13:19 (Python 3.11.8)
+Seed: 20261129
+
+seart_python_2026-11-29.csv: 18087 rows, checks passed
+    SHA-256 3ec93a11387dbfac1c1ab4aaedd0d1958f765f823a62055f27771b193153bfd5
+seart_javascript_2026-11-29.csv: 7196 rows, checks passed
+    SHA-256 3088c648a67087e428ac57968cb843af291a86d9cd7a72f359d0bc05b64e0b31
+seart_typescript_2026-11-29.csv: 14942 rows, checks passed
+    SHA-256 220c1743b6cda47ac0153143ec0d2512ed08d7e9827dbdeaaedc6554b7a3b503
+
+Duplicates removed: 0
+Total repositories in shuffled order: 40225
+Saved: shuffled_frame.csv  (SHA-256 94ba8688644a819aca0ba0ef2b3ae689146e5ae626bb878cca50c5740b8ad558)
+First ten in shuffled order:
+    googleworkspace/apps-script-samples - JavaScript
+    codeforequity-at/botium-speech-processing - JavaScript
+    dracula/visual-studio-code - JavaScript
+    emdgroup/baybe - Python
+    dwebagents/AgentPipe - Python
+    microsoft/accessibility-insights-web - TypeScript
+    rodert/javapub - TypeScript
+    microsoft/quicksand - Python
+    mohshomis/modo - TypeScript
+    MarketSquare/SSHLibrary - Python

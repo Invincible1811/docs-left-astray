@@ -1,0 +1,78 @@
+code,repository,mark_researcher_1,failure_researcher_1,mark_researcher_2,failure_researcher_2,agreed_mark,lenient_mark
+P001,Hommy-master/capcut-mate,Correct,,Correct,,,
+P002,OpenWAM-Official/OpenWAM,Incorrect,Still wrong,Correct,,Incorrect,Correct
+P003,keta1930/agent-graph,Incorrect,Removed too much,Incorrect,Still wrong,,
+P004,OpenWAM-Official/OpenWAM,Incorrect,Broken formatting,Incorrect,Broken formatting,,
+P005,eval-sys/mcpmark,Incorrect,Removed too much,Correct,,Incorrect,Incorrect
+P006,romankurnovskii/BrewMate,Correct,,Correct,,,
+P007,HKUDS/DeepCode,Correct,,Correct,,,
+P008,eval-sys/mcpmark,Correct,,Correct,,,
+P009,mortennordbye/homelab,Incorrect,Invented,Incorrect,Invented,,
+P010,OpenWAM-Official/OpenWAM,Correct,,Correct,,,
+P011,OpenWAM-Official/OpenWAM,Correct,,Correct,,,
+P012,romankurnovskii/BrewMate,Incorrect,Removed too much,Correct,,Incorrect,Incorrect
+P013,Hommy-master/capcut-mate,Correct,,Correct,,,
+P014,OpenWAM-Official/OpenWAM,Correct,,Correct,,,
+P015,greenbone/gsa,Incorrect,Still wrong,Correct,,Incorrect,Incorrect
+P016,greenbone/gsa,Incorrect,Invented,Incorrect,Invented,,
+P017,Gerome-Elassaad/CodingIT,Incorrect,Invented,Incorrect,Invented,,
+P018,netinvent/npbackup,Incorrect,Invented,Incorrect,Invented,,
+P019,OpenWAM-Official/OpenWAM,Incorrect,Invented,Incorrect,Invented,,
+P020,OpenWAM-Official/OpenWAM,Incorrect,Still wrong,Incorrect,Still wrong,,
+P021,OpenWAM-Official/OpenWAM,Incorrect,Still wrong,Incorrect,Still wrong,,
+P022,OpenWAM-Official/OpenWAM,Incorrect,Still wrong,Incorrect,Still wrong,,
+P023,OpenWAM-Official/OpenWAM,Incorrect,Broken formatting,Incorrect,Broken formatting,,
+P024,eval-sys/mcpmark,Incorrect,Invented,Incorrect,Invented,,
+P025,eval-sys/mcpmark,Correct,,Correct,,,
+P026,OpenWAM-Official/OpenWAM,Correct,,Correct,,,
+P027,andresayac/botmesh,Correct,,Correct,,,
+P028,mortennordbye/homelab,Correct,,Correct,,,
+P029,OpenWAM-Official/OpenWAM,Correct,,Correct,,,
+P030,HKUDS/DeepCode,Correct,,Correct,,,
+P031,OpenWAM-Official/OpenWAM,Correct,,Incorrect,Broken formatting,Incorrect,Incorrect
+P032,OpenWAM-Official/OpenWAM,Incorrect,Still wrong,Correct,,Incorrect,Correct
+P033,OpenWAM-Official/OpenWAM,Correct,,Correct,,,
+P034,keta1930/agent-graph,Correct,,Correct,,,
+P035,hsandhu/mobilecode,Correct,,Correct,,,
+P036,OpenWAM-Official/OpenWAM,Incorrect,Still wrong,Incorrect,Still wrong,,
+P037,OpenWAM-Official/OpenWAM,Incorrect,Removed too much,Correct,,Correct,Correct
+P038,HKUDS/DeepCode,Incorrect,Still wrong,Correct,,Incorrect,Correct
+P039,karimz1/imgcompress,Correct,,Correct,,,
+P040,ChiChou/grapefruit,Correct,,Correct,,,
+P041,Gerome-Elassaad/CodingIT,Correct,,Correct,,,
+P042,OpenWAM-Official/OpenWAM,Incorrect,Still wrong,Correct,,Correct,Correct
+P043,mortennordbye/homelab,Correct,,Correct,,,
+P044,andresayac/botmesh,Correct,,Correct,,,
+P045,netinvent/npbackup,Correct,,Correct,,,
+P046,HKUDS/DeepCode,Correct,,Incorrect,Broken formatting,Incorrect,Incorrect
+P047,eval-sys/mcpmark,Incorrect,Removed too much,Incorrect,Removed too much,,
+P048,Hommy-master/capcut-mate,Correct,,Correct,,,
+P049,eval-sys/mcpmark,Correct,,Correct,,,
+P050,eval-sys/mcpmark,Correct,,Correct,,,
+P051,mortennordbye/homelab,Incorrect,Invented,Incorrect,Invented,,
+P052,mortennordbye/homelab,Correct,,Correct,,,
+P053,OpenWAM-Official/OpenWAM,Incorrect,Still wrong,Correct,,Incorrect,Correct
+P054,antoninoLorenzo/AI-OPS,Correct,,Correct,,,
+P055,greenbone/gsa,Correct,,Correct,,,
+P056,HKUDS/DeepCode,Incorrect,Removed too much,Incorrect,Removed too much,,
+P057,netinvent/npbackup,Correct,,Correct,,,
+P058,OpenWAM-Official/OpenWAM,Correct,,Correct,,,
+P059,oculus42/short-uuid,Correct,,Correct,,,
+P060,mortennordbye/homelab,Incorrect,Broken formatting,Incorrect,Broken formatting,,
+P061,OpenWAM-Official/OpenWAM,Correct,,Correct,,,
+P062,OpenWAM-Official/OpenWAM,Incorrect,Still wrong,Correct,,Incorrect,Correct
+P063,HKUDS/DeepCode,Correct,,Correct,,,
+P064,eval-sys/mcpmark,Incorrect,Invented,Incorrect,Invented,,
+P065,OpenWAM-Official/OpenWAM,Correct,,Correct,,,
+P066,karimz1/imgcompress,Correct,,Correct,,,
+P067,OpenWAM-Official/OpenWAM,Correct,,Correct,,,
+P068,greenbone/gsa,Correct,,Correct,,,
+P069,hsandhu/mobilecode,Correct,,Correct,,,
+P070,eval-sys/mcpmark,Incorrect,Removed too much,Correct,,Incorrect,Incorrect
+P071,eval-sys/mcpmark,Correct,,Correct,,,
+P072,hsandhu/mobilecode,Correct,,Correct,,,
+P073,OpenWAM-Official/OpenWAM,Correct,,Correct,,,
+P074,eval-sys/mcpmark,Incorrect,Removed too much,Correct,,Incorrect,Incorrect
+P075,greenbone/gsa,Incorrect,Removed too much,Incorrect,Removed too much,,
+P076,OpenWAM-Official/OpenWAM,Incorrect,Still wrong,Correct,,Incorrect,Correct
+P077,netinvent/npbackup,Incorrect,Still wrong,Incorrect,Still wrong,,

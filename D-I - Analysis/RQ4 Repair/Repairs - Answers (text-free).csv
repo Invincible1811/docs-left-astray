@@ -1,0 +1,187 @@
+code,event_id,repository,prompt,model,action,fix_kind,prompt_tokens,answer_tokens,seconds
+P001,4860,Hommy-master/capcut-mate,R1,flash,remove,readme line removed,794,280,1.5
+P001,4860,Hommy-master/capcut-mate,R2,flash,remove,readme line removed,644,204,1.4
+P001,4860,Hommy-master/capcut-mate,R2,pro,remove,readme line removed,695,768,10.7
+P001,4860,Hommy-master/capcut-mate,R1,qwen,remove,readme line removed,788,71,22.3
+P002,5204,OpenWAM-Official/OpenWAM,R1,flash,remove,readme edited,4015,615,3.2
+P002,5204,OpenWAM-Official/OpenWAM,R2,flash,remove,readme edited,1422,573,3.2
+P002,5204,OpenWAM-Official/OpenWAM,R1,pro,replace,readme edited,4066,7579,71.9
+P002,5204,OpenWAM-Official/OpenWAM,R2,pro,replace,readme edited,1473,7424,71.0
+P003,6632,keta1930/agent-graph,R1,qwen,remove,readme line removed,2252,78,44.5
+P003,6632,keta1930/agent-graph,R2,qwen,replace,readme line removed,571,66,16.4
+P004,5141,OpenWAM-Official/OpenWAM,R1,qwen,remove,readme line removed,1813,68,41.1
+P005,6167,eval-sys/mcpmark,R2,pro,remove,readme edited,799,4342,43.4
+P006,7339,romankurnovskii/BrewMate,R1,flash,replace,readme edited,3552,233,1.5
+P006,7339,romankurnovskii/BrewMate,R1,pro,replace,readme edited,3603,1704,16.6
+P007,4770,HKUDS/DeepCode,R2,flash,replace,readme line removed,1278,4739,17.6
+P008,6169,eval-sys/mcpmark,R1,flash,replace,readme edited,3110,212,1.2
+P008,6169,eval-sys/mcpmark,R1,pro,replace,readme edited,3161,565,6.4
+P008,6169,eval-sys/mcpmark,R1,qwen,replace,readme edited,3086,101,63.6
+P009,6962,mortennordbye/homelab,R2,qwen,replace,readme line removed,604,88,20.1
+P010,5177,OpenWAM-Official/OpenWAM,R1,flash,remove,readme line removed,3017,148,1.4
+P010,5177,OpenWAM-Official/OpenWAM,R2,flash,remove,readme line removed,1692,148,1.2
+P010,5177,OpenWAM-Official/OpenWAM,R1,pro,remove,readme line removed,3068,806,8.7
+P010,5177,OpenWAM-Official/OpenWAM,R2,pro,remove,readme line removed,1743,1064,11.8
+P010,5177,OpenWAM-Official/OpenWAM,R2,qwen,remove,readme line removed,1711,67,58.4
+P011,5204,OpenWAM-Official/OpenWAM,R2,qwen,remove,readme edited,1454,75,34.7
+P012,7339,romankurnovskii/BrewMate,R2,flash,remove,readme edited,570,164,1.5
+P012,7339,romankurnovskii/BrewMate,R1,qwen,remove,readme edited,3362,71,60.8
+P012,7339,romankurnovskii/BrewMate,R2,qwen,remove,readme edited,538,71,29.7
+P013,4860,Hommy-master/capcut-mate,R2,qwen,remove,readme line removed,635,71,18.7
+P014,5202,OpenWAM-Official/OpenWAM,R1,flash,replace,readme edited,4015,6533,27.6
+P015,6306,greenbone/gsa,R2,pro,replace,readme edited,617,2478,24.4
+P016,6306,greenbone/gsa,R2,qwen,replace,readme edited,528,74,17.1
+P017,4748,Gerome-Elassaad/CodingIT,R2,qwen,replace,readme line removed,573,101,23.0
+P018,7010,netinvent/npbackup,R2,qwen,replace,readme line removed,680,88,21.4
+P019,5141,OpenWAM-Official/OpenWAM,R2,pro,replace,readme line removed,839,4890,48.8
+P020,5184,OpenWAM-Official/OpenWAM,R2,pro,replace,readme line removed,953,7642,78.1
+P021,5141,OpenWAM-Official/OpenWAM,R2,qwen,replace,readme line removed,814,96,26.3
+P022,5204,OpenWAM-Official/OpenWAM,R1,qwen,remove,readme edited,3918,75,76.5
+P023,5138,OpenWAM-Official/OpenWAM,R2,qwen,remove,readme line removed,830,72,21.0
+P024,6165,eval-sys/mcpmark,R2,qwen,replace,readme edited,706,90,22.9
+P025,6163,eval-sys/mcpmark,R1,flash,remove,readme edited,1716,268,1.7
+P025,6163,eval-sys/mcpmark,R2,flash,remove,readme edited,751,782,4.1
+P025,6163,eval-sys/mcpmark,R1,pro,remove,readme edited,1767,1153,11.2
+P025,6163,eval-sys/mcpmark,R2,pro,remove,readme edited,802,3632,39.2
+P025,6163,eval-sys/mcpmark,R1,qwen,remove,readme edited,1637,66,34.4
+P026,5181,OpenWAM-Official/OpenWAM,R1,flash,remove,readme line removed,2121,1302,6.1
+P026,5181,OpenWAM-Official/OpenWAM,R1,qwen,remove,readme line removed,2070,76,47.8
+P026,5181,OpenWAM-Official/OpenWAM,R2,qwen,remove,readme line removed,913,76,26.9
+P027,5543,andresayac/botmesh,R1,flash,remove,readme line removed,3316,204,3.0
+P027,5543,andresayac/botmesh,R2,flash,remove,readme line removed,613,131,1.3
+P027,5543,andresayac/botmesh,R1,pro,remove,readme line removed,3367,978,10.9
+P027,5543,andresayac/botmesh,R2,pro,remove,readme line removed,664,1710,19.8
+P027,5543,andresayac/botmesh,R1,qwen,remove,readme line removed,3074,71,65.4
+P027,5543,andresayac/botmesh,R2,qwen,remove,readme line removed,574,64,17.6
+P028,6966,mortennordbye/homelab,R1,pro,replace,readme line removed,1858,632,6.1
+P029,5167,OpenWAM-Official/OpenWAM,R1,flash,remove,readme line removed,2401,157,2.1
+P029,5167,OpenWAM-Official/OpenWAM,R2,flash,remove,readme line removed,703,151,1.2
+P029,5167,OpenWAM-Official/OpenWAM,R1,pro,remove,readme line removed,2452,733,8.0
+P029,5167,OpenWAM-Official/OpenWAM,R2,pro,remove,readme line removed,754,767,9.0
+P029,5167,OpenWAM-Official/OpenWAM,R1,qwen,remove,readme line removed,2349,70,45.7
+P029,5167,OpenWAM-Official/OpenWAM,R2,qwen,remove,readme line removed,705,64,20.0
+P030,4770,HKUDS/DeepCode,R1,flash,remove,readme line removed,2146,9810,40.5
+P031,5202,OpenWAM-Official/OpenWAM,R1,pro,replace,readme edited,4066,3713,37.9
+P032,5141,OpenWAM-Official/OpenWAM,R1,flash,replace,readme line removed,1867,446,2.0
+P032,5141,OpenWAM-Official/OpenWAM,R1,pro,replace,readme line removed,1918,1209,12.9
+P033,5184,OpenWAM-Official/OpenWAM,R1,qwen,remove,readme line removed,3392,71,68.0
+P033,5184,OpenWAM-Official/OpenWAM,R2,qwen,remove,readme line removed,928,75,23.3
+P034,6632,keta1930/agent-graph,R1,flash,replace,readme line removed,2356,337,1.8
+P034,6632,keta1930/agent-graph,R1,pro,replace,readme line removed,2407,328,4.9
+P035,6331,hsandhu/mobilecode,R1,flash,remove,readme line removed,3535,309,1.8
+P035,6331,hsandhu/mobilecode,R2,flash,remove,readme line removed,760,86,1.0
+P035,6331,hsandhu/mobilecode,R1,pro,remove,readme line removed,3586,898,11.0
+P035,6331,hsandhu/mobilecode,R2,pro,remove,readme line removed,811,663,7.8
+P035,6331,hsandhu/mobilecode,R1,qwen,remove,readme line removed,3314,76,60.6
+P035,6331,hsandhu/mobilecode,R2,qwen,remove,readme line removed,723,76,19.5
+P036,5184,OpenWAM-Official/OpenWAM,R2,flash,replace,readme line removed,902,1727,8.4
+P037,5184,OpenWAM-Official/OpenWAM,R1,pro,remove,readme line removed,3546,14813,153.5
+P038,4770,HKUDS/DeepCode,R2,pro,replace,readme line removed,1329,11225,100.7
+P039,6599,karimz1/imgcompress,R1,flash,replace,readme edited,1429,1984,8.3
+P039,6599,karimz1/imgcompress,R1,pro,replace,readme edited,1480,3484,35.6
+P040,4503,ChiChou/grapefruit,R1,flash,remove,readme line removed,1287,113,0.9
+P040,4503,ChiChou/grapefruit,R2,flash,remove,readme line removed,518,124,0.8
+P040,4503,ChiChou/grapefruit,R1,pro,remove,readme line removed,1338,925,10.0
+P040,4503,ChiChou/grapefruit,R2,pro,remove,readme line removed,569,446,6.3
+P040,4503,ChiChou/grapefruit,R1,qwen,remove,readme line removed,1211,69,49.8
+P040,4503,ChiChou/grapefruit,R2,qwen,remove,readme line removed,479,70,16.3
+P041,4748,Gerome-Elassaad/CodingIT,R1,flash,remove,readme line removed,3382,143,1.5
+P041,4748,Gerome-Elassaad/CodingIT,R2,flash,remove,readme line removed,603,180,1.8
+P041,4748,Gerome-Elassaad/CodingIT,R1,pro,remove,readme line removed,3433,555,6.7
+P041,4748,Gerome-Elassaad/CodingIT,R2,pro,remove,readme line removed,654,361,5.2
+P041,4748,Gerome-Elassaad/CodingIT,R1,qwen,remove,readme line removed,3285,68,63.6
+P042,5141,OpenWAM-Official/OpenWAM,R2,flash,replace,readme line removed,788,270,1.5
+P043,6966,mortennordbye/homelab,R1,flash,replace,readme line removed,1807,1580,5.8
+P044,5537,andresayac/botmesh,R1,pro,remove,readme line removed,3367,9776,99.4
+P044,5537,andresayac/botmesh,R2,pro,remove,readme line removed,664,5835,61.9
+P044,5537,andresayac/botmesh,R1,qwen,remove,readme line removed,3074,93,64.6
+P044,5537,andresayac/botmesh,R2,qwen,remove,readme line removed,574,73,18.8
+P045,7010,netinvent/npbackup,R1,flash,replace,readme line removed,1783,414,1.9
+P046,4770,HKUDS/DeepCode,R1,qwen,replace,readme line removed,2218,118,61.9
+P047,6171,eval-sys/mcpmark,R1,qwen,remove,readme edited,2801,63,52.7
+P048,4860,Hommy-master/capcut-mate,R1,pro,remove,readme line removed,845,3474,34.3
+P049,6171,eval-sys/mcpmark,R1,flash,replace,readme edited,2906,277,2.1
+P049,6171,eval-sys/mcpmark,R2,flash,replace,readme edited,575,211,1.3
+P049,6171,eval-sys/mcpmark,R1,pro,replace,readme edited,2957,625,6.7
+P049,6171,eval-sys/mcpmark,R2,pro,replace,readme edited,626,727,8.0
+P049,6171,eval-sys/mcpmark,R2,qwen,replace,readme edited,550,104,22.6
+P050,6165,eval-sys/mcpmark,R1,flash,remove,readme edited,2358,442,2.2
+P050,6165,eval-sys/mcpmark,R1,pro,remove,readme edited,2409,2202,21.1
+P050,6165,eval-sys/mcpmark,R2,pro,remove,readme edited,799,1292,14.6
+P050,6165,eval-sys/mcpmark,R1,qwen,remove,readme edited,2275,65,42.3
+P051,6966,mortennordbye/homelab,R2,qwen,replace,readme line removed,792,81,21.1
+P052,6962,mortennordbye/homelab,R1,flash,remove,readme line removed,1007,509,2.5
+P052,6962,mortennordbye/homelab,R1,pro,remove,readme line removed,1058,4344,41.4
+P052,6962,mortennordbye/homelab,R2,pro,remove,readme line removed,687,898,10.9
+P052,6962,mortennordbye/homelab,R1,qwen,remove,readme line removed,966,70,24.3
+P053,5202,OpenWAM-Official/OpenWAM,R2,flash,replace,readme edited,1422,4194,19.1
+P054,5652,antoninoLorenzo/AI-OPS,R1,flash,remove,readme edited,2682,361,2.1
+P054,5652,antoninoLorenzo/AI-OPS,R1,pro,remove,readme edited,2733,747,9.4
+P054,5652,antoninoLorenzo/AI-OPS,R1,qwen,remove,readme edited,2658,71,68.8
+P054,5652,antoninoLorenzo/AI-OPS,R2,qwen,remove,readme edited,565,73,18.5
+P055,6306,greenbone/gsa,R1,flash,replace,readme edited,896,618,4.1
+P056,4770,HKUDS/DeepCode,R2,qwen,remove,readme line removed,1364,77,30.6
+P057,7010,netinvent/npbackup,R1,pro,replace,readme line removed,1834,1922,18.1
+P058,5184,OpenWAM-Official/OpenWAM,R1,flash,remove,readme line removed,3495,2001,9.3
+P059,7022,oculus42/short-uuid,R1,flash,replace,readme edited,1085,207,1.2
+P059,7022,oculus42/short-uuid,R2,flash,replace,readme edited,643,233,1.5
+P059,7022,oculus42/short-uuid,R1,pro,replace,readme edited,1136,598,7.4
+P059,7022,oculus42/short-uuid,R2,pro,replace,readme edited,694,1141,10.9
+P059,7022,oculus42/short-uuid,R1,qwen,replace,readme edited,1088,89,28.7
+P059,7022,oculus42/short-uuid,R2,qwen,replace,readme edited,638,92,21.2
+P060,6966,mortennordbye/homelab,R1,qwen,replace,readme line removed,1689,106,40.1
+P061,5159,OpenWAM-Official/OpenWAM,R1,flash,remove,readme line removed,3472,147,1.5
+P061,5159,OpenWAM-Official/OpenWAM,R2,flash,remove,readme line removed,609,95,0.9
+P061,5159,OpenWAM-Official/OpenWAM,R1,pro,remove,readme line removed,3523,542,6.7
+P061,5159,OpenWAM-Official/OpenWAM,R2,pro,remove,readme line removed,660,1137,13.1
+P061,5159,OpenWAM-Official/OpenWAM,R1,qwen,remove,readme line removed,3290,74,70.9
+P061,5159,OpenWAM-Official/OpenWAM,R2,qwen,remove,readme line removed,584,69,17.9
+P062,5138,OpenWAM-Official/OpenWAM,R1,pro,replace,readme line removed,3709,4487,45.0
+P063,4770,HKUDS/DeepCode,R1,pro,replace,readme line removed,2197,14281,134.1
+P064,6163,eval-sys/mcpmark,R2,qwen,replace,readme edited,709,101,24.1
+P065,5177,OpenWAM-Official/OpenWAM,R1,qwen,remove,readme line removed,2875,66,193.7
+P066,6599,karimz1/imgcompress,R1,qwen,replace,readme edited,1372,63,28.6
+P067,5202,OpenWAM-Official/OpenWAM,R1,qwen,remove,readme edited,3918,75,79.5
+P067,5202,OpenWAM-Official/OpenWAM,R2,qwen,remove,readme edited,1454,75,36.7
+P068,6306,greenbone/gsa,R1,pro,replace,readme edited,947,1402,14.2
+P069,6357,hsandhu/mobilecode,R1,flash,remove,readme line removed,3547,413,2.2
+P069,6357,hsandhu/mobilecode,R2,flash,remove,readme line removed,772,124,1.0
+P069,6357,hsandhu/mobilecode,R1,pro,remove,readme line removed,3598,1207,14.2
+P069,6357,hsandhu/mobilecode,R2,pro,remove,readme line removed,823,1875,20.1
+P070,6169,eval-sys/mcpmark,R2,flash,remove,readme edited,751,1554,6.7
+P070,6169,eval-sys/mcpmark,R2,pro,remove,readme edited,802,1767,18.8
+P070,6169,eval-sys/mcpmark,R2,qwen,remove,readme edited,709,67,22.5
+P071,6167,eval-sys/mcpmark,R1,flash,replace,readme edited,2167,169,1.5
+P071,6167,eval-sys/mcpmark,R1,pro,replace,readme edited,2218,667,7.3
+P071,6167,eval-sys/mcpmark,R1,qwen,replace,readme edited,2039,101,44.4
+P072,6357,hsandhu/mobilecode,R1,qwen,remove,readme line removed,3314,72,59.6
+P072,6357,hsandhu/mobilecode,R2,qwen,remove,readme line removed,723,71,19.4
+P073,5181,OpenWAM-Official/OpenWAM,R1,pro,remove,readme line removed,2172,8804,86.2
+P074,6167,eval-sys/mcpmark,R2,qwen,remove,readme edited,709,68,18.5
+P075,6306,greenbone/gsa,R1,qwen,replace,readme edited,854,66,22.5
+P076,5202,OpenWAM-Official/OpenWAM,R2,pro,replace,readme edited,1473,8822,87.3
+P077,7010,netinvent/npbackup,R1,qwen,replace,readme line removed,1662,106,40.1
+,5138,OpenWAM-Official/OpenWAM,R1,flash,not enough information,readme line removed,3658,4704,21.9
+,5138,OpenWAM-Official/OpenWAM,R2,flash,not enough information,readme line removed,804,276,1.8
+,5138,OpenWAM-Official/OpenWAM,R2,pro,not enough information,readme line removed,855,1565,17.0
+,5138,OpenWAM-Official/OpenWAM,R1,qwen,not enough information,readme line removed,3506,58,64.4
+,5181,OpenWAM-Official/OpenWAM,R2,flash,not enough information,readme line removed,892,503,3.2
+,5181,OpenWAM-Official/OpenWAM,R2,pro,not enough information,readme line removed,943,1865,20.6
+,5537,andresayac/botmesh,R1,flash,not enough information,readme line removed,3316,305,2.0
+,5537,andresayac/botmesh,R2,flash,not enough information,readme line removed,613,449,2.4
+,5652,antoninoLorenzo/AI-OPS,R2,flash,not enough information,readme edited,591,341,2.3
+,5652,antoninoLorenzo/AI-OPS,R2,pro,not enough information,readme edited,642,2840,31.1
+,6165,eval-sys/mcpmark,R2,flash,not enough information,readme edited,748,444,2.8
+,6167,eval-sys/mcpmark,R2,flash,not enough information,readme edited,748,201,2.1
+,6306,greenbone/gsa,R2,flash,not enough information,readme edited,566,420,2.4
+,6599,karimz1/imgcompress,R2,flash,not enough information,readme edited,720,537,4.4
+,6599,karimz1/imgcompress,R2,pro,not enough information,readme edited,771,1943,21.1
+,6599,karimz1/imgcompress,R2,qwen,no usable answer,readme edited,692,104,23.9
+,6632,keta1930/agent-graph,R2,flash,not enough information,readme line removed,576,298,1.7
+,6632,keta1930/agent-graph,R2,pro,not enough information,readme line removed,627,2181,23.5
+,6962,mortennordbye/homelab,R2,flash,not enough information,readme line removed,636,284,3.1
+,6966,mortennordbye/homelab,R2,flash,not enough information,readme line removed,824,276,1.7
+,6966,mortennordbye/homelab,R2,pro,not enough information,readme line removed,875,3778,35.0
+,7010,netinvent/npbackup,R2,flash,not enough information,readme line removed,724,184,1.2
+,7010,netinvent/npbackup,R2,pro,not enough information,readme line removed,775,513,6.2
+,7339,romankurnovskii/BrewMate,R2,pro,not enough information,readme edited,621,1320,14.4

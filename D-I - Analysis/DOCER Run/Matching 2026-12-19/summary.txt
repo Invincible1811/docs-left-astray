@@ -1,0 +1,11 @@
+Projects: 200; DOCER finished: 193; with a report: 190
+DOCER warnings: 1665; matched to a claim: 182; DOCER-only items (no claim): 1314
+
+Set A (types 1-6), all claims, M1+M2: 10564 claims; proposed only 151; DOCER only 166; both 55; neither 10192
+Set A (types 1-6), all claims, M1 only: 10564 claims; proposed only 154; DOCER only 141; both 52; neither 10217
+Set A (types 1-6), README.md only, M1+M2: 10383 claims; proposed only 151; DOCER only 166; both 55; neither 10011
+Set A (types 1-6), README.md only, M1 only: 10383 claims; proposed only 154; DOCER only 141; both 52; neither 10036
+Set B (types 3-4), all claims, M1+M2: 6164 claims; proposed only 68; DOCER only 133; both 48; neither 5915
+Set B (types 3-4), all claims, M1 only: 6164 claims; proposed only 68; DOCER only 126; both 48; neither 5922
+Set B (types 3-4), README.md only, M1+M2: 6017 claims; proposed only 68; DOCER only 133; both 48; neither 5768
+Set B (types 3-4), README.md only, M1 only: 6017 claims; proposed only 68; DOCER only 126; both 48; neither 5775

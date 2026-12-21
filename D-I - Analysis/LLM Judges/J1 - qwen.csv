@@ -1,0 +1,235 @@
+no,group,repository,event_id,label,majority,call,readme_status,decision,calls,prompt_tokens,answer_tokens,seconds,served_by,model,prompt_id
+1,proposed only,stripe/stripe-node,7477,No drift,confirm,1,project item,confirm,0,2411,75,109.5,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+1,proposed only,stripe/stripe-node,7477,No drift,confirm,2,project item,confirm,0,2411,75,15.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+1,proposed only,stripe/stripe-node,7477,No drift,confirm,3,project item,confirm,0,2411,75,16.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+3,proposed only,Gerome-Elassaad/CodingIT,4748,Drift,confirm,1,project item,confirm,0,3076,72,59.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+3,proposed only,Gerome-Elassaad/CodingIT,4748,Drift,confirm,2,project item,confirm,0,3076,72,11.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+3,proposed only,Gerome-Elassaad/CodingIT,4748,Drift,confirm,3,project item,confirm,0,3076,72,14.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+5,both,OpenWAM-Official/OpenWAM,5141,Drift,confirm,1,project item,confirm,0,859,67,30.5,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+5,both,OpenWAM-Official/OpenWAM,5141,Drift,confirm,2,project item,confirm,0,859,67,16.5,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+5,both,OpenWAM-Official/OpenWAM,5141,Drift,confirm,3,project item,confirm,0,859,67,11.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+6,both,Borewit/musicbrainz-api,4482,Drift,confirm,1,project item,confirm,0,1448,78,34.5,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+6,both,Borewit/musicbrainz-api,4482,Drift,confirm,2,project item,confirm,0,1448,78,12.6,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+6,both,Borewit/musicbrainz-api,4482,Drift,confirm,3,project item,confirm,0,1448,78,13.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+8,proposed only,hsandhu/mobilecode,6331,Drift,reject,1,project item,reject,0,3011,85,61.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+8,proposed only,hsandhu/mobilecode,6331,Drift,reject,2,project item,reject,0,3011,85,14.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+8,proposed only,hsandhu/mobilecode,6331,Drift,reject,3,project item,reject,0,3011,85,14.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+9,both,OpenWAM-Official/OpenWAM,5131,No drift,confirm,1,project item,confirm,0,3223,71,58.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+9,both,OpenWAM-Official/OpenWAM,5131,No drift,confirm,2,project item,confirm,0,3223,71,11.7,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+9,both,OpenWAM-Official/OpenWAM,5131,No drift,confirm,3,project item,confirm,0,3223,71,12.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+14,proposed only,karimz1/imgcompress,6599,Drift,confirm,1,project item,confirm,0,1337,72,30.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+14,proposed only,karimz1/imgcompress,6599,Drift,confirm,2,project item,confirm,0,1337,72,11.6,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+14,proposed only,karimz1/imgcompress,6599,Drift,confirm,3,project item,confirm,0,1337,72,12.7,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+18,both,stripe/stripe-node,7484,Drift,confirm,1,project item,confirm,0,2819,93,59.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+18,both,stripe/stripe-node,7484,Drift,confirm,2,project item,confirm,0,2819,93,15.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+18,both,stripe/stripe-node,7484,Drift,confirm,3,project item,confirm,0,2819,93,15.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+19,both,OpenWAM-Official/OpenWAM,5138,Drift,confirm,1,project item,confirm,0,2552,81,48.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+19,both,OpenWAM-Official/OpenWAM,5138,Drift,confirm,2,project item,confirm,0,2552,81,13.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+19,both,OpenWAM-Official/OpenWAM,5138,Drift,confirm,3,project item,confirm,0,2552,81,13.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+21,proposed only,emdgroup/baybe,6127,Drift,confirm,1,project item,confirm,0,2741,71,50.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+21,proposed only,emdgroup/baybe,6127,Drift,confirm,2,project item,confirm,0,2741,71,11.5,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+21,proposed only,emdgroup/baybe,6127,Drift,confirm,3,project item,confirm,0,2741,71,11.6,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+23,both,just1and0/React-Native-Paystack-WebView,6546,Drift,confirm,1,project item,confirm,0,1637,98,37.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+23,both,just1and0/React-Native-Paystack-WebView,6546,Drift,confirm,2,project item,confirm,0,1637,98,15.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+23,both,just1and0/React-Native-Paystack-WebView,6546,Drift,confirm,3,project item,confirm,0,1637,98,15.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+25,both,ddh0/easy-llama,5995,Drift,confirm,1,project item,confirm,0,1072,57,23.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+25,both,ddh0/easy-llama,5995,Drift,confirm,2,project item,confirm,0,1072,57,8.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+25,both,ddh0/easy-llama,5995,Drift,confirm,3,project item,confirm,0,1072,57,9.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+28,proposed only,antoninoLorenzo/AI-OPS,5652,Drift,confirm,1,project item,confirm,0,2351,65,48.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+28,proposed only,antoninoLorenzo/AI-OPS,5652,Drift,confirm,2,project item,confirm,0,2351,65,10.5,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+28,proposed only,antoninoLorenzo/AI-OPS,5652,Drift,confirm,3,project item,confirm,0,2351,65,10.7,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+30,both,stefanw/bibbot,7452,Drift,confirm,1,project item,confirm,0,3820,54,64.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+30,both,stefanw/bibbot,7452,Drift,confirm,2,project item,confirm,0,3820,54,9.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+30,both,stefanw/bibbot,7452,Drift,confirm,3,project item,confirm,0,3820,54,9.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+31,both,cicirello/user-statistician,5922,Drift,confirm,1,project item,confirm,0,1207,125,35.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+31,both,cicirello/user-statistician,5922,Drift,confirm,2,project item,confirm,0,1207,125,21.7,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+31,both,cicirello/user-statistician,5922,Drift,confirm,3,project item,confirm,0,1207,125,19.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+32,both,eval-sys/mcpmark,6165,Drift,confirm,1,project item,confirm,0,2103,93,44.6,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+32,both,eval-sys/mcpmark,6165,Drift,confirm,2,project item,confirm,0,2103,93,15.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+32,both,eval-sys/mcpmark,6165,Drift,confirm,3,project item,confirm,0,2103,93,15.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+36,both,OpenWAM-Official/OpenWAM,5159,Drift,confirm,1,project item,confirm,0,2604,76,49.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+36,both,OpenWAM-Official/OpenWAM,5159,Drift,confirm,2,project item,confirm,0,2604,91,15.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+36,both,OpenWAM-Official/OpenWAM,5159,Drift,confirm,3,project item,confirm,0,2604,91,14.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+37,proposed only,babel/babel,5769,Drift,confirm,1,project item,confirm,0,2385,74,45.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+37,proposed only,babel/babel,5769,Drift,confirm,2,project item,confirm,0,2385,74,12.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+37,proposed only,babel/babel,5769,Drift,confirm,3,project item,confirm,0,2385,74,12.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+38,proposed only,vinta/hal-9000,7678,Drift,confirm,1,project item,confirm,0,1338,65,28.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+38,proposed only,vinta/hal-9000,7678,Drift,confirm,2,project item,confirm,0,1338,65,10.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+38,proposed only,vinta/hal-9000,7678,Drift,confirm,3,project item,confirm,0,1338,65,10.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+39,both,stefanw/bibbot,7448,Drift,confirm,1,project item,confirm,0,903,64,22.7,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+39,both,stefanw/bibbot,7448,Drift,confirm,2,project item,confirm,0,903,64,10.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+39,both,stefanw/bibbot,7448,Drift,confirm,3,project item,confirm,0,903,64,10.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+40,both,just1and0/React-Native-Paystack-WebView,6564,Drift,confirm,1,project item,confirm,0,1637,77,35.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+40,both,just1and0/React-Native-Paystack-WebView,6564,Drift,confirm,2,project item,confirm,0,1637,77,17.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+40,both,just1and0/React-Native-Paystack-WebView,6564,Drift,confirm,3,project item,confirm,0,1637,77,12.5,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+44,proposed only,greenbone/gsa,6266,Drift,confirm,1,project item,confirm,0,2981,64,57.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+44,proposed only,greenbone/gsa,6266,Drift,confirm,2,project item,confirm,0,2981,64,10.7,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+44,proposed only,greenbone/gsa,6266,Drift,confirm,3,project item,confirm,0,2981,64,11.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+45,both,mikepenz/release-changelog-builder-action,6894,Drift,reject,1,example,reject,0,1318,78,31.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+45,both,mikepenz/release-changelog-builder-action,6894,Drift,reject,2,example,reject,0,1318,78,12.5,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+45,both,mikepenz/release-changelog-builder-action,6894,Drift,reject,3,example,reject,0,1318,78,12.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+46,both,just1and0/React-Native-Paystack-WebView,6579,No drift,confirm,1,project item,confirm,0,1616,89,36.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+46,both,just1and0/React-Native-Paystack-WebView,6579,No drift,confirm,2,project item,confirm,0,1616,89,15.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+46,both,just1and0/React-Native-Paystack-WebView,6579,No drift,confirm,3,project item,confirm,0,1616,89,14.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+47,both,eval-sys/mcpmark,6171,Drift,confirm,1,project item,confirm,0,2737,81,53.7,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+47,both,eval-sys/mcpmark,6171,Drift,confirm,2,project item,confirm,0,2737,81,14.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+47,both,eval-sys/mcpmark,6171,Drift,confirm,3,project item,confirm,0,2737,81,13.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+48,proposed only,oculus42/short-uuid,7022,Drift,confirm,1,project item,confirm,0,1130,85,29.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+48,proposed only,oculus42/short-uuid,7022,Drift,confirm,2,project item,confirm,0,1130,85,14.7,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+48,proposed only,oculus42/short-uuid,7022,Drift,confirm,3,project item,confirm,0,1130,85,14.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+51,both,just1and0/React-Native-Paystack-WebView,6573,No drift,confirm,1,project item,confirm,0,1633,85,37.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+51,both,just1and0/React-Native-Paystack-WebView,6573,No drift,confirm,2,project item,confirm,0,1633,86,13.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+51,both,just1and0/React-Native-Paystack-WebView,6573,No drift,confirm,3,project item,confirm,0,1633,86,15.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+52,both,cicirello/user-statistician,5914,Drift,confirm,1,project item,confirm,0,889,83,28.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+52,both,cicirello/user-statistician,5914,Drift,confirm,2,project item,confirm,0,889,83,13.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+52,both,cicirello/user-statistician,5914,Drift,confirm,3,project item,confirm,0,889,83,13.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+54,both,OpenWAM-Official/OpenWAM,5167,Drift,confirm,1,project item,confirm,0,1535,91,35.5,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+54,both,OpenWAM-Official/OpenWAM,5167,Drift,confirm,2,project item,confirm,0,1535,91,14.6,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+54,both,OpenWAM-Official/OpenWAM,5167,Drift,confirm,3,project item,confirm,0,1535,91,14.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+55,both,pipecat-ai/pipecat,7158,Drift,confirm,1,project item,confirm,0,1444,80,32.6,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+55,both,pipecat-ai/pipecat,7158,Drift,confirm,2,project item,confirm,0,1444,80,12.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+55,both,pipecat-ai/pipecat,7158,Drift,confirm,3,project item,confirm,0,1444,80,12.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+57,both,BindsNET/bindsnet,4471,Drift,confirm,1,project item,confirm,0,3430,101,66.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+57,both,BindsNET/bindsnet,4471,Drift,confirm,2,project item,confirm,0,3430,101,16.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+57,both,BindsNET/bindsnet,4471,Drift,confirm,3,project item,confirm,0,3430,101,16.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+58,proposed only,mortennordbye/homelab,6966,Drift,confirm,1,project item,confirm,0,1645,62,32.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+58,proposed only,mortennordbye/homelab,6966,Drift,confirm,2,project item,confirm,0,1645,62,9.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+58,proposed only,mortennordbye/homelab,6966,Drift,confirm,3,project item,confirm,0,1645,62,9.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+60,proposed only,hsandhu/mobilecode,6357,Drift,reject,1,project item,reject,0,3008,87,57.5,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+60,proposed only,hsandhu/mobilecode,6357,Drift,reject,2,project item,reject,0,3008,87,14.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+60,proposed only,hsandhu/mobilecode,6357,Drift,reject,3,project item,reject,0,3008,87,14.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+65,proposed only,Rich-Harris/magic-string,5247,Drift,confirm,1,project item,confirm,0,1233,88,30.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+65,proposed only,Rich-Harris/magic-string,5247,Drift,confirm,2,project item,confirm,0,1233,88,13.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+65,proposed only,Rich-Harris/magic-string,5247,Drift,confirm,3,project item,confirm,0,1233,88,14.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+66,both,OpenWAM-Official/OpenWAM,5211,No drift,reject,1,project item,reject,0,2591,94,51.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+66,both,OpenWAM-Official/OpenWAM,5211,No drift,reject,2,project item,reject,0,2591,94,15.5,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+66,both,OpenWAM-Official/OpenWAM,5211,No drift,reject,3,project item,reject,0,2591,94,15.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+67,both,hossein-zare/react-native-dropdown-picker,6312,No drift,confirm,1,project item,confirm,0,2405,72,47.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+67,both,hossein-zare/react-native-dropdown-picker,6312,No drift,confirm,2,project item,confirm,0,2405,72,12.7,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+67,both,hossein-zare/react-native-dropdown-picker,6312,No drift,confirm,3,project item,confirm,0,2405,72,11.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+68,proposed only,aerleon/aerleon,5464,Drift,confirm,1,project item,confirm,0,2287,68,43.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+68,proposed only,aerleon/aerleon,5464,Drift,confirm,2,project item,confirm,0,2287,68,11.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+68,proposed only,aerleon/aerleon,5464,Drift,confirm,3,project item,confirm,0,2287,68,11.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+69,both,BindsNET/bindsnet,4476,Drift,confirm,1,project item,confirm,0,3429,101,66.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+69,both,BindsNET/bindsnet,4476,Drift,confirm,2,project item,confirm,0,3429,101,17.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+69,both,BindsNET/bindsnet,4476,Drift,confirm,3,project item,confirm,0,3429,101,17.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+71,proposed only,stefanw/bibbot,7456,Drift,confirm,1,project item,confirm,0,3103,74,58.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+71,proposed only,stefanw/bibbot,7456,Drift,confirm,2,project item,confirm,0,3103,74,15.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+71,proposed only,stefanw/bibbot,7456,Drift,confirm,3,project item,confirm,0,3103,74,13.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+76,both,romankurnovskii/BrewMate,7339,Drift,confirm,1,project item,confirm,0,3016,57,53.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+76,both,romankurnovskii/BrewMate,7339,Drift,confirm,2,project item,confirm,0,3016,57,12.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+76,both,romankurnovskii/BrewMate,7339,Drift,confirm,3,project item,confirm,0,3016,57,11.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+78,proposed only,cicirello/user-statistician,5926,Drift,reject,1,project item,reject,0,1536,90,36.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+78,proposed only,cicirello/user-statistician,5926,Drift,reject,2,project item,reject,0,1536,83,23.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+78,proposed only,cicirello/user-statistician,5926,Drift,reject,3,project item,reject,0,1536,83,19.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+79,both,just1and0/React-Native-Paystack-WebView,6582,No drift,confirm,1,project item,confirm,0,1585,96,37.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+79,both,just1and0/React-Native-Paystack-WebView,6582,No drift,confirm,2,project item,confirm,0,1585,96,15.6,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+79,both,just1and0/React-Native-Paystack-WebView,6582,No drift,confirm,3,project item,confirm,0,1585,96,15.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+81,both,HyperionGray/python-chrome-devtools-protocol,4882,No drift,confirm,1,project item,confirm,0,2790,76,52.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+81,both,HyperionGray/python-chrome-devtools-protocol,4882,No drift,confirm,2,project item,confirm,0,2790,76,12.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+81,both,HyperionGray/python-chrome-devtools-protocol,4882,No drift,confirm,3,project item,confirm,0,2790,76,12.5,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+82,both,hossein-zare/react-native-dropdown-picker,6315,No drift,confirm,1,project item,confirm,0,2401,71,44.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+82,both,hossein-zare/react-native-dropdown-picker,6315,No drift,confirm,2,project item,confirm,0,2401,71,11.5,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+82,both,hossein-zare/react-native-dropdown-picker,6315,No drift,confirm,3,project item,confirm,0,2401,71,11.6,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+83,both,OpenWAM-Official/OpenWAM,5181,Drift,confirm,1,project item,confirm,0,1648,83,36.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+83,both,OpenWAM-Official/OpenWAM,5181,Drift,confirm,2,project item,confirm,0,1648,83,13.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+83,both,OpenWAM-Official/OpenWAM,5181,Drift,confirm,3,project item,confirm,0,1648,83,13.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+85,both,srdjan/react-multistep,7398,No drift,confirm,1,project item,confirm,0,2899,68,52.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+85,both,srdjan/react-multistep,7398,No drift,confirm,2,project item,confirm,0,2899,68,11.5,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+85,both,srdjan/react-multistep,7398,No drift,confirm,3,project item,confirm,0,2899,68,11.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+87,both,chemplexity/molecules,5859,No drift,confirm,1,project item,confirm,0,3323,67,67.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+87,both,chemplexity/molecules,5859,No drift,confirm,2,project item,confirm,0,3323,67,15.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+87,both,chemplexity/molecules,5859,No drift,confirm,3,project item,confirm,0,3323,67,11.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+88,both,OpenWAM-Official/OpenWAM,5204,Drift,confirm,1,project item,confirm,0,2907,78,56.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+88,both,OpenWAM-Official/OpenWAM,5204,Drift,confirm,2,project item,confirm,0,2907,78,13.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+88,both,OpenWAM-Official/OpenWAM,5204,Drift,confirm,3,project item,confirm,0,2907,78,13.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+89,proposed only,greenbone/gsa,6306,Drift,confirm,1,project item,confirm,0,977,71,24.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+89,proposed only,greenbone/gsa,6306,Drift,confirm,2,project item,confirm,0,977,71,12.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+89,proposed only,greenbone/gsa,6306,Drift,confirm,3,project item,confirm,0,977,71,12.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+90,both,ddh0/easy-llama,5989,Drift,confirm,1,project item,confirm,0,2621,75,50.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+90,both,ddh0/easy-llama,5989,Drift,confirm,2,project item,confirm,0,2621,75,12.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+90,both,ddh0/easy-llama,5989,Drift,confirm,3,project item,confirm,0,2621,75,12.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+92,proposed only,Hommy-master/capcut-mate,4860,Drift,confirm,1,project item,confirm,0,797,59,23.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+92,proposed only,Hommy-master/capcut-mate,4860,Drift,confirm,2,project item,confirm,0,797,59,10.6,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+92,proposed only,Hommy-master/capcut-mate,4860,Drift,confirm,3,project item,confirm,0,797,59,10.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+94,proposed only,keta1930/agent-graph,6632,Drift,confirm,1,project item,confirm,0,1493,53,29.5,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+94,proposed only,keta1930/agent-graph,6632,Drift,confirm,2,project item,confirm,0,1493,53,9.6,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+94,proposed only,keta1930/agent-graph,6632,Drift,confirm,3,project item,confirm,0,1493,53,10.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+96,both,AndreaFerrante/Orderflow,4460,Drift,confirm,1,project item,confirm,0,827,77,28.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+96,both,AndreaFerrante/Orderflow,4460,Drift,confirm,2,project item,confirm,0,827,76,12.7,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+96,both,AndreaFerrante/Orderflow,4460,Drift,confirm,3,project item,confirm,0,827,76,12.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+97,both,OpenWAM-Official/OpenWAM,5177,Drift,confirm,1,project item,confirm,0,1092,71,26.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+97,both,OpenWAM-Official/OpenWAM,5177,Drift,confirm,2,project item,confirm,0,1092,71,11.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+97,both,OpenWAM-Official/OpenWAM,5177,Drift,confirm,3,project item,confirm,0,1092,71,11.5,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+99,both,eval-sys/mcpmark,6169,Drift,confirm,1,project item,confirm,0,2867,79,55.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+99,both,eval-sys/mcpmark,6169,Drift,confirm,2,project item,confirm,0,2867,79,12.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+99,both,eval-sys/mcpmark,6169,Drift,confirm,3,project item,confirm,0,2867,79,13.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+100,proposed only,antoninoLorenzo/AI-OPS,5638,Drift,confirm,1,project item,confirm,0,1480,68,31.7,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+100,proposed only,antoninoLorenzo/AI-OPS,5638,Drift,confirm,2,project item,confirm,0,1480,68,10.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+100,proposed only,antoninoLorenzo/AI-OPS,5638,Drift,confirm,3,project item,confirm,0,1480,68,10.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+102,both,ChiChou/grapefruit,4503,Drift,confirm,1,project item,confirm,0,1152,65,26.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+102,both,ChiChou/grapefruit,4503,Drift,confirm,2,project item,confirm,0,1152,65,10.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+102,both,ChiChou/grapefruit,4503,Drift,confirm,3,project item,confirm,0,1152,65,11.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+108,both,OpenWAM-Official/OpenWAM,5184,Drift,confirm,1,project item,confirm,0,2867,78,55.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+108,both,OpenWAM-Official/OpenWAM,5184,Drift,confirm,2,project item,confirm,0,2867,78,12.7,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+108,both,OpenWAM-Official/OpenWAM,5184,Drift,confirm,3,project item,confirm,0,2867,78,13.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+109,both,just1and0/React-Native-Paystack-WebView,6567,Drift,confirm,1,project item,confirm,0,1634,92,37.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+109,both,just1and0/React-Native-Paystack-WebView,6567,Drift,confirm,2,project item,confirm,0,1634,92,15.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+109,both,just1and0/React-Native-Paystack-WebView,6567,Drift,confirm,3,project item,confirm,0,1634,92,14.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+111,both,just1and0/React-Native-Paystack-WebView,6576,No drift,confirm,1,project item,confirm,0,1634,77,34.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+111,both,just1and0/React-Native-Paystack-WebView,6576,No drift,confirm,2,project item,confirm,0,1634,77,12.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+111,both,just1and0/React-Native-Paystack-WebView,6576,No drift,confirm,3,project item,confirm,0,1634,77,13.6,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+112,both,netinvent/npbackup,7010,Drift,confirm,1,project item,confirm,0,1639,73,34.7,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+112,both,netinvent/npbackup,7010,Drift,confirm,2,project item,confirm,0,1639,73,11.7,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+112,both,netinvent/npbackup,7010,Drift,confirm,3,project item,confirm,0,1639,73,11.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+113,both,HKUDS/DeepCode,4781,No drift,confirm,1,project item,confirm,0,3021,79,59.7,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+113,both,HKUDS/DeepCode,4781,No drift,confirm,2,project item,confirm,0,3021,79,126.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+113,both,HKUDS/DeepCode,4781,No drift,confirm,3,project item,confirm,0,3021,79,13.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+115,both,just1and0/React-Native-Paystack-WebView,6561,No drift,confirm,1,project item,confirm,0,1596,91,36.6,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+115,both,just1and0/React-Native-Paystack-WebView,6561,No drift,confirm,2,project item,confirm,0,1596,91,45.5,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+115,both,just1and0/React-Native-Paystack-WebView,6561,No drift,confirm,3,project item,confirm,0,1596,91,29.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+117,both,just1and0/React-Native-Paystack-WebView,6570,Drift,confirm,1,project item,confirm,0,1634,95,61.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+117,both,just1and0/React-Native-Paystack-WebView,6570,Drift,confirm,2,project item,confirm,0,1634,95,17.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+117,both,just1and0/React-Native-Paystack-WebView,6570,Drift,confirm,3,project item,confirm,0,1634,95,16.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+119,both,eval-sys/mcpmark,6163,Drift,confirm,1,project item,confirm,0,1427,85,56.6,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+119,both,eval-sys/mcpmark,6163,Drift,confirm,2,project item,confirm,0,1427,85,25.6,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+119,both,eval-sys/mcpmark,6163,Drift,confirm,3,project item,confirm,0,1427,85,23.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+124,both,andresayac/botmesh,5537,Drift,confirm,1,project item,confirm,0,2674,69,71.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+124,both,andresayac/botmesh,5537,Drift,confirm,2,project item,confirm,0,2674,69,15.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+124,both,andresayac/botmesh,5537,Drift,confirm,3,project item,confirm,0,2674,69,16.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+125,both,stefanw/bibbot,7450,Drift,confirm,1,project item,confirm,0,2098,61,75.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+125,both,stefanw/bibbot,7450,Drift,confirm,2,project item,confirm,0,2098,61,19.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+125,both,stefanw/bibbot,7450,Drift,confirm,3,project item,confirm,0,2098,61,22.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+126,both,stefanw/bibbot,7446,Drift,confirm,1,project item,confirm,0,882,94,48.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+126,both,stefanw/bibbot,7446,Drift,confirm,2,project item,confirm,0,882,100,28.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+126,both,stefanw/bibbot,7446,Drift,confirm,3,project item,confirm,0,882,100,36.6,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+129,both,OpenWAM-Official/OpenWAM,5202,Drift,confirm,1,project item,confirm,0,2907,93,122.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+129,both,OpenWAM-Official/OpenWAM,5202,Drift,confirm,2,project item,confirm,0,2907,93,23.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+129,both,OpenWAM-Official/OpenWAM,5202,Drift,confirm,3,project item,confirm,0,2907,93,20.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+130,proposed only,mjswensen/themer,6927,No drift,confirm,1,project item,confirm,0,1041,70,36.7,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+130,proposed only,mjswensen/themer,6927,No drift,confirm,2,project item,confirm,0,1041,70,15.6,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+130,proposed only,mjswensen/themer,6927,No drift,confirm,3,project item,confirm,0,1041,70,11.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+132,both,mortennordbye/homelab,6962,Drift,confirm,1,project item,confirm,0,928,70,35.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+132,both,mortennordbye/homelab,6962,Drift,confirm,2,project item,confirm,0,928,70,14.3,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+132,both,mortennordbye/homelab,6962,Drift,confirm,3,project item,confirm,0,928,70,17.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+133,both,quasarframework/quasar-testing,7202,No drift,confirm,1,project item,confirm,0,1017,92,47.7,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+133,both,quasarframework/quasar-testing,7202,No drift,confirm,2,project item,confirm,0,1017,92,21.7,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+133,both,quasarframework/quasar-testing,7202,No drift,confirm,3,project item,confirm,0,1017,92,29.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+138,both,stefanw/bibbot,7454,Drift,confirm,1,project item,confirm,0,1627,68,60.5,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+138,both,stefanw/bibbot,7454,Drift,confirm,2,project item,confirm,0,1627,68,15.7,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+138,both,stefanw/bibbot,7454,Drift,confirm,3,project item,confirm,0,1627,68,21.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+140,both,andresayac/botmesh,5543,Drift,confirm,1,project item,confirm,0,2645,81,103.6,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+140,both,andresayac/botmesh,5543,Drift,confirm,2,project item,confirm,0,2645,81,37.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+140,both,andresayac/botmesh,5543,Drift,confirm,3,project item,confirm,0,2645,81,16.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+141,both,HKUDS/DeepCode,4770,Drift,confirm,1,project item,confirm,0,1535,72,52.1,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+141,both,HKUDS/DeepCode,4770,Drift,confirm,2,project item,confirm,0,1535,72,19.4,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+141,both,HKUDS/DeepCode,4770,Drift,confirm,3,project item,confirm,0,1535,72,12.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+142,proposed only,greenbone/gsa,6308,Drift,confirm,1,project item,confirm,0,1101,70,26.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+142,proposed only,greenbone/gsa,6308,Drift,confirm,2,project item,confirm,0,1101,70,11.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+142,proposed only,greenbone/gsa,6308,Drift,confirm,3,project item,confirm,0,1101,70,11.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+143,both,eval-sys/mcpmark,6167,Drift,confirm,1,project item,confirm,0,1830,66,36.6,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+143,both,eval-sys/mcpmark,6167,Drift,confirm,2,project item,confirm,0,1830,66,15.0,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+143,both,eval-sys/mcpmark,6167,Drift,confirm,3,project item,confirm,0,1830,66,14.2,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+148,both,pathwaycom/serviette,7102,Drift,confirm,1,project item,confirm,0,3691,76,112.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+148,both,pathwaycom/serviette,7102,Drift,confirm,2,project item,confirm,0,3691,81,23.9,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a
+148,both,pathwaycom/serviette,7102,Drift,confirm,3,project item,confirm,0,3691,81,26.8,qwen2.5-coder:7b,qwen2.5-coder:7b,f01c82d3ab2a

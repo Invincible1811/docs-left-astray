@@ -1,0 +1,86 @@
+Collection record
+=================
+
+1. Cloning (29 November 2026)
+   Script:   B - Collection/scripts/clone_repositories.py
+   Command:  git clone --single-branch --no-tags <url>.git
+             (full history of the default branch; no --depth limit)
+   Result:   development set 20 of 20 cloned; study set 200 of 200 cloned; 0 failures
+   Log:      B - Collection/clone_log.csv
+
+   Verification
+   - clone_log.csv holds 220 rows, all with status "cloned"; the names match
+     final_sample.csv and every clone's origin URL matches the sampled URL.
+   - No clone is shallow, and git fsck --connectivity-only reports no errors.
+   - The HEAD commit of every clone equals the head_commit recorded in clone_log.csv.
+     These commits define the snapshot analysed; all analyses use the clones,
+     not the live repositories.
+   - Every HEAD commit falls within the 12-month activity window, and every clone
+     contains a Markdown README in its root.
+   - For every repository, the number of commits reachable from HEAD is at least
+     the number reported by SEART.
+   - 38 repositories have fewer than 200 first-parent commits. This is expected:
+     SEART counts all commits, whereas the analysis reads first-parent commits only.
+   - One repository changed its default branch after the SEART export
+     (muxinc/mux-ts, master -> main); the current default branch was cloned.
+
+2. Language data (29 November 2026)
+   Script:   B - Collection/scripts/get_language_bytes.py
+   Source:   GitHub REST API, GET /repos/{owner}/{repo}/languages (bytes per language
+             measured by GitHub Linguist on the current default branch; vendored,
+             generated, documentation, data and prose files are excluded)
+   Output:   language_bytes.csv (1,096 rows), language_summary.csv (220 rows),
+             cache_languages/ (stored API responses)
+   - For all 220 repositories, the language with the most bytes equals the main
+     language under which the repository was sampled.
+   - Study set: median share of the largest language 93% (minimum 35%); median
+     share of Python, JavaScript and TypeScript combined 97% (minimum 39%);
+     median number of languages 4 (maximum 47).
+   - Four repositories received commits between cloning and the API query, so their
+     byte counts describe a slightly newer version than the clone:
+     bholmesdev/hubble.md, saltbo/zpan, mortennordbye/homelab, ai-sdlc-framework/ai-sdlc.
+
+3. Database (29 November 2026)
+   Script:   B - Collection/scripts/create_database.py
+   Schema:   B - Collection/database/schema.sql
+   Output:   B - Collection/database/study.db
+   - repository 220 rows (study 200, development 20); commit_info 219,792 rows;
+     language 1,096 rows. SQLite integrity check "ok"; no foreign-key violations.
+   - Author names and e-mail addresses are not stored. commit_info.subject holds the
+     first line of each commit message with @user names and merge-source names
+     removed; 18 lines containing an e-mail address are withheld. Subjects serve
+     analysis and labelling only and are excluded from the published dataset;
+     names written in plain text cannot be removed automatically.
+
+4. Consistency checks on the sample (29 November 2026)
+   - The SHA-256 checksums of the three SEART exports and of shuffled_frame.csv
+     match those in the sampling record.
+   - shuffled_frame.csv is sorted by order_key; eligibility was checked for ranks
+     1-369 without gaps (220 eligible, 149 ineligible); study ranks 1-334,
+     development ranks 337-369; all 220 repositories are distinct.
+   - SEART result counts (screenshots in A - Sample/seart_records/): Python 18,087,
+     JavaScript 7,196, TypeScript 14,942, each equal to the number of exported rows.
+
+5. Characteristics of the repositories that the detector must handle
+   - 28 repositories have more than one README file in the root (e.g. README.md
+     and README_CN.md). The analysed README is the one GitHub displays.
+   - 19 repositories contain Git submodules, whose contents are not part of the
+     clone. README paths inside a submodule are classified as "not checkable".
+   - One repository (iamrahulmahato/master-web-development) contains paths that
+     differ only in letter case, and four READMEs are named readme.md, Readme.md
+     or ReadMe.md. Paths are therefore compared case-sensitively against the Git
+     tree (git ls-tree), as on GitHub, never against the working copy, whose
+     file system may ignore case.
+   - 9 repositories have more than one root commit (merged or restarted
+     histories). Some first-parent histories are short (minimum 27 commits,
+     rsi-gear/gear) or restart recently (nukeop/nuclear begins in August 2025).
+     First and last commit dates are taken from the first-parent history.
+
+6. Methodological decisions (29 November 2026)
+   - Time is measured with the committer date, i.e. when a change reached the
+     default branch. Of 219,792 first-parent commits, 3.6% have author and
+     committer dates more than one day apart (e.g. mystor/git-revise accaee4:
+     authored 4 May 2026, committed 4 November 2026).
+   - README paths inside a Git submodule are classified as "not checkable".
+   - Paths are checked case-sensitively against the Git tree.
+   - Software: Python 3.11.8; package versions in requirements.txt.

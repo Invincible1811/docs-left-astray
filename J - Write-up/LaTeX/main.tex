@@ -1,0 +1,876 @@
+\documentclass[sigconf,nonacm]{acmart}
+\citestyle{acmauthoryear}
+\usepackage{tabularx}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{3}
+\setcounter{totalnumber}{5}
+\settopmatter{printacmref=false,printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\title{Docs Left Astray}
+\subtitle{Detecting and Repairing Documentation Drift in GitHub README Files\\[4pt]\normalfont\small Final Report, COIS-5210H Advanced Topics in Software Engineering, Trent University, Fall 2026\\ Instructor: Dr. Taher Ghaleb, December 2026}
+\author{Bernard Barnieh}
+\affiliation{\institution{Trent University}\city{Peterborough}\state{Ontario}\country{Canada}}
+\author{Alexander Wolf}
+\affiliation{\institution{Trent University}\city{Peterborough}\state{Ontario}\country{Canada}}
+\renewcommand{\shortauthors}{Bernard Barnieh and Alexander Wolf}
+
+\begin{abstract}
+A README file is usually the first thing a newcomer reads, and much of it tells the reader how to install, configure, and run the software. The code it describes, however, keeps moving. When a command, option, module, path, or environment variable changes and the README does not, the instruction quietly becomes wrong. This report presents a study of this problem, README drift, and a tool, ASTRAY, that detects and helps repair it. The researchers drew a random sample of 200 active Python, JavaScript, and TypeScript projects from GitHub, parsed all 13,097 versions of their README files into 26,250 checkable claims of seven types, and re-checked every claim at each of the 208,562 first-parent commits that changed the README or the file that makes the claim true. A claim counts as drift only when a specific commit breaks it while the README line stays the same. Code changes made at least one README instruction wrong in 46.5\% of the projects at some point in their history, and 12.0\% still carry such an instruction today. Half of the drift was corrected within 4.2 days, yet 12.5\% was still wrong a year later. Versions, environment variables, and file paths drifted most often. On 150 items labelled blind and independently by both researchers (Cohen's kappa 0.82), ASTRAY reached a weighted precision of 0.89 and recall of 0.70, against 0.12 and 0.38 for DOCER and 0.47 and 0.65 for READU, named the correct breaking commit for every confirmed drift, and used a small fraction of DOCER's computing time without any paid model calls. An LLM agent that re-examines each warning removed 14 of 16 false alarms while losing one of 62 real drifts. When shown the code change that caused the drift, hosted language models wrote a repair that both researchers accepted for 87\% of 31 developer-fixed drift events; without that change, for less than half. The findings suggest that README drift is common but short-lived for most projects, that a detector should prove its warnings rather than predict them, and that the proof itself is what makes automated repair reliable.
+\end{abstract}
+\keywords{README, documentation drift, software evolution, mining software repositories, inconsistency detection, large language models, automated repair}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Background and Research Problem}
+
+Open-source software lives or dies by how easily other people can use it, and the README is where that experience begins. \citet{prana2019} classified the content of 393 GitHub README files and found that explanations of what a project does and how to install and use it dominate the genre. Those explanations are concrete: they name packages to install, commands and options to run, modules to import, files to edit, versions to satisfy, and environment variables to set. Each of these names exists in the code at the moment the sentence is written. Nothing, however, keeps the two in step afterwards. A developer who renames a command-line flag, moves a configuration file, or drops support for an old Python version is rarely reminded that a paragraph in the README still describes the old behaviour.
+
+Earlier work shows that the result is common and costly. \citet{tan2024} found references to code elements that no longer exist in 28.9\% of the 1,000 most popular GitHub projects. \citet{kassab2026} reported that about 17\% of the README files of Python packages contain instructions that fail when executed, and \citet{mirhosseini2020} found that only 26\% of software tutorials can be followed as written. The cost is not only statistical. In one widely used robotics library examined while the study was being designed, a command-line flag was removed from the argument parser while the README kept recommending it; the instruction stayed wrong for 235 days and was corrected three months after a user had reported it. Every reader in between who copied the command met an error, the project had already fixed in its code.
+
+The tools available to developers address only parts of this problem. DOCER (\citealp{tan2024}) searches the source code for code elements named in the documentation, but it covers a single kind of instruction, matches text rather than meaning, and proposes no correction. Approaches based on large language models (LLMs) predict whether a README needs updating (\citealp{gao2026}) or detect and repair inconsistencies just in time (\citealp{baek2026}), but a prediction is not proof that a particular sentence is wrong, and READU, the most complete of these tools, was evaluated on six repositories and pays for a model call at almost every commit. As a result, three basic questions remain open: how often README instructions are broken by code changes across ordinary projects and across all kinds of instructions, how long the damage lasts, and whether a detector can be both precise and cheap enough to run on every change.
+
+\subsection{Objectives}
+
+The study had two linked objectives. The first was empirical: to measure the prevalence and persistence of README drift caused by code changes across seven types of README instructions in a random sample of active projects, following every instruction through the full history of its project. The second was constructive: to turn the measurement procedure into a detector whose every warning is backed by a failed check against the repository and names the commit that caused it, to compare that detector with the two existing baselines on the same commits, and to test whether an LLM given this evidence can propose corrections that a maintainer would accept.
+
+\subsection{Contributions and Novelty}
+
+The study makes five contributions.
+
+\begin{itemize}
+\item \textbf{A history-wide measurement of README drift.} To the researchers' knowledge, this is the first study that follows seven types of README instructions through the complete first-parent history of a random sample of projects and attributes each break to a single commit. It yields a dataset of 523 drift events in 93 of 200 projects, each tied to the commit that broke the instruction and, where it happened, the commit that fixed it.
+\item \textbf{Prevalence and persistence by instruction type.} The study reports how often each type drifts and how long each stays wrong, using survival analysis so that drift still open today is counted rather than discarded.
+\item \textbf{ASTRAY, a proof-based detector.} Unlike text matching or model prediction, ASTRAY raises a warning only when a static check that passed before a commit fails after it, the README line is unchanged, and the commit touched the file the instruction depends on. It needs no model to detect drift and runs over a whole history in seconds to minutes.
+\item \textbf{A fair, pre-registered comparison with DOCER and READU.} All three tools were run on the same clones and commits, their outputs were tied to README claims by matching rules locked before any result was opened, and they were scored on the same blind labels.
+\item \textbf{Evidence on LLM judging and repair.} The study shows that an LLM agent can remove most of the remaining false alarms of a rule-based detector, and that the code change identified by the detector is what lets a model write an acceptable repair.
+\end{itemize}
+
+The tool, its locked rules and prompts, the analysis scripts, and the derived data are released in a replication package (Section 12).
+
+\subsection{Structure of the Report}
+
+Section 2 restates the research questions and why they matter. Section 3 gives an overview of the study and records how the work departed from the methodology design submitted earlier. Section 4 describes the data and the study design, and Section 5 the methods for each research question. Section 6 presents the results, Section 7 compares them with prior work, and Section 8 discusses what they mean. Section 9 examines the threats to validity, Section 10 concludes, and Section 11 describes the challenges met during the project. Sections 12 and 13 cover the replication package and the use of generative AI.
+
+\section{Research Questions}
+
+The study asks four research questions. RQ1 and RQ2 form the empirical study: they establish whether README drift is a problem worth a tool and what such a tool should look for and when. RQ3 and RQ4 evaluate the approach built from those findings: whether it finds drift accurately, and whether its evidence supports useful corrections. Table 1 summarises each question with its motivation and the result anticipated in the methodology design.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Research Questions, Motivation and Anticipated Results}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Research question} & \textbf{Motivation and significance} & \textbf{Anticipated result (methodology design)} \\
+\midrule
+RQ1 (Prevalence). How common is README drift in active open-source projects, across claim types? & Shows whether the problem needs a tool at all and which instructions a tool should check first. Earlier estimates cover only code names (\citealp{tan2024}) or only Python packages at one point in time (\citealp{kassab2026}). & Drift at the latest commit in 5–29\% of projects, the range reported for code names alone, probably towards the upper end; command-line options and paths drifting most. \\
+RQ2 (Persistence). How long does README drift persist before it is corrected? & Drift fixed within a day harms few users; drift that lasts a year misleads many. The answer also shows whether developers notice drift unaided and when a detector should run. & A long tail: most drift fixed within days or weeks, some never. \\
+RQ3 (Detection). How accurately does the proposed tool detect README claims invalidated by code changes, compared with DOCER and READU? & Developers ignore noisy tools, so precision matters as much as coverage. DOCER is the established, publicly available detector; READU (\citealp{baek2026}) is a recent LLM-based alternative. & Precision similar to DOCER on code names; higher recall overall because six more claim types are covered. \\
+RQ4 (Repair). How useful are the LLM's suggested corrections compared with the fixes developers actually made? & A suggested fix lowers the cost of acting on a warning. LLM repair of README instructions that are proven wrong has not been evaluated (cf. \citealp{lee2025}). & Close matches for mechanical changes such as a renamed option or moved file; weaker repairs for removed features. \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Source: Researchers' construct (2026).
+\end{table*}
+
+The four questions build on each other. The claim types that drift most in RQ1 deserve the most careful checks; the time to fix in RQ2 decides whether a detector should run on a schedule or on every pull request; the drift events found for RQ1 and RQ2 become the test data for RQ3 and RQ4; and the breaking commit that the detector names for RQ3 is the evidence handed to the repair model in RQ4.
+
+\section{Study Overview}
+
+\subsection{Workflow}
+
+Figure 1 shows the study from data sources to answers. It has four phases. First, the researchers sampled 200 study projects and 20 development projects and cloned their full histories. Second, every version of each README was parsed into claims, each claim was linked to the file in the repository that makes it true, its evidence file, and the claim was checked statically whenever the README or that file changed; claims that a commit broke became drift events. Third, the drift events were analysed for prevalence and persistence (RQ1, RQ2). Fourth, the checking procedure, packaged as the detector ASTRAY, was evaluated against DOCER and READU on blind labels (RQ3), and LLM repairs of confirmed drift were compared with the developers' own fixes (RQ4). Rules, triage filters, judge prompts, and repair prompts were built only on the development projects and locked before the study projects were analysed.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/figure1.png}
+\caption{Overview of the Study}
+\par\footnotesize\raggedright \textit{Note. }Source: Researchers' construct (2026).
+\end{figure*}
+
+\subsection{Changes from the Methodology Design}
+
+The study followed the methodology design submitted in November 2026, with the changes listed in Table 2. Each change was decided and recorded before the affected results were computed, except the inclusion of the LLM judge in the released tool, which the researchers decided after seeing the judge results and report as such. None of the changes altered a locked rule or prompt.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Changes from the Methodology Design}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Planned} & \textbf{Done} & \textbf{Reason} \\
+\midrule
+300 blind-labelled items (100 warnings per tool) & 150 items, all strata kept; 78 warnings per tool & Labelling time within the course schedule; stratified weights preserve the estimates (Section 5.4) \\
+Repair with Qwen2.5-Coder-7B only & Three models: DeepSeek V4.1 Flash, DeepSeek V4 Pro and Qwen2.5-Coder-7B & To compare hosted and local models of different size at small cost \\
+Detector without an LLM & Rule-based detector (all RQ1–RQ3 results) plus an optional LLM judge, evaluated as an ablation and included in the released tool & Development warnings showed false alarms that rules handle poorly; the judge never replaces the proof \\
+DOCER on all 200 projects & DOCER finished on 193; 7 treated as time-outs & Seven large histories did not finish within 72 hours on up to 32 CPUs and 128 GB \\
+READU with its default model & DeepSeek V4.1 Flash & READU's default, DeepSeek V4 Flash, is no longer served \\
+McNemar's test on code names & Also on code names with paths and on types 1–6 & Recorded in the locked matching rule; the planned test is still reported first \\
+Commits read with PyDriller; Python 3.12 & Commits listed with git rev-list --first-parent; Python 3.11.8 & Direct Git access was simpler and faster for every-commit checks \\
+GitHub Action as the delivery form & Command-line tool with judge, repair and review; Action planned & Time; the command-line tool runs the same locked components \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Source: Researchers' construct (2026).
+\end{table*}
+
+\section{Dataset and Study Design}
+
+\subsection{Data Sources}
+
+Five sources were used (Table 3). SEART GitHub Search (\citealp{dabic2021}) supplied the sampling frame because its filters match the eligibility criteria and its exports are dated, which makes the frame reproducible. Full Git clones supplied the README and the code at every commit, which a snapshot of the default branch cannot provide. The GitHub REST API supplied the number of bytes per language. DOCER and READU were obtained from their published artefacts.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Data Sources}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Source} & \textbf{Format and use} \\
+\midrule
+SEART GitHub Search (\citealp{dabic2021}), \url{https://seart-ghs.si.usi.ch} & CSV export of project metadata, 29 November 2026; sampling frame \\
+GitHub repositories (git clone), \url{https://github.com} & Full history: README and code at every commit, needed to date drift (RQ2) and to find developer fixes (RQ4) \\
+GitHub REST API & Bytes per language, which SEART does not record \\
+DOCER v1.0.0 (\citealp{tan2024}), \url{https://github.com/wesleytanws/DOCER} & Baseline for RQ3, run unchanged \\
+READU (\citealp{baek2026}), \url{https://github.com/sola-st/readu} & Published Docker image calling a hosted LLM; second baseline for RQ3 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Source: Researchers' construct (2026).
+\end{table*}
+
+\subsection{Sampling}
+
+\textbf{Eligibility.} A project was eligible if its main language was Python, JavaScript or TypeScript, the most used languages on GitHub (\citealp{github2024}); it had at least 100 stars and 200 commits, to avoid toy and personal repositories (\citealp{kalliamvakou2016}) and to give enough history; it had a commit in the preceding twelve months, because drift arises only where code is still changing; it was neither a fork nor archived; it carried a licence approved by the Open Source Initiative (OSI); and it had an English Markdown README in its root containing at least one code block. The licence rule was widened from the MIT-only scope of the proposal to any OSI-approved licence: every such licence permits analysis and redistribution, GitHub's acceptable use policies allow research on public data whose results are openly available (\citealp{githubnd}), and an MIT-only sample would have restricted RQ1 to one licensing culture without any benefit. The code-block rule reflects the fact that code blocks carry most verifiable instructions; a README without one offers too little to check.
+
+\textbf{Sample size.} The sample was fixed at 200 projects, large enough to estimate prevalence reliably and small enough to replay every commit of every project. \citeauthor{cochran1977}'s \citeyearpar{cochran1977} formula n = z\textsuperscript{2}p(1$-$p)/e\textsuperscript{2}, with 95\% confidence, the most conservative p = 0.5 and a margin of $\pm$7 points, gives n = 196, rounded to 200. A $\pm$7-point margin is narrow enough to place a project-level prevalence within the 5–29\% range of earlier estimates; a $\pm$5-point margin would have required 385 projects and almost doubled the effort of a commit-by-commit replay. The size is also in line with related studies of README files, which examined 6 (\citealp{baek2026}), 393 (\citealp{prana2019}), and 400 projects (\citealp{gao2023}), and at roughly ten claims per README it promised enough claims for per-type analysis.
+
+\textbf{Procedure.} The three exports of 29 November 2026 held 40,225 projects. They were combined and put in a fixed random order by the SHA-256 hash of a fixed key and each project's name, a procedure that gives the same order on any computer and follows the guidance of \citet{baltes2022} for random sampling with a predetermined size. Projects were checked in that order until 220 eligible ones were found: the first 200 form the study set, the next 20 the development set used to build the rules and prompts. Of the 369 projects checked, 149 were excluded (Table 4). Because screening followed a random order, the eligible share of 59.6\% (95\% Wilson interval 54.5–64.5\%) implies an eligible population of about 23,980 projects.
+
+\begin{table}[!tb]
+\centering\footnotesize
+\caption{Projects Checked and Excluded}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Reason} & \textbf{Projects} \\
+\midrule
+README has no code block & 53 \\
+Licence not identified by GitHub (NOASSERTION) & 38 \\
+README not in English & 22 \\
+README not Markdown (for example README.rst) & 15 \\
+Archived & 11 \\
+Main language changed since the export & 6 \\
+Not available on GitHub & 2 \\
+Fork & 1 \\
+README not in the root & 1 \\
+Excluded in total & 149 \\
+Included (200 study, 20 development) & 220 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Source: Researchers' construct (2026).
+\end{table}
+
+\textbf{The study set.} The 200 study projects comprise 79 Python, 81 TypeScript, and 40 JavaScript projects with 208,562 first-parent commits and 13,097 README versions, spanning September 2009 to November 2026. Table 5 shows their licences. Permissive licences dominate: MIT alone covers 108 projects, and MIT, Apache, BSD, and ISC licences together cover 165 (82.5\%). Copyleft licences (GPL, AGPL, and MPL) cover the remaining 35 (17.5\%), most of them in TypeScript and Python. The licence was an eligibility condition, not a variable of the study; its distribution is reported to describe the sample.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Licences of the 200 Study Projects}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Licence} & \textbf{Projects} & \textbf{Share} & \textbf{Python} & \textbf{TypeScript} & \textbf{JavaScript} \\
+\midrule
+MIT & 108 & 54.0\% & 35 & 46 & 27 \\
+Apache-2.0 & 39 & 19.5\% & 19 & 16 & 4 \\
+AGPL-3.0 & 19 & 9.5\% & 3 & 12 & 4 \\
+GPL-3.0 & 14 & 7.0\% & 8 & 5 & 1 \\
+BSD-3-Clause & 10 & 5.0\% & 8 & 1 & 1 \\
+BSD-2-Clause & 4 & 2.0\% & 3 & 0 & 1 \\
+ISC & 3 & 1.5\% & 2 & 0 & 1 \\
+MIT-0, MPL-2.0, GPL-2.0 & 3 & 1.5\% & 1 & 1 & 1 \\
+Total & 200 & 100\% & 79 & 81 & 40 \\
+Permissive / copyleft & 165 / 35 & 82.5\% / 17.5\% &  &  &  \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Licences as SPDX identifiers reported by GitHub. Permissive: MIT, MIT-0, Apache, BSD and ISC; copyleft: GPL, AGPL and MPL. Source: Researchers' construct (2026).
+\end{table*}
+
+\subsection{Collection and Preprocessing}
+
+Each project was cloned with its full history and frozen at the latest commit of the collection date. The first-parent history of the default branch was listed with git rev-list --first-parent and each commit, merges included, was compared with its first parent, so that a change is counted once, when it reaches the default branch. Author names and e-mail addresses were never stored; commit subjects were kept with e-mail addresses and user names removed. Language bytes were obtained from the REST API.
+
+Preprocessing turned each README version into claims in seven steps: (1) locate the root README at every commit, following renames; (2) parse the Markdown into sections, code blocks, inline code and links with markdown-it-py; (3) split shell blocks into single commands with bashlex, dropping prompts and output; (4) assign each fragment that tells the reader to run, use, open or set something to one of the seven claim types; (5) remove placeholders such as path/to/file and mark external claims; (6) link each internal claim to its evidence file; and (7) re-check each claim at every commit that changes the README or its evidence file. Claims that cannot be checked statically, such as options generated at run time, are marked as not checkable rather than guessed.
+
+\subsection{Data Model}
+
+All data are held in an SQLite database at five levels (Table 6), from which CSV files are exported. The claim, not the project, is the unit of analysis for detection; the project is the unit for prevalence.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Data Levels and Their Size}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Level} & \textbf{Attributes} & \textbf{Represents} & \textbf{Size (study set)} \\
+\midrule
+Repository & id, licence, language, stars, commits, first and last commit date & Sampled project & 200 \\
+Claim & id, type (1–7), text, README line and section, evidence file, internal or external & One checkable instruction & 26,250 (17,495 internal) \\
+Check & claim, commit, status (valid, invalid, not checkable), evidence message & Whether the claim holds at that commit & 769,993 stored results \\
+Drift event & claim, breaking commit, fixing commit or censored, days and commits open, fix kind & One period of drift (RQ1, RQ2) & 523 after triage \\
+Evaluation & labels of both researchers, agreed label, cause; repairs, marks and scores & Ground truth (RQ3) and repair results (RQ4) & 150 items; 186 repair answers \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }A check result is stored only when the status or its evidence changes, which is equivalent to checking every commit; this was verified on three development projects (4,329 commit–claim pairs, no difference). Source: Researchers' construct (2026).
+\end{table*}
+
+\subsection{Separating Code-Caused Drift from Other Causes}
+
+An instruction can stop working for reasons that have nothing to do with the project's code: a package registry goes down, a web page moves, a user's operating system differs. Mixing these causes would inflate drift and blame developers for problems outside their control. The design therefore separates them in three ways. First, all internal claims are checked statically against files of the repository at a given commit; no command is executed and no network is used, so the environment cannot affect the result. Second, a failure counts as drift only if a specific commit causes it (Section 5.2). Third, claims about third-party libraries, outside tools and external web pages are marked external during extraction and kept apart from RQ1–RQ4. External links are checked twice, at least a week apart, so that a temporary outage is not counted as decay. The first round, on 18 December 2026, checked 3,032 links in 190 projects: 2,762 were reachable, 193 failed, and 77 could not be determined. The second round is scheduled from 25 December 2026; external decay is reported separately in the replication package and does not enter any result below.
+
+\section{Methodology}
+
+\subsection{Claim Types and Static Checks}
+
+Seven claim types were chosen on four criteria: they are common, because installation and usage dominate README content (\citealp{prana2019}); they are known to fail, as outdated code references (\citealp{tan2024}) and broken executable instructions (\citealp{kassab2026}) show; each has a source of truth inside the repository (a manifest, an argument parser, a symbol table, the file tree or a link target), so it can be verified statically; and the set includes code names, the only type DOCER covers, so that the two tools can be compared directly. Configuration keys, planned in the proposal, were dropped because very few projects define a schema against which they could be checked. Descriptive prose, example output, screenshots and claims about program behaviour were excluded, because checking them would require running the software and would mix environmental failure with drift. Table 7 lists the types and their checks. Code is parsed with tree-sitter grammars for the three languages, and command-line parsers are recognised for argparse, click and typer in Python and commander and yargs in JavaScript and TypeScript.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{The Seven Claim Types and Their Checks}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Claim type} & \textbf{Example} & \textbf{Check against the repository at the commit} \\
+\midrule
+1 Install and build commands & pip install mytool; npm run build & Package name matches the manifest (pyproject.toml, setup.py, package.json); named scripts or Make targets exist \\
+2 Command-line usage & mytool convert --out a.csv & Command and options are defined in the parser (argparse, click, typer; commander, yargs) \\
+3 Code names & from mytool import Parser & The function, class or module exists (the only type DOCER covers) \\
+4 File and folder paths & edit config/settings.yaml & The path exists in the repository tree \\
+5 Version requirements & Requires Python 3.8+ & Agrees with requires-python, engines or requirements files \\
+6 Environment variables & export API\_KEY=\ldots{} & The code reads it (os.environ, getenv, process.env) or .env.example lists it \\
+7 Links & [guide](docs/setup.md) & Internal links resolve to an existing file or heading; external links are set apart \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Source: Researchers' construct (2026).
+\end{table*}
+
+\subsection{Drift Events and Commit Attribution}
+
+The central definition of the study is shown in Figure 2. A claim is recorded as a drift event at commit \textit{c} when four conditions hold together: the claim passes its check at the parent commit \textit{c}$-$1; it fails at \textit{c}; the README line that states it is unchanged by \textit{c}; and \textit{c} modified the claim's evidence file. Only then can the failure be blamed on that commit. The first two conditions exclude instructions that were wrong from the day they were written, which are errors of writing, not of maintenance. The third excludes cases where the README itself introduced the error. The fourth excludes failures that coincide with, but are not caused by, the commit. A drift event ends at the first later commit at which the claim passes again, the README line is edited, or the line is removed; events still open at the frozen commit are censored, which means they enter the survival analysis as lasting at least until that date.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/figure2.png}
+\caption{The Four Conditions that Define a Drift Event}
+\par\footnotesize\raggedright \textit{Note. }Source: Researchers' construct (2026).
+\end{figure*}
+
+A real case from the study set illustrates the definition. In a React Native payment library, a table of options in the README stated that, when no custom fields are passed, a default field is built from the customer's first name, last name and billing name. In April 2025 a commit labelled as a breaking change rewrote the library for its fifth major version and deleted the source file that built that default field, together with the type definitions that declared those names. The README table was left as it was. At the parent commit, each of the three names was defined in the code; at the breaking commit, none was; the README line did not change; and the commit modified, in fact deleted, the evidence file. All four conditions hold, so ASTRAY records a drift event at that commit. At the frozen commit of the study, 466 days and 36 commits later, the line was still there. Both researchers independently labelled the corresponding hand-check items as drift.
+
+\subsection{The ASTRAY Detector and Tool}
+
+ASTRAY packages the checking procedure as a detector. Its first five steps are rule-based (Figure 3): it extracts claims, links each to its evidence file, replays the history commit by commit, applies the four conditions, and triages the resulting warnings. Triage removes warnings that repeat another event of the same instruction (T1), names built into the language such as standard-library modules (F1), files that the project itself generates for its users (F2) and historical mentions such as changelog entries (F3). These filters were derived from the 30 warnings of the development projects, which both researchers labelled (12 true drift, 18 false alarms). An early disagreement on that set concerned files generated by the project; it was resolved by an explicit rule in the annotation guide, which then became filter F2.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/figure3.png}
+\caption{The Steps of the ASTRAY Tool}
+\par\footnotesize\raggedright \textit{Note. }Source: Researchers' construct (2026).
+\end{figure*}
+
+The last three steps add a language model and a person. In step 6 an LLM judge re-examines each warning. Two judges were built. J1 receives the evidence in a single prompt: the check result before and after the commit, the change to the evidence file and the README text around the instruction. J2 is an agent with four read-only tools, to read a file, search the code, show the commit and list a folder, restricted to the breaking commit and its parent and limited to twelve calls. It gathers its own evidence and has no access to later commits, the internet or any label. Both judges first state what the instruction tells the reader, what it refers to and what the commit changed, and then confirm or withdraw the warning; each warning is judged three times and the majority decides. In step 7 the model proposes a correction from the README section, the failing instruction and the change made by the breaking commit, or answers that there is not enough information. In step 8 a person accepts, edits, rejects or defers each proposal. The tool never changes a project by itself: it writes a report with the evidence for every warning and a patch containing only the corrections the reviewer accepted, which a maintainer can apply or submit as a pull request.
+
+\textbf{Locking.} The rules, filters, both judges and both repair prompts were locked on 17 December 2026 as version 1.0, with a SHA-256 fingerprint of each of the 21 files. During the study run, two faults stopped the program on 14 projects, and a README stored in UTF-16 stopped one more; they were repaired in versions 1.1 and 1.2 without changing any rule or prompt, and each repair is recorded with its date and reason. A scan of every README version showed that the second repair could affect only two projects, so only those were rerun with version 1.2.
+
+\textbf{Running the study.} All 200 study projects were run on a cluster of the Digital Research Alliance of Canada, one job per project, each at its frozen commit. A job accepted a fresh clone only if it held the frozen commit and the recorded number of commits, and otherwise used the frozen archive; one development project was first shown to give results identical to those on a laptop. The detector produced 605 warnings, of which triage removed 82 (65 repeats and 17 generated files), leaving the 523 drift events analysed below. RQ1 to RQ3 report this rule-based detector without a judge.
+
+\subsection{Methods for RQ1 and RQ2}
+
+For RQ1, the share of projects with drift at any point in their history and at the frozen commit is reported with \citet{wilson1927} intervals. Drift rates per claim type are computed over internal claims, with intervals from 1,000 bootstrap resamples of projects (\citealp{efron1979}), so that projects with many claims do not dominate the uncertainty. The association between claim type and language is tested with a chi-square test and Cramér's V. For RQ2, the time from the breaking to the fixing commit is measured in days and in commits. Kaplan–Meier curves (\citealp{kaplan1958}) estimate how much drift remains unfixed over time with open events censored, and log-rank tests compare claim types and languages. Because a log-rank test says whether groups differ but not by how much, Mann–Whitney U tests (\citealp{mann1947}) with Cliff's delta (\citealp{cliff1993}) and \citeauthor{holm1979}'s \citeyearpar{holm1979} correction give effect sizes on fixed events. No minimum duration is imposed: drift fixed in the next commit is still drift, and the survival curve shows how much of it there is. Both RQs are also reported adjusted by the detector's measured precision, so that false alarms cannot inflate them.
+
+\subsection{Methods for RQ3}
+
+\textbf{Running the baselines.} DOCER v1.0.0 (commit c95eaf1) was run unchanged in its extended mode on the same clones and frozen commits; its revision numbers were verified to equal the commit positions of the study database for all 200 projects. Jobs started with 4 CPUs and 8 GB of memory per project; those that ran out of memory in DOCER's report step or were too slow were resent with up to 32 CPUs, 128 GB and 72 hours. DOCER finished on 193 projects; the seven that had not finished on 19 December 2026 were treated as time-outs, as \citet{tan2024} did, and left out of the comparison. READU was run from its published Docker image, its digest recorded, on each of the 119 distinct commits of the hand-check items, checking each commit against its first parent as in its paper. Running it on all 208,562 commits was not affordable at its cost per commit. Its default model is no longer served, so its successor, DeepSeek V4.1 Flash, was used for every stage. A commit whose run stopped with an error was run once more; if it failed again, it counted as a READU failure and its items as not flagged, with a sensitivity check that leaves them out.
+
+\textbf{Matching rules.} The three tools report different things. ASTRAY reports claims, DOCER reports code elements whose count in the code drops to zero, and READU reports free-text alerts with locations. To compare them fairly, the researchers wrote and locked a matching rule for each baseline before opening any of its results, recording the date and a SHA-256 fingerprint. A DOCER warning matches the claims of the same README whose text equals the element or contains it as a whole word and which were present at the breaking revision; warnings that match no claim become DOCER-only items, so that DOCER is not judged only on text that ASTRAY's parser happened to extract. A READU alert matches an item when one of its locations is the item's README within one line of the item (L), or when the item's text of at least four characters appears in the alert (T); location matches alone are reported as a sensitivity check.
+
+\textbf{Hand-check sample.} Each claim falls into one group: flagged by both tools, by ASTRAY only, by DOCER only, or by neither. The methodology planned 300 labelled items; the researchers reduced this to 150 to fit the schedule, keeping every group. The sample, drawn with a fixed key, contains all 56 claims flagged by both tools, 22 flagged by ASTRAY only, 11 claims and 11 items flagged by DOCER only, and 50 claims flagged by neither whose evidence file changed, the place where missed drift is most likely (Table 8). Groups other than "both" were spread across claim types in proportion. Each tool therefore has 78 labelled warnings, enough to estimate precision within about $\pm$11 points. Because the groups are sampled at different rates, every result is also weighted back to the size of its group (stratified estimation; \citealp{cochran1977}).
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Hand-Check Sample by Group}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Group} & \textbf{Claims in pool} & \textbf{Labelled} & \textbf{Sampling} \\
+\midrule
+Flagged by both tools & 56 & 56 & All \\
+ASTRAY only & 346 & 22 & Random, in proportion to claim type \\
+DOCER only, claims & 168 & 11 & Random, in proportion to claim type \\
+DOCER only, items without a claim & 1,314 & 11 & Random \\
+Neither, evidence file changed & 9,445 & 50 & Random, in proportion to claim type \\
+Total & 11,329 & 150 &  \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Source: Researchers' construct (2026).
+\end{table*}
+
+\textbf{Labelling.} Both researchers labelled every item independently, without AI assistance and without seeing which tool had flagged it, as drift or no drift at the given commit, with a cause and a note, following the annotation guide used on the development set. Agreement is measured with \citeauthor{cohen1960}'s \citeyearpar{cohen1960} kappa, with 0.61 as the threshold for substantial agreement (\citealp{landis1977}), and with Gwet's AC1 (\citealp{gwet2008}), which remains stable when one label dominates.
+
+\textbf{Measures.} Precision, the share of a tool's warnings that are real drift, matters most to developers, because false alarms teach them to ignore a tool. It is reported on the labelled warnings with Wilson intervals and weighted to the full groups. Recall, the share of all drift that a tool finds, is measured against all drift found in the five groups, and F1 combines the two. Accuracy is not reported, because almost all claims are correct and a tool that never warns would score highly. Weighted figures carry 95\% intervals from 1,000 bootstrap resamples of projects. Paired claims are compared with \citeauthor{mcnemar1947}'s \citeyearpar{mcnemar1947} exact test, first on code names, as planned, and then on wider sets of types. The correctness of the breaking commit named by each tool is also checked. Run time, CPU time and peak memory are taken from each tool's run records and the cluster's job accounting.
+
+\subsection{Methods for RQ4}
+
+RQ4 needs drift that developers eventually fixed, so that a model's repair can be set beside the developers' own. The researchers selected the confirmed drift events of the hand check that the developers fixed in the README, by editing or removing the line, with a fixing commit dated 2025 or later: 31 events in 16 projects. The cut-off keeps the developers' fixes later than the training data of the local model (\citealp{hui2024}). Each event was repaired with two locked prompts, R1, which shows the README section, the failing claim and the code change of the breaking commit, and R2, which omits the code change, by three models: DeepSeek V4.1 Flash and DeepSeek V4 Pro through the DeepSeek API, and Qwen2.5-Coder-7B-Instruct run locally (temperature 0, fixed seed). The developers' fix was never shown to a model.
+
+Repairs were scored in two ways. Automatically, the README block changed by the developers was compared with the same block after each model's edit using exact match, METEOR (\citealp{banerjee2005}) and token F1, with the unchanged README as baseline, following \citet{lee2025}. By hand, both researchers marked every distinct repair, without knowing the model or prompt, as correct, incorrect or unsure, recording a failure type for each incorrect repair (still wrong, invented name, removed too much, broken formatting; adapted from \citealp{baek2026}). Unsure counted as incorrect. A repair counts as correct only if both researchers accepted it; repairs on which they still differed after an independent second review count as incorrect in the main result and as correct in an upper bound. Answers that made no edit count as not correct. R1 and R2 are compared on the same events with McNemar's exact test.
+
+\subsection{Ablations and Judge Evaluation}
+
+Ablations show what each design choice contributes. D1 is the full detector. D2 drops commit attribution and reports every stretch in which a claim fails, as a checker without history would. D3 keeps only the code-name events of D1, the scope of DOCER. For the judges, D4 adds J1 to D1 and D5 adds J2; J1 was run with the three models and J2 with the two DeepSeek models, three runs per warning. Both were run on the 78 labelled ASTRAY warnings and scored with the RQ3 labels and measures; the labels were never sent to a model. The rule fixed in advance was to include a judge in the released tool only if it raised precision without losing any true drift. The repair ablation, R1 against R2, is part of RQ4.
+
+\subsection{Software and Environment}
+
+The tool and analysis were written in Python 3.11.8 with markdown-it-py, bashlex, tree-sitter (with the Python, JavaScript and TypeScript grammars) and GitPython; the analysis used pandas, SciPy, lifelines, NLTK (for METEOR), openpyxl and matplotlib. The local model was served with Ollama; the hosted models were called through the DeepSeek API, whose run dates are reported because a provider can change a hosted model. The study run used the Fir cluster of the Digital Research Alliance of Canada; development, the hand check and the repair experiments ran on the researchers' laptops. Random procedures use fixed seeds (20261129 for sampling and 20261219 for the hand check and bootstrap).
+
+\section{Results}
+
+\subsection{RQ1: How Common Is README Drift?}
+
+Code changes made at least one README instruction wrong in 93 of the 200 projects (46.5\%, 95\% CI 39.7–53.4\%) at some point in their history, and 24 projects (12.0\%, 8.2–17.2\%) still contain such an instruction at their frozen commit (Table 9). Adjusted for the detector's precision, the shares are 44.9\% and 11.1\%. The share of projects with drift did not differ significantly by language (chi-square 3.65, df 2, p = 0.16, Cramér's V 0.14), although Python projects were affected somewhat more often than JavaScript ones.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Projects with README Drift}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{} & \textbf{Projects} & \textbf{Share (95\% Wilson)} & \textbf{Precision-adjusted} \\
+\midrule
+At any point in history & 93 of 200 & 46.5\% (39.7–53.4\%) & 44.9\% \\
+At the latest commit & 24 of 200 & 12.0\% (8.2–17.2\%) & 11.1\% \\
+Python & 43 of 79 & 54.4\% (43.5–65.0\%) & – \\
+TypeScript & 35 of 81 & 43.2\% (33.0–54.1\%) & – \\
+JavaScript & 15 of 40 & 37.5\% (24.2–53.0\%) & – \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Language rows: drift at any point. Adjusted share: expected share of projects with at least one true event when each event is true with the detector's weighted precision (0.89). Source: Researchers' construct (2026).
+\end{table*}
+
+Across all types, 2.8\% of the 17,495 internal claims drifted at least once (Table 10, Figure 4). Version requirements drifted most often (8.3\%), followed by environment variables (4.9\%) and paths (4.1\%); command-line usage (0.9\%) and code names (1.4\%) drifted least. Internal links produce the most events in absolute terms (265), simply because READMEs contain so many of them. Which types drift depends on the language (chi-square 119.94, df 12, p < 0.001, Cramér's V 0.35): Python projects drift mostly in internal links and paths, TypeScript projects in code names and environment variables. Drift is also concentrated: the five projects with the most events hold 31.4\% of all events, and three projects hold 39.6\% of the link events.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Drift by Claim Type}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Claim type} & \textbf{Internal claims} & \textbf{With drift} & \textbf{Rate (95\% CI)} & \textbf{Events} & \textbf{Still open} & \textbf{Projects} \\
+\midrule
+Install/build & 1,497 & 47 & 3.1\% (1.8–4.7\%) & 49 & 3 & 22 \\
+Command usage & 2,207 & 20 & 0.9\% (0.3–1.8\%) & 20 & 0 & 9 \\
+Code names & 4,481 & 62 & 1.4\% (0.6–2.4\%) & 62 & 16 & 19 \\
+Paths & 2,145 & 89 & 4.1\% (2.4–6.1\%) & 92 & 4 & 31 \\
+Versions & 84 & 7 & 8.3\% (2.0–14.8\%) & 7 & 2 & 5 \\
+Environment variables & 549 & 27 & 4.9\% (1.4–10.3\%) & 28 & 5 & 9 \\
+Links (internal) & 6,532 & 241 & 3.7\% (2.6–4.9\%) & 265 & 19 & 50 \\
+All & 17,495 & 493 & 2.8\% & 523 & 49 & 93 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Intervals from 1,000 bootstrap resamples of projects. Source: Researchers' construct (2026).
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/figure4.png}
+\caption{Share of Internal Claims that Drifted, by Claim Type}
+\par\footnotesize\raggedright \textit{Note. }Source: Researchers' construct (2026).
+\end{figure*}
+
+\textbf{Answer to RQ1.} README drift caused by code changes is common: nearly half of the projects experienced it and one in eight is affected today. Contrary to the expectation of the methodology design, command-line usage drifts least; versions, environment variables and paths drift most.
+
+\subsection{RQ2: How Long Does README Drift Persist?}
+
+Of the 523 events, 474 were fixed and 49 are still open. Developers most often fixed drift by removing the README line (56.8\% of fixes); they edited it in 21.9\% of cases and changed the code so that the instruction became true again in 21.3\%. Half of the drift was fixed within 4.2 days (95\% CI 2.6–7.8), or 16 commits, but 31.8\% was still unfixed after 30 days and 12.5\% after a year (Figure 5, Table 11). Claim types differ significantly (log-rank chi-square 27.32, df 6, p < 0.001). Command-line usage and code names are fixed fastest, environment variables take a median of 25 days, and version requirements more than a year. Among fixed events, code-name drift was corrected faster than path drift (Cliff's delta $-$0.45, medium) and environment-variable drift ($-$0.57, large). Languages also differ on the log-rank test (p < 0.001), but among fixed events the differences are negligible (|delta| $\leq$ 0.08); the difference comes from more drift remaining open in TypeScript projects.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/figure5.png}
+\caption{Share of Drift Still Unfixed by Days Since the Breaking Commit}
+\par\footnotesize\raggedright \textit{Note. }Kaplan–Meier estimates; open drift censored at the latest commit; logarithmic time axis. Source: Researchers' construct (2026).
+\end{figure*}
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Time to Fix by Claim Type}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Group} & \textbf{Events} & \textbf{Open} & \textbf{Median days (95\% CI)} & \textbf{Median commits} & \textbf{Unfixed at 30 days} & \textbf{Unfixed at 365 days} \\
+\midrule
+All & 523 & 49 & 4.2 (2.6–7.8) & 16 & 31.8\% & 12.5\% \\
+Install/build & 49 & 3 & 11.2 (0.8–107.6) & 12 & 46.9\% & 22.4\% \\
+Command usage & 20 & 0 & 1.5 (0.0–3.0) & 3 & 10.0\% & 0.0\% \\
+Code names & 62 & 16 & 0.8 (0.4–4.2) & 4 & 34.6\% & 24.0\% \\
+Paths & 92 & 4 & 2.6 (1.3–2.7) & 16 & 16.8\% & 6.1\% \\
+Versions & 7 & 2 & 473.7 (8.4–1,217.0) & 131 & 83.3\% & 50.0\% \\
+Environment variables & 28 & 5 & 24.8 (15.0–34.5) & 39 & 46.4\% & 17.9\% \\
+Links (internal) & 265 & 19 & 7.4 (3.1–13.9) & 18 & 32.4\% & 9.9\% \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Kaplan–Meier medians and survival. Source: Researchers' construct (2026).
+\end{table*}
+
+\textbf{Answer to RQ2.} Most README drift is corrected within days, but a long tail persists: one event in eight is still wrong a year later. More than half of the corrections remove the instruction rather than repair it.
+
+\subsection{RQ3: How Accurately Does ASTRAY Detect Drift?}
+
+\textbf{Agreement.} The two researchers gave the same drift label to all 150 items (Cohen's kappa 0.82, Gwet's AC1 1.00) and the same cause to 140 (kappa 0.91); none of the ten differences in cause changed a label. Table 12 gives the labels by group.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Hand-Check Labels by Group}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Group} & \textbf{Pool} & \textbf{Labelled} & \textbf{Drift} & \textbf{Share (95\% Wilson)} \\
+\midrule
+Both tools & 56 & 56 & 42 & 0.75 (0.62–0.84) \\
+ASTRAY only & 346 & 22 & 20 & 0.91 (0.72–0.97) \\
+DOCER only, claims & 168 & 11 & 2 & 0.18 (0.05–0.48) \\
+DOCER only, items without a claim & 1,314 & 11 & 1 & 0.09 (0.02–0.38) \\
+Neither (evidence file changed) & 9,445 & 50 & 0 & 0.00 (0.00–0.07) \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Source: Researchers' construct (2026).
+\end{table*}
+
+\textbf{ASTRAY against DOCER.} ASTRAY's warnings were real drift in 62 of 78 cases and DOCER's in 45 of 78 (Table 13). Weighted to all warnings, DOCER's precision falls to 0.12, because most of its warnings concern words in the prose that match no instruction at all, such as product names and units, which DOCER takes for code elements once they disappear from the code. No drift was found among the 50 claims that neither tool flagged. Recall is therefore measured against the drift found in the five groups and is an upper estimate: if the unflagged group held drift at its 95\% upper bound (7.1\%), recall would be 0.30 for ASTRAY and 0.16 for DOCER. ASTRAY named the confirmed breaking commit for 62 of 62 confirmed drift claims, DOCER for 40 of 44; where both flagged a claim, they named the same commit in 51 of 56 cases.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Precision, Recall and F1 of ASTRAY and DOCER}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Tool} & \textbf{Precision, labelled} & \textbf{Precision, weighted} & \textbf{Recall, weighted} & \textbf{F1, weighted} \\
+\midrule
+ASTRAY & 0.79 (0.69–0.87) & 0.89 (0.75–0.97) & 0.70 (0.44–1.00) & 0.78 (0.59–0.96) \\
+DOCER & 0.58 (0.47–0.68) & 0.12 (0.02–0.32) & 0.38 (0.10–0.61) & 0.19 (0.04–0.42) \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Labelled: 78 warnings per tool, Wilson intervals. Weighted: each group's drift share times its pool, intervals from 1,000 bootstrap resamples of projects. Source: Researchers' construct (2026).
+\end{table*}
+
+On code names, the only type DOCER was built for, the two tools do not differ significantly (Table 14), as the methodology anticipated. When paths are added, and across types 1 to 6, ASTRAY is right significantly more often. ASTRAY also confirmed drift in types that DOCER cannot see: internal links (13 of 13 labelled warnings were drift), command-line usage, environment variables and versions.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{McNemar's Exact Test on Paired Claims}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Claims} & \textbf{n} & \textbf{ASTRAY right, DOCER wrong} & \textbf{DOCER right, ASTRAY wrong} & \textbf{p} \\
+\midrule
+Code names (type 3), as planned & 42 & 6 & 1 & 0.125 \\
+Code names and paths (types 3–4) & 76 & 10 & 2 & 0.039 \\
+Types 1–6 & 104 & 17 & 4 & 0.007 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Unweighted, on the labelled claims in README.md; DOCER-only items are not claims and are excluded. Source: Researchers' construct (2026).
+\end{table*}
+
+\textbf{Cost.} ASTRAY was also far cheaper to run (Table 15). On the 193 projects where both finished, it took 16.0 hours in total against 108.1 for DOCER and was faster on 169 of them (Wilcoxon signed-rank p < 0.001), even though DOCER had twice as many CPUs per job. DOCER's cost grows with the size of a project because it searches the whole tree at every commit; ASTRAY re-checks a claim only at commits that change the README or the claim's evidence file.
+
+\begin{table}[!tb]
+\centering\footnotesize
+\caption{Run Cost of ASTRAY and DOCER}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Measure} & \textbf{ASTRAY} & \textbf{DOCER} \\
+\midrule
+Run time, 193 projects (hours) & 16.0 & 108.1 \\
+Median run time per project & 35 s & 123 s \\
+CPUs per job & 2 & 4 (up to 32 when resent) \\
+Peak memory per job, median (maximum) & 0.2 GB (4.1 GB) & 1.7 GB (68.6 GB) \\
+CPU hours used, all jobs & 47.5 & 1,917.0 \\
+Model cost & US\$0 & US\$0 \\
+Jobs that failed or were stopped & 15 (two faults, repaired and rerun) & 10 out of memory, 2 time-outs, 10 cancelled and resent \\
+Projects not finished & 0 of 200 & 7 of 200 (more than 72 hours) \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Run times from each tool's run record; CPU hours and memory from the cluster's job accounting, including ASTRAY's trial runs and reruns and DOCER's resent and unfinished jobs. Source: Researchers' construct (2026).
+\end{table}
+
+\textbf{ASTRAY against READU.} READU finished on 111 of the 119 commits; its own filter stopped 19 of them as unlikely to affect the README. On 23 commits its final step, an alert judge, returned no valid answer; run once more, 15 finished and 8 failed again. READU flagged 58 labelled items, 49 of them drift (Table 16). Its labelled precision of 0.84 is close to ASTRAY's 0.79, but it found 49 of the 65 confirmed drift claims against ASTRAY's 62. Its weighted precision under the locked rule, 0.47, rests on a single item: a claim in the "neither" group, which stands for 189 claims, matched an alert by text alone because the path it names appears in an alert about a neighbouring sentence. The only other text-only match is also accidental. With location matches alone, READU's weighted precision is 0.84 and its F1 0.73. McNemar's test shows no significant difference between READU and ASTRAY under either rule.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{READU and ASTRAY on the Same Items}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Tool and rule} & \textbf{Flagged} & \textbf{Drift} & \textbf{Precision, labelled} & \textbf{Precision, weighted} & \textbf{Recall, weighted} & \textbf{F1, weighted} \\
+\midrule
+READU, L or T (locked) & 58 & 49 & 0.84 (0.73–0.92) & 0.47 (0.27–0.91) & 0.65 (0.38–0.97) & 0.54 (0.35–0.86) \\
+READU, L only & 56 & 49 & 0.88 (0.76–0.94) & 0.84 (0.70–0.96) & 0.65 (0.38–0.97) & 0.73 (0.51–0.93) \\
+ASTRAY & 78 & 62 & 0.79 (0.69–0.87) & 0.89 (0.75–0.97) & 0.70 (0.44–1.00) & 0.78 (0.59–0.96) \\
+READU, failures left out & 58 & 49 & 0.84 (0.73–0.92) & 0.46 (0.26–0.91) & 0.64 (0.38–0.98) & 0.54 (0.36–0.89) \\
+ASTRAY, same 141 items & 73 & 60 & 0.82 (0.72–0.89) & 0.89 (0.75–0.98) & 0.67 (0.43–1.00) & 0.76 (0.58–0.97) \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }L: alert location within one line of the item; T: item text in the alert. McNemar's exact test against ASTRAY on the 150 items: 19 against 13 discordant items, p = 0.377 (L or T); 17 against 13, p = 0.585 (L only); on the 141 items without READU failures, 17 against 10, p = 0.248. Source: Researchers' construct (2026).
+\end{table*}
+
+READU raised 173 alerts at the 119 commits; 121 matched no labelled item, 59 in the root README and 62 in other documents, and were not labelled. READU took a median of 74 seconds per commit and cost US\$4.90 for the 119 commits, or US\$0.041 per commit, about six times the US\$0.0066 reported in its paper, mainly because it sent 99 million input tokens, most of them served from the provider's cache. At that rate, checking every commit of the 200 study projects would cost about US\$8,500. Figure 6 brings the three detectors together.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/figure6.png}
+\caption{Weighted Precision, Recall and F1 of the Detectors}
+\par\footnotesize\raggedright \textit{Note. }READU under the locked matching rule; ASTRAY + judge is D5 with J2 and DeepSeek V4 Pro (Section 6.5). Source: Researchers' construct (2026).
+\end{figure*}
+
+\textbf{Answer to RQ3.} ASTRAY is more precise than DOCER, names the breaking commit, covers six more claim types and uses a small fraction of DOCER's computing time; on code names alone the two perform alike. READU is about as precise as ASTRAY on its checked warnings and the two do not differ significantly, but READU found fewer of the confirmed drifts, failed on 7\% of commits and pays for a model at every commit.
+
+\subsection{RQ4: How Useful Are LLM-Suggested Corrections?}
+
+The three models answered all 186 requests (31 events, two prompts, three models); one answer of the local model could not be read and counts as not correct. Identical repairs of the same event were marked once, leaving 77 distinct repairs. The researchers gave the same mark to 62 of the 77 (81\%; Cohen's kappa 0.58, moderate; Gwet's AC1 0.64). Kappa is held down by the high share of correct repairs, which raises the agreement expected by chance to 53\% (\citealp{feinstein1990}). Thirteen of the 15 differences were one researcher marking a repair incorrect where the other accepted it. After an independent second review, 9 differences were settled and 6 remained; all 6 turn on whether a repair that fixes the flagged instruction but leaves a related wrong instruction in the same rewritten block should count as correct. Table 17 and Figure 7 give the results.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Correct Repairs per Model and Prompt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Model} & \textbf{Prompt} & \textbf{Edits} & \textbf{No edit} & \textbf{Correct of 31 (95\% Wilson)} & \textbf{Upper bound} \\
+\midrule
+DeepSeek V4.1 Flash & R1 & 29 & 2 & 27 (87\%, 71–95\%) & 29 (94\%) \\
+DeepSeek V4.1 Flash & R2 & 19 & 12 & 14 (45\%, 29–62\%) & 16 (52\%) \\
+DeepSeek V4 Pro & R1 & 31 & 0 & 27 (87\%, 71–95\%) & 30 (97\%) \\
+DeepSeek V4 Pro & R2 & 23 & 8 & 15 (48\%, 32–65\%) & 18 (58\%) \\
+Qwen2.5-Coder-7B & R1 & 30 & 1 & 21 (68\%, 50–81\%) & 21 (68\%) \\
+Qwen2.5-Coder-7B & R2 & 30 & 1 & 16 (52\%, 35–68\%) & 16 (52\%) \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Correct: accepted by both researchers after review. Upper bound: the 6 repairs still disputed counted as correct. No edit: not enough information or no usable answer. Source: Researchers' construct (2026).
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/figure7.png}
+\caption{Repairs Accepted by Both Researchers, with and without the Code Change}
+\par\footnotesize\raggedright \textit{Note. }Source: Researchers' construct (2026).
+\end{figure*}
+
+Showing the code change matters. With R1, both DeepSeek models repaired 87\% of the events correctly; with R2, Flash fell to 45\% (R1 alone correct for 14 events, R2 alone for 1; McNemar p = 0.001) and Pro to 48\% (12 against 0; p < 0.001). Without the code change, the DeepSeek models more often declined to edit (12 and 8 of 31 answers), which is the safe answer when the evidence is missing. The local Qwen model repaired 68\% with R1 and 52\% with R2, a difference that is not significant (7 against 2; p = 0.180). Most repairs removed the outdated instruction rather than rewriting it, as developers did in most of their own fixes (Section 6.2). Among the incorrect marks, the instruction was still wrong in 19, the repair invented a name, path or option in 16, removed too much in 12 and broke the Markdown in 8.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Automatic Scores against the Developers' Fix}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Model} & \textbf{Prompt} & \textbf{Exact match} & \textbf{METEOR} & \textbf{Token F1} \\
+\midrule
+DeepSeek V4.1 Flash & R1 & 0.00 & 0.37 & 0.41 \\
+DeepSeek V4.1 Flash & R2 & 0.00 & 0.37 & 0.40 \\
+DeepSeek V4 Pro & R1 & 0.03 & 0.37 & 0.41 \\
+DeepSeek V4 Pro & R2 & 0.00 & 0.37 & 0.41 \\
+Qwen2.5-Coder-7B & R1 & 0.00 & 0.34 & 0.39 \\
+Qwen2.5-Coder-7B & R2 & 0.00 & 0.35 & 0.39 \\
+Baseline: README unchanged & – & 0.00 & 0.39 & 0.42 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }The block of README lines changed by the developers' fix, with each model's edit applied, compared with the developers' new block (\citealp{lee2025}); 11 edits outside that block count as no edit. Source: Researchers' construct (2026).
+\end{table*}
+
+The automatic scores do not separate the models from simply leaving the README unchanged (Table 18). The developers' fixes changed a median of 13 lines, sometimes long after the break and together with unrelated edits, whereas a model repair changes the one wrong instruction; a correct repair therefore shares little text with the developers' fix. The blind human marks are the main result.
+
+\textbf{Answer to RQ4.} When shown the code change that broke a README instruction, the hosted models wrote a repair that both researchers accepted for 87\% of the events; without the code change, for less than half. The small local model is less accurate but needs no paid service. Text-similarity scores against the developers' fixes are not informative for this task.
+
+\subsection{Ablations and the LLM Judge}
+
+Table 19 shows what the detector's design contributes. Without commit attribution (D2), the warnings quadruple, and nine projects in ten appear to have drift. Of D2's 1,640 additional warnings, 1,589 concern instructions that were already wrong when they were written and 51 instructions that failed at a commit that did not touch their evidence file; no code change can be blamed for either, yet a checker without history would report them all. Restricting the detector to code names (D3) keeps 12\% of the warnings and 14 of the 62 confirmed drifts; the drift it loses lies mostly in paths (23) and internal links (13).
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Detector Variants on the 200 Study Projects}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Detector} & \textbf{Warnings} & \textbf{Projects with drift} & \textbf{Labelled warnings} & \textbf{Precision} & \textbf{Confirmed drift found} \\
+\midrule
+D1, full detector (ASTRAY) & 523 & 93 (46.5\%) & 78 & 0.79 & 62 of 62 \\
+D2, without commit attribution & 2,163 & 180 (90.0\%) & – & not labelled & – \\
+D3, code names only & 62 & 19 (9.5\%) & 25 & 0.56 & 14 of 62 (23\%) \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Warnings kept by triage. Labelled figures from the RQ3 hand check. Source: Researchers' construct (2026).
+\end{table*}
+
+Adding an LLM judge to D1 (Table 20) shows how much of ASTRAY's remaining error a model can remove. The agent J2 withdrew 14 of the 16 false alarms with either DeepSeek model and lost one (Pro) or two (Flash) of the 62 confirmed drifts, raising precision on the checked warnings from 0.79 to 0.97 without lowering weighted recall. The single-call judge J1 was weaker: with Flash it removed 13 false alarms but lost six drifts, and its three answers disagreed on 9 of 78 warnings; the local Qwen model confirmed almost everything. The false alarms the judges removed were mostly code names (10 of 11), the type that the triage rules handle least well. J2 reads a great deal: it made 7.6 (Flash) and 8.5 (Pro) tool calls per run and sent about 5.8 million input tokens per model; the four DeepSeek runs together cost US\$3.74.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{ASTRAY with and without an LLM Judge}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Detector} & \textbf{Kept} & \textbf{False alarms removed} & \textbf{Drift lost} & \textbf{Precision, labelled} & \textbf{Precision, weighted} & \textbf{McNemar against D1} \\
+\midrule
+D1, no judge & 78 & – & – & 0.79 (0.69–0.87) & 0.89 & – \\
+D4, J1 Qwen2.5-Coder-7B & 73 & 1 of 16 & 4 of 62 & 0.79 (0.69–0.87) & 0.87 & p = 0.375 \\
+D4, J1 DeepSeek V4.1 Flash & 59 & 13 of 16 & 6 of 62 & 0.95 (0.86–0.98) & 0.95 & p = 0.167 \\
+D4, J1 DeepSeek V4 Pro & 68 & 9 of 16 & 1 of 62 & 0.90 (0.80–0.95) & 0.94 & p = 0.021 \\
+D5, J2 DeepSeek V4.1 Flash & 62 & 14 of 16 & 2 of 62 & 0.97 (0.89–0.99) & 0.95 & p = 0.004 \\
+D5, J2 DeepSeek V4 Pro & 63 & 14 of 16 & 1 of 62 & 0.97 (0.89–0.99) & 0.96 & p = 0.001 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }On the 78 labelled ASTRAY warnings; three runs per warning, majority decision. Weighted recall is 0.70 for D1 and both J2 judges. McNemar's exact test compares false alarms removed with drift lost. Source: Researchers' construct (2026).
+\end{table*}
+
+No judge met the rule fixed in advance, because each lost at least one confirmed drift. After seeing these results, the researchers decided to accept the loss of one drift for fourteen false alarms removed and to include J2 with DeepSeek V4 Pro in the released tool, chosen over Flash because it lost fewer drifts and its runs agreed more often. The drift it withdrew is a borderline case: a README line describing a project's .dockerignore file, which still listed a file that the commit had renamed. The decision is recorded in the lock record as a departure from the plan; RQ1 to RQ3 report the rule-based detector.
+
+\subsection{Summary of Findings against Expectations}
+
+Table 21 sets each finding beside the expectation stated in the methodology design. Two expectations were confirmed, one was confirmed in its shape but not its detail, and one was contradicted.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Anticipated and Observed Results}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{RQ} & \textbf{Anticipated} & \textbf{Observed} & \textbf{Verdict} \\
+\midrule
+RQ1 & Drift at the latest commit in 5–29\% of projects, towards the upper end; options and paths drift most & 12.0\% at the latest commit, 46.5\% at any point; versions, environment variables and paths drift most, command usage least & Partly confirmed \\
+RQ2 & Long tail: most fixed within days or weeks, some never & Median 4.2 days; 12.5\% unfixed after a year & Confirmed \\
+RQ3 & Precision similar to DOCER on code names; higher recall overall & No significant difference on code names; weighted precision 0.89 against 0.12 and recall 0.70 against 0.38 & Confirmed \\
+RQ4 & Close matches to developers' fixes for mechanical changes & 87\% of repairs accepted, but text similarity to developers' fixes no better than no change & Contradicted in measure, confirmed in usefulness \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Source: Researchers' construct (2026).
+\end{table*}
+
+\section{Comparison with Prior Work}
+
+Table 22 places the findings beside the studies that motivated the project. The comparison needs care, because the studies measure different things: some execute instructions, some search for names, some predict the need for an update, and they sample different populations.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Comparison with Prior Studies}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Study} & \textbf{Scope and method} & \textbf{Reported finding} & \textbf{This study} \\
+\midrule
+\citet{tan2024}, DOCER & Code names in README and wiki pages; text search at every revision & Outdated code references in 28.9\% of the 1,000 most popular projects & On the same commits, DOCER's weighted precision was 0.12; code-name drift in 9.5\% of projects over their history \\
+\citet{kassab2026} & Executable instructions of Python packages, run at one point in time & About 17\% of READMEs with faulty instructions & 12.0\% of projects with code-caused drift today across seven types, by static checks only \\
+\citet{mirhosseini2020}, Docable & Software tutorials, executed & Only 26\% of tutorials could be followed as written & Environmental failures excluded by design; only drift caused by a commit is counted \\
+\citet{prana2019} & Content of 393 README files & Installation and usage among the most common content & Instructions were abundant: 26,250 claims in 200 READMEs, links and code names most frequent \\
+\citet{fluri2007} & Co-evolution of code and comments & Most comment changes happen in the same revision as the code change & Half of README drift fixed within 4.2 days, but 12.5\% after more than a year \\
+\citet{gao2026} & LLM predicts whether a README needs an update & 28\% user-facing accuracy of recommendations & Given proof and the breaking change, 87\% of LLM repairs accepted \\
+\citet{baek2026}, READU & LLM detection and repair just in time; six repositories & US\$0.0066 per commit reported & Labelled precision 0.84, 49 of 65 drifts found, US\$0.041 per commit, 8 of 119 commits failed \\
+\citet{lee2025} & LLM updates of API documentation, scored by exact match, METEOR and F1 & Automatic metrics used as the main measure & The same metrics did not separate repairs from an unchanged README; human marks needed \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Source: Researchers' construct (2026).
+\end{table*}
+
+\textbf{Prevalence.} The share of projects with drift at their latest commit, 12.0\%, lies inside the 5–29\% range that \citet{tan2024} reported for code names alone, and below \citeauthor{kassab2026}'s \citeyearpar{kassab2026} figure of about 17\%. Two differences explain why the number is not higher despite six additional claim types. First, ASTRAY counts only instructions that a specific commit broke; an instruction that was wrong from the start, or that fails because of the environment, is not drift in this study, whereas execution-based studies count both. The ablation confirms how much this matters: without attribution, 90\% of the projects would appear to have drift. Second, the sample consists of ordinary active projects rather than the most popular ones. Looking across the whole history rather than at one snapshot, however, nearly half of the projects were affected at some point, a figure no earlier study has reported.
+
+\textbf{Persistence.} \citet{fluri2007} found that most comments change together with the code they describe. README drift shows the other side of that pattern: when the README is not updated in the same change, it may be fixed within days, as half of the drift is, or may survive for years. This study is, to the researchers' knowledge, the first to quantify that tail for README instructions with censored survival analysis.
+
+\textbf{Detection.} DOCER's design, text search without knowledge of what the README asks the reader to do, explains both its strength on code names, where it matched ASTRAY, and its weakness across the whole README, where most of its warnings concern ordinary words. READU confirms that an LLM can judge README consistency with high precision, consistent with its paper, but the per-commit cost measured here was six times the reported figure, it failed on 7\% of commits, and it found fewer of the confirmed drifts. ASTRAY's results show that a rule-based detector can reach similar precision at no model cost, and that an LLM is most useful as a second opinion on the few warnings the rules raise.
+
+\textbf{Repair.} \citet{gao2026} found that LLMs predicting README updates were right only 28\% of the time from a user's perspective. The repairs here were far more often acceptable, but the task was different: the model was told which instruction was wrong and was shown the change that broke it. The R2 ablation reproduces the harder setting and the success rate halves. The automatic metrics recommended by \citet{lee2025} did not work for README repair, a methodological lesson for future studies.
+
+\section{Discussion and Implications}
+
+\subsection{Key Insights}
+
+\textbf{Drift is common, but most of it is brief.} Almost half of the projects had a README instruction broken by a code change, yet the typical break was repaired within a few days. The practical problem is therefore not the average case but the tail: the one event in eight that remains wrong for a year, and the version requirements and environment variables that take weeks or years to correct. These are the instructions that live furthest from the code a developer is editing: version numbers in manifests, variables read in configuration code, paths in the file tree. A developer who renames a function sees its callers break; nothing breaks when a README mentions an environment variable that no longer exists.
+
+\textbf{Proof over prediction.} Requiring a failed check, and a commit that caused it, is what keeps ASTRAY's warnings precise and lets it name the breaking commit. Text matching flags whatever looks like code, and DOCER's weighted precision of 0.12 shows how quickly that becomes noise across an entire README. The attribution rule matters just as much: it separates maintenance failures from writing errors, and without it the number of warnings quadruples.
+
+\textbf{Rules first, a model second.} The rules decide what can be wrong and prove it; the agent judge decides whether the proof matters to a reader. Used in that order, the model sees only the few warnings the rules raise, removes most false alarms, and leaves the proof in place, at a cost of cents rather than thousands of dollars. The order also limits the damage a model can do: it can withdraw a warning but cannot invent one.
+
+\textbf{Detection enables repair.} The repairs succeeded mainly when the model saw the code change behind the drift. Because ASTRAY names the breaking commit, it can pass that change to the model; a detector that only reports a stale word could not. Even so, roughly one hosted repair in eight was rejected by the researchers, and in the researchers' trial runs of the tool, one proposal removed a whole table row where only one sentence was wrong. A repair is a suggestion, and the human review step is part of the design rather than a formality.
+
+\textbf{Single model runs are not reliable enough.} In a demonstration run with only one judge run per warning, the researchers observed verdicts that differed from both the labels and the three-run results; with three runs and a majority vote, the verdicts matched the hand check. The variability of hosted models is a practical reason for majority voting and for recording the date of every run.
+
+\subsection{Implications for Practitioners}
+
+\begin{itemize}
+\item \textbf{Check on every pull request, not on a schedule.} Because half of the drift is fixed within days, a periodic scan would mostly report problems that developers are already fixing and would report the long tail late. A check on each pull request puts the warning in front of the developer who made the breaking change, when the fix is cheapest. This is the intended deployment of ASTRAY as a GitHub Action.
+\item \textbf{Watch the instructions far from the code.} Version requirements, environment variables and file paths drift most and stay wrong longest; README sections that list them deserve review whenever manifests, configuration or the folder structure change.
+\item \textbf{Prefer repair to removal where possible.} Developers removed the instruction in 57\% of their fixes. Removal makes the README correct but less useful; a suggested replacement backed by the breaking change lowers the cost of keeping the instruction.
+\end{itemize}
+
+\subsection{Implications for Tool Builders and Researchers}
+
+\begin{itemize}
+\item \textbf{Give the model the evidence.} The same models halved their success when the code change was withheld. LLM-based documentation tools should retrieve the change that caused an inconsistency rather than ask the model to infer it.
+\item \textbf{Measure precision with stratified blind labels and locked matching rules.} Tools report different units (claims, code elements, free-text alerts). Without a rule fixed before the results are seen, a comparison can be tuned, knowingly or not, in favour of one tool.
+\item \textbf{Do not rely on text similarity for documentation repair.} Exact match, METEOR and F1 against developers' fixes did not distinguish good repairs from no repair, because developers' fixes are often larger, later and mixed with other edits.
+\item \textbf{Account for cost.} A tool that calls a paid model on every commit can cost thousands of dollars for a modest sample of projects. Running a model only on the warnings that rules have already proven reduces that cost by orders of magnitude.
+\end{itemize}
+
+\subsection{Potential Impact}
+
+README drift harms the people a project most wants to attract: newcomers who follow the instructions literally. A precise, cheap detector that runs in continuous integration, explains each warning with the commit that caused it and offers a reviewed correction could prevent most of the long tail measured in RQ2 at negligible cost. The approach is not specific to README files; any documentation that names elements of a repository, such as tutorials, wikis or docstrings, could be checked the same way.
+
+\section{Limitations and Threats to Validity}
+
+\textbf{Construct validity.} A claim counts as drift only if a static check fails. Runtime behaviour, prose and example output are not checked, so drift of those kinds is not counted and prevalence is a lower bound of all README inaccuracy. Some instructions cannot be checked statically, for example options generated at run time; they are marked as not checkable rather than guessed. The checks were built and their false-alarm patterns filtered on 20 development projects before the study set was run, and the hand check measures the error that remains. The definition of drift requires a breaking commit; instructions that were wrong from the start are deliberately excluded, which is a choice of scope rather than an error.
+
+\textbf{Internal validity.} Both researchers agreed on every drift label. Perfect agreement is unusual. The researchers labelled separately and without AI assistance and wrote their notes independently, but a shared annotation guide and the precise commit-level question may have made the decisions easier than in other studies. Items flagged only by DOCER look different from claims, so blinding was incomplete for 11 items. DOCER's elements found inside longer claims (263 warnings) count as DOCER-only items under the locked rule. The warnings removed by triage and the additional warnings of D2 were not labelled. Agreement on the repair marks was moderate (kappa 0.58); the main result counts the 6 repairs still disputed as incorrect and reports the upper bound beside it. The researchers were blind to model and prompt but could see the developers' fix. READU's two text-only matches were accidental, so the location-only result is reported beside the locked one, and its 121 alerts that matched no item were not labelled and may include drift outside the sample. The judges were scored on the same 78 warnings that informed the decision to include J2, with no held-out set, and that decision departs from the rule fixed in advance; both facts are reported.
+
+\textbf{Conclusion validity.} The hand check was reduced from 300 to 150 items, so precision is estimated within about $\pm$11 points per tool, and McNemar's test rests on 7 to 21 discordant claims, which gives it little power. DOCER's weighted precision depends on 11 sampled items from a pool of 1,314. No drift was found among 50 unflagged claims, so recall is an upper estimate; its bound is reported. Drift is concentrated in a few projects, which is why all intervals resample projects rather than claims. READU is not deterministic and was run once per commit, as in its paper; 8 commits failed after one retry.
+
+\textbf{External validity.} The 200 projects are a random sample of active Python, JavaScript and TypeScript projects with at least 100 stars and 200 commits, English Markdown READMEs and OSI-approved licences; results may differ for other languages, smaller or inactive projects, or documentation in other formats. DOCER did not finish on 7 large projects, which hold 94 of ASTRAY's 523 warnings, so RQ3 is measured on smaller projects. RQ4 rests on 31 events in 16 projects. The hosted DeepSeek models can change; their run dates are reported. The 2025 cut-off keeps the developers' fixes out of the local model's training data, but the DeepSeek V4 models were released later and may have seen some of them. READU ran with DeepSeek V4.1 Flash instead of its retired default model, and under processor emulation, which affects its run time but not its output.
+
+\section{Conclusion}
+
+This project set out to measure how often README instructions are broken by changes to the code they describe, how long they stay broken, and whether a detector that proves its warnings can do better than the existing tools. Following 26,250 instructions through the complete histories of 200 randomly sampled projects, the study found that code changes broke at least one README instruction in nearly half of the projects and that one in eight still carries such an instruction. Most drift was corrected within days, but one event in eight lasted more than a year, and the instructions furthest from the code, version requirements, environment variables and paths, drifted most and lasted longest.
+
+ASTRAY, which raises a warning only when a commit demonstrably breaks an instruction, was far more precise than DOCER, matched READU's precision without paying for a model, named the breaking commit for every confirmed drift, and covered six claim types that DOCER cannot see. An LLM agent placed after the rules removed most of the remaining false alarms. Finally, the breaking change that ASTRAY identifies turned out to be the key to repair: with it, hosted models proposed corrections that both researchers accepted for 87\% of the events; without it, for less than half. Taken together, the results argue for documentation tools that prove before they predict, that run on every change, and that keep a person in the loop for every correction.
+
+Future work will package ASTRAY as a GitHub Action that comments on pull requests. A second direction follows from the rise of coding agents, which now author many accepted pull requests (\citealp{watanabe2026}), often change code without updating documentation (\citealp{demichele2026}), and yet submit more documentation pull requests than humans (\citealp{yamasaki2026}). Because ASTRAY names the commit that breaks each instruction, a follow-up study could compare the drift caused by agent-authored and human-authored commits, and how quickly each is fixed.
+
+\section{Challenges}
+
+The project met technical, methodological and practical difficulties. Table 23 summarises the main ones and how they were handled; the paragraphs that follow discuss the three that shaped the study most.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Main Challenges and How They Were Addressed}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Challenge} & \textbf{Effect} & \textbf{How it was addressed} \\
+\midrule
+DOCER's run time and memory on large histories & Report step ran out of memory; some projects ran for days & Resent with up to 32 CPUs, 128 GB and 72 hours; 7 unfinished treated as time-outs, as in \citet{tan2024} \\
+Labelling effort for 300 items & Would not fit the schedule & Reduced to 150 with every stratum kept and results weighted back to the pools; wider intervals reported \\
+Tool faults during the study run & 15 projects stopped (repository reading; a UTF-16 README) & Repair-only versions 1.1 and 1.2, rules and prompts unchanged, recorded with fingerprints; affected projects rerun \\
+Tools that report different units & Claims, code elements and free-text alerts cannot be compared directly & Matching rules written and locked by both researchers before any baseline result was opened \\
+READU's retired model, emulation and failures & Default model unavailable; slow runs; 23 invalid judge answers & Successor model used; one retry policy fixed in advance; failures counted and a sensitivity check reported \\
+Cost of hosted models & READU cost six times its published figure & Budget monitored; READU limited to the 119 labelled commits; ASTRAY's judge applied only to warnings \\
+Disagreement on generated files (development) & Early labels differed on files a project generates & Explicit rule added to the annotation guide; became triage filter F2 \\
+Moderate agreement on repair marks & Kappa 0.58 & Independent second review; disputed repairs counted as incorrect, with an upper bound \\
+Uninformative automatic metrics & METEOR and F1 no better than an unchanged README & Blind human marks used as the main result \\
+Judge rule not met & Every judge lost at least one drift & Decision to include J2 Pro taken openly after the results and recorded as a deviation \\
+Variability of hosted models & Single runs gave unstable verdicts & Three runs with majority vote; run dates recorded \\
+Storage and computing on laptops & Full clones of 220 projects; long replays & Frozen archives; study run on a national research cluster \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Source: Researchers' construct (2026).
+\end{table*}
+
+\textbf{Running the baseline at scale.} DOCER searches the entire source tree at every revision, so its memory and time grow with both the size and the length of a project's history. Several projects exhausted 8 GB in DOCER's report step, and a few were still running after three days on 32 CPUs. Waiting indefinitely would have delayed every later step, while modifying DOCER would have made the comparison unfair. The researchers therefore ran DOCER unchanged with the largest resources available, stopped on a fixed date, and treated the seven unfinished projects as time-outs, exactly as the authors of DOCER did in their own study. The cost of this decision is reported as a threat: RQ3 is measured on smaller projects.
+
+\textbf{Keeping the evaluation honest under time pressure.} Reducing the hand check from 300 to 150 items saved about half of the labelling time, but it risked biasing the estimates. The researchers kept every stratum of the planned design, sampled within strata in proportion to claim type, and weighted the results back to the pools, so that the smaller sample still estimates the same quantities with wider intervals. Similarly, the matching rules for both baselines were written and locked before their results were opened, and the one decision taken after seeing results, the inclusion of the LLM judge, is reported as such.
+
+\textbf{Working with hosted language models.} The model that READU was built for was withdrawn by its provider before the study ran, READU's Docker image needed processor emulation on the researchers' laptops, and its final step sometimes returned no valid answer. Its real cost per commit was six times the published figure. The researchers documented each substitution, fixed a retry policy in advance and reported failures rather than rerunning until success. The same experience shaped the design of ASTRAY: rules do the detection, a model is consulted only on warnings that are already proven, and each verdict is the majority of three runs.
+
+\section{Data Availability and Replication Package}
+
+A replication package accompanies this report. It contains everything needed to reproduce the results, tables and figures, organised in the same folders as the project:
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Contents of the Replication Package}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Folder} & \textbf{Contents} \\
+\midrule
+A - Sample & SEART exports and screenshots, shuffle and eligibility scripts and logs, sampling record, study and development sets \\
+B - Collection & Clone and language scripts, collection record with the snapshot commit of every repository, database schema \\
+C - Tool & ASTRAY source (detect.py, the readme\_drift package, astray.py, check\_repo.py), locked prompts, lock records with fingerprints, and annotation guide. \\
+D-I - Analysis & Cluster run scripts; DOCER and READU run and matching scripts with locked rules and tests; hand-check draw, labels and scoring; RQ1–RQ4, judge and ablation scripts and results \\
+J - Write-up & make\_figures.py and Figures 1–7 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Source: Researchers' construct (2026).
+\end{table*}
+
+To reproduce the results, a reader installs the pinned dependencies (requirements.txt), runs the data pipeline (run\_pipeline.py) and checks out each repository at its recorded snapshot commit, and runs the analysis script of each research question, which writes the tables reported here; make\_figures.py redraws the figures. The locked tool can be verified against its recorded SHA-256 fingerprints. Runs that call hosted models need a DeepSeek API key and may give slightly different answers on a later date; the decisions and marks used in this report are included as text-free CSV files, and verify\_results.py recomputes the main results from them. In line with the data rule of the project, the package publishes references (project, commit, path and line numbers) and labels rather than copies of README text, and it stores no author names or e-mail addresses.
+
+\section{Generative AI Use Disclosure}
+
+Generative AI was used in this project in two distinct roles: as a research assistant to the researchers, and as a component of the method under study. Table 25 lists each use.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Use of Generative AI in the Project}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Stage} & \textbf{Tool} & \textbf{How it was used} & \textbf{Human control} \\
+\midrule
+Literature search and proposal & Claude (Anthropic) & Searching for related work. & Researchers read the sources and chose what to cite \\
+Tool development & Claude Code (Anthropic) & Writing, testing and debugging the code of the detector, the tool and the run scripts & Researchers designed the rules, reviewed the code and locked every version \\
+Data analysis & Claude Code (Anthropic) & Writing and running the statistical scripts and drawing figures & Researchers checked outputs against the data and decided every analysis \\
+Writing and presentation & Claude Code (Anthropic) & Drafting text of this report. & Researchers revised and approved all text and take responsibility for it \\
+Labelling and marking & None & Hand-check labels and repair marks were made independently by both researchers without AI & – \\
+Part of the method & DeepSeek V4.1 Flash, DeepSeek V4 Pro (DeepSeek API); Qwen2.5-Coder-7B-Instruct (local) & LLM judges (D4, D5), repair models (RQ4), the model run by READU & Outputs evaluated against blind human labels; no repair is applied without a reviewer's decision \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright \textit{Note. }Source: Researchers' construct (2026).
+\end{table*}
+
+The researchers made all design decisions, defined and locked the rules, labelled the data, checked every number and reference in this report, and take full responsibility for its content. No labels, marks or personal data were sent to any model; the hosted models received only text and code from public repositories.
+
+\FloatBarrier
+\begin{thebibliography}{31}
+\bibitem[{Baek et~al.(2026)Baek, Krampf, and Pradel}]{baek2026}
+Baek, D., Krampf, K., \& Pradel, M. (2026). READU: Inconsistency-driven just-in-time detection and repair of README bugs (arXiv:2607.15780) [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.2607.15780}
+\bibitem[{Baltes and Ralph(2022)Baltes and Ralph}]{baltes2022}
+Baltes, S., \& Ralph, P. (2022). Sampling in software engineering research: A critical review and guidelines. \textit{Empirical Software Engineering, 27}(4), Article 94. \url{https://doi.org/10.1007/s10664-021-10072-8}
+\bibitem[{Banerjee and Lavie(2005)Banerjee and Lavie}]{banerjee2005}
+Banerjee, S., \& Lavie, A. (2005). METEOR: An automatic metric for MT evaluation with improved correlation with human judgments. In \textit{Proceedings of the ACL Workshop on Intrinsic and Extrinsic Evaluation Measures for Machine Translation and/or Summarization} (pp. 65–72). Association for Computational Linguistics. \url{https://aclanthology.org/W05-0909}
+\bibitem[{Cliff(1993)Cliff}]{cliff1993}
+Cliff, N. (1993). Dominance statistics: Ordinal analyses to answer ordinal questions. \textit{Psychological Bulletin, 114}(3), 494–509. \url{https://doi.org/10.1037/0033-2909.114.3.494}
+\bibitem[{Cochran(1977)Cochran}]{cochran1977}
+Cochran, W. G. (1977). \textit{Sampling techniques} (3rd ed.). John Wiley \& Sons.
+\bibitem[{Cohen(1960)Cohen}]{cohen1960}
+Cohen, J. (1960). A coefficient of agreement for nominal scales. \textit{Educational and Psychological Measurement, 20}(1), 37–46. \url{https://doi.org/10.1177/001316446002000104}
+\bibitem[{Dabic et~al.(2021)Dabic, Aghajani, and Bavota}]{dabic2021}
+Dabic, O., Aghajani, E., \& Bavota, G. (2021). Sampling projects in GitHub for MSR studies. In \textit{2021 IEEE/ACM 18th International Conference on Mining Software Repositories} (pp. 560–564). IEEE. \url{https://doi.org/10.1109/MSR52588.2021.00074}
+\bibitem[{De Michele and Tantithamthavorn(2026)De Michele and Tantithamthavorn}]{demichele2026}
+De Michele, W., \& Tantithamthavorn, K. (2026). Documentation drift in AI-generated pull requests (arXiv:2610.27381) [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.2610.27381}
+\bibitem[{Efron(1979)Efron}]{efron1979}
+Efron, B. (1979). Bootstrap methods: Another look at the jackknife. \textit{The Annals of Statistics, 7}(1), 1–26. \url{https://doi.org/10.1214/aos/1176344552}
+\bibitem[{Feinstein and Cicchetti(1990)Feinstein and Cicchetti}]{feinstein1990}
+Feinstein, A. R., \& Cicchetti, D. V. (1990). High agreement but low kappa: I. The problems of two paradoxes. \textit{Journal of Clinical Epidemiology, 43}(6), 543–549. \url{https://doi.org/10.1016/0895-4356(90})90158-L
+\bibitem[{Fluri et~al.(2007)Fluri, Würsch, and Gall}]{fluri2007}
+Fluri, B., Würsch, M., \& Gall, H. C. (2007). Do code and comments co-evolve? On the relation between source code and comment changes. In \textit{14th Working Conference on Reverse Engineering} (pp. 70–79). IEEE. \url{https://doi.org/10.1109/WCRE.2007.21}
+\bibitem[{Gao et~al.(2026)Gao, Lin, Treude, Gay, and Zahedi}]{gao2026}
+Gao, H., Lin, H. Y., Treude, C., Gay, G., \& Zahedi, M. (2026). Does my README file need to be updated? Exploring LLM-based README maintenance (arXiv:2603.00489) [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.2603.00489}
+\bibitem[{Gao et~al.(2023)Gao, Treude, and Zahedi}]{gao2023}
+Gao, H., Treude, C., \& Zahedi, M. (2023). Adapting installation instructions in rapidly evolving software ecosystems (arXiv:2312.03250) [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.2312.03250}
+\bibitem[{GitHub(2024)GitHub}]{github2024}
+GitHub. (2024, October 29). Octoverse: AI leads Python to top language as the number of global developers surges. \textit{The GitHub Blog}. \url{https://github.blog/news-insights/octoverse/octoverse-2024/}
+\bibitem[{GitHub(n.d.)GitHub}]{githubnd}
+GitHub. (n.d.). GitHub acceptable use policies. GitHub Docs. Retrieved November 12, 2026, from \url{https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies}
+\bibitem[{Gwet(2008)Gwet}]{gwet2008}
+Gwet, K. L. (2008). Computing inter-rater reliability and its variance in the presence of high agreement. \textit{British Journal of Mathematical and Statistical Psychology, 61}(1), 29–48. \url{https://doi.org/10.1348/000711006X126600}
+\bibitem[{Holm(1979)Holm}]{holm1979}
+Holm, S. (1979). A simple sequentially rejective multiple test procedure. \textit{Scandinavian Journal of Statistics, 6}(2), 65–70.
+\bibitem[{Hui et~al.(2024)Hui, Yang, Cui, Yang, Liu, Zhang, Liu, Zhang, Yu, Lu, Dang, Fan, Zhang, Yang, Men, Huang, Zheng, Miao, and Quan}]{hui2024}
+Hui, B., Yang, J., Cui, Z., Yang, J., Liu, D., Zhang, L., Liu, T., Zhang, J., Yu, B., Lu, K., Dang, K., Fan, Y., Zhang, Y., Yang, A., Men, R., Huang, F., Zheng, B., Miao, Y., Quan, S., \ldots{} Lin, J. (2024). Qwen2.5-Coder technical report (arXiv:2409.12186) [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.2409.12186}
+\bibitem[{Kalliamvakou et~al.(2016)Kalliamvakou, Gousios, Blincoe, Singer, German, and Damian}]{kalliamvakou2016}
+Kalliamvakou, E., Gousios, G., Blincoe, K., Singer, L., German, D. M., \& Damian, D. (2016). An in-depth study of the promises and perils of mining GitHub. \textit{Empirical Software Engineering, 21}(5), 2035–2071. \url{https://doi.org/10.1007/s10664-015-9393-5}
+\bibitem[{Kaplan and Meier(1958)Kaplan and Meier}]{kaplan1958}
+Kaplan, E. L., \& Meier, P. (1958). Nonparametric estimation from incomplete observations. \textit{Journal of the American Statistical Association, 53}(282), 457–481. \url{https://doi.org/10.1080/01621459.1958.10501452}
+\bibitem[{Kassab(2026)Kassab}]{kassab2026}
+Kassab, M. (2026). Copy, paste, fail: Measuring the reliability of executable documentation. \textit{IEEE Reliability Magazine, 3}(3), 13–17. \url{https://doi.org/10.1109/MRL.2026.3718870}
+\bibitem[{Landis and Koch(1977)Landis and Koch}]{landis1977}
+Landis, J. R., \& Koch, G. G. (1977). The measurement of observer agreement for categorical data. \textit{Biometrics, 33}(1), 159–174. \url{https://doi.org/10.2307/2529310}
+\bibitem[{Lee et~al.(2025)Lee, Heo, and Dearstyne}]{lee2025}
+Lee, S., Heo, J., \& Dearstyne, K. R. (2025). Can LLMs update API documentation? In \textit{2025 IEEE International Conference on Software Maintenance and Evolution}. IEEE. \url{https://doi.org/10.1109/ICSME64153.2025.00048}
+\bibitem[{Mann and Whitney(1947)Mann and Whitney}]{mann1947}
+Mann, H. B., \& Whitney, D. R. (1947). On a test of whether one of two random variables is stochastically larger than the other. \textit{The Annals of Mathematical Statistics, 18}(1), 50–60. \url{https://doi.org/10.1214/aoms/1177730491}
+\bibitem[{McNemar(1947)McNemar}]{mcnemar1947}
+McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. \textit{Psychometrika, 12}(2), 153–157. \url{https://doi.org/10.1007/BF02295996}
+\bibitem[{Mirhosseini and Parnin(2020)Mirhosseini and Parnin}]{mirhosseini2020}
+Mirhosseini, S., \& Parnin, C. (2020). Docable: Evaluating the executability of software tutorials. In \textit{Proceedings of the 28th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering} (pp. 375–385). ACM. \url{https://doi.org/10.1145/3368089.3409706}
+\bibitem[{Prana et~al.(2019)Prana, Treude, Thung, Atapattu, and Lo}]{prana2019}
+Prana, G. A. A., Treude, C., Thung, F., Atapattu, T., \& Lo, D. (2019). Categorizing the content of GitHub README files. \textit{Empirical Software Engineering, 24}(3), 1296–1327. \url{https://doi.org/10.1007/s10664-018-9660-3}
+\bibitem[{Tan et~al.(2024)Tan, Wagner, and Treude}]{tan2024}
+Tan, W. S., Wagner, M., \& Treude, C. (2024). Detecting outdated code element references in software repository documentation. \textit{Empirical Software Engineering, 29}(1), Article 5. \url{https://doi.org/10.1007/s10664-023-10397-6}
+\bibitem[{Watanabe et~al.(2026)Watanabe, Li, Kashiwa, Reid, Iida, and Hassan}]{watanabe2026}
+Watanabe, M., Li, H., Kashiwa, Y., Reid, B., Iida, H., \& Hassan, A. E. (2026). On the use of agentic coding: An empirical study of pull requests on GitHub. \textit{ACM Transactions on Software Engineering and Methodology, 35}(10). \url{https://doi.org/10.1145/3798166}
+\bibitem[{Wilson(1927)Wilson}]{wilson1927}
+Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. \textit{Journal of the American Statistical Association, 22}(158), 209–212. \url{https://doi.org/10.1080/01621459.1927.10502953}
+\bibitem[{Yamasaki et~al.(2026)Yamasaki, Joshua, Settewong, Alfadel, Shimari, and Matsumoto}]{yamasaki2026}
+Yamasaki, K., Joshua, J. A., Settewong, T., Alfadel, M., Shimari, K., \& Matsumoto, K. (2026). Who writes the docs in SE 3.0? Agent vs. human documentation pull requests (arXiv:2601.20171) [Preprint]. arXiv. \url{https://doi.org/10.48550/arXiv.2601.20171}
+\end{thebibliography}
+\end{document}

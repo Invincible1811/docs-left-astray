@@ -1,0 +1,151 @@
+no,group,repository,claim_type,claim_id,label,position,astray_positions,docer_positions
+1,proposed only,stripe/stripe-node,3,58384,No drift,52,52,
+2,neither,lobehub/lobe-chat-agents,7,51169,No drift,493,,
+3,proposed only,Gerome-Elassaad/CodingIT,4,37574,Drift,138,138,
+4,neither,termux/proot-distro,2,59187,No drift,1080,,
+5,both,OpenWAM-Official/OpenWAM,4,40700,Drift,69,69,69
+6,both,Borewit/musicbrainz-api,3,35797,Drift,38,38,38
+7,neither,OpenWAM-Official/OpenWAM,4,40834,No drift,153,,
+8,proposed only,hsandhu/mobilecode,6,48629,Drift,358,358,
+9,both,OpenWAM-Official/OpenWAM,4,40684,No drift,42,58,42
+10,neither,babel/babel,7,44465,No drift,5243,,
+11,neither,flowing-abyss/obsidian-hybrid-search,2,47406,No drift,578,,
+12,DOCER-only claim,TabularisDB/tabularis,4,41679,No drift,656,,656
+13,neither,termux/proot-distro,6,59243,No drift,1179,,
+14,proposed only,karimz1/imgcompress,7,49861,Drift,266,266,
+15,DOCER-only claim,OpenWAM-Official/OpenWAM,3,40788,No drift,247,,247
+16,neither,ForestAdmin/forest-express-sequelize,1,37478,No drift,1274,,
+17,DOCER-only item,hsandhu/mobilecode,,,Drift,358,,
+18,both,stripe/stripe-node,6,58518,Drift,1409,1409,1409
+19,both,OpenWAM-Official/OpenWAM,3,40699,Drift,69,69,69
+20,DOCER-only item,judahpaul16/gpt-home,,,No drift,261,,
+21,proposed only,emdgroup/baybe,7,46644,Drift,114,114,
+22,neither,facebookresearch/multimodal,1,47010,No drift,9,,
+23,both,just1and0/React-Native-Paystack-WebView,3,49650,Drift,142,142,142
+24,neither,kantord/SeaGOAT,1,49801,No drift,1407,,
+25,both,ddh0/easy-llama,7,46175,Drift,224,224,224
+26,DOCER-only claim,ddh0/easy-llama,6,46275,No drift,338,,338
+27,neither,pappasam/jedi-language-server,1,55195,No drift,291,,
+28,proposed only,antoninoLorenzo/AI-OPS,7,43466,Drift,739,739,
+29,neither,pmndrs/math,3,56495,No drift,188,,
+30,both,stefanw/bibbot,4,58191,Drift,251,251,251
+31,both,cicirello/user-statistician,4,45705,Drift,164,164,164
+32,both,eval-sys/mcpmark,4,46866,Drift,252,252,252
+33,neither,Borewit/musicbrainz-api,3,35849,No drift,561,,
+34,neither,saltbo/zpan,7,57524,No drift,1313,,
+35,neither,srdjan/react-multistep,3,58113,No drift,430,,
+36,both,OpenWAM-Official/OpenWAM,3,40713,Drift,69,69,69
+37,proposed only,babel/babel,7,44475,Drift,4935,4935,
+38,proposed only,vinta/hal-9000,7,60244,Drift,466,466,
+39,both,stefanw/bibbot,4,58188,Drift,251,251,251
+40,both,just1and0/React-Native-Paystack-WebView,3,49725,Drift,142,142,142
+41,DOCER-only item,tadashi-aikawa/obsidian-another-quick-switcher,,,No drift,2,,
+42,DOCER-only item,codeforreal1/compressO,,,No drift,2,,
+43,neither,BindsNET/bindsnet,7,35761,No drift,291,,
+44,proposed only,greenbone/gsa,7,48286,Drift,7520,7520,
+45,both,mikepenz/release-changelog-builder-action,4,52962,Drift,21,21,21
+46,both,just1and0/React-Native-Paystack-WebView,3,49731,No drift,142,142,142
+47,both,eval-sys/mcpmark,4,46874,Drift,252,252,252
+48,proposed only,oculus42/short-uuid,5,54540,Drift,107,107,
+49,neither,OpenWAM-Official/OpenWAM,7,41027,No drift,495,,
+50,neither,greenbone/gsa,7,48430,No drift,12558,,
+51,both,just1and0/React-Native-Paystack-WebView,3,49729,No drift,142,142,142
+52,both,cicirello/user-statistician,4,45700,Drift,2,2,4
+53,neither,lobehub/lobe-chat-agents,7,51622,No drift,908,,
+54,both,OpenWAM-Official/OpenWAM,4,40724,Drift,57,57,57
+55,both,pipecat-ai/pipecat,3,55872,Drift,107,107,107
+56,neither,babel/babel,7,44496,No drift,5202,,
+57,both,BindsNET/bindsnet,2,35726,Drift,24,24,24
+58,proposed only,mortennordbye/homelab,7,53844,Drift,978,978,
+59,neither,google-ai-edge/litert-samples,4,47910,No drift,359,,
+60,proposed only,hsandhu/mobilecode,6,48663,Drift,358,358,
+61,neither,apideck-libraries/portman,7,43793,No drift,550,,
+62,DOCER-only item,zappa/Zappa,,,No drift,1279,,
+63,neither,stripe/stripe-node,3,58548,No drift,293,,
+64,DOCER-only item,mayswind/AriaNg,,,No drift,287,,
+65,proposed only,Rich-Harris/magic-string,3,41198,Drift,205,205,
+66,both,OpenWAM-Official/OpenWAM,3,40847,No drift,100,100,100
+67,both,hossein-zare/react-native-dropdown-picker,3,48475,No drift,89,89,89
+68,proposed only,aerleon/aerleon,7,42655,Drift,768,768,
+69,both,BindsNET/bindsnet,4,35729,Drift,24,24,24
+70,neither,marp-team/marpit,3,52401,No drift,123,,
+71,proposed only,stefanw/bibbot,4,58193,Drift,251,251,
+72,DOCER-only claim,srdjan/react-multistep,3,57958,No drift,406,,406
+73,DOCER-only item,oculus42/short-uuid,,,No drift,132,,
+74,DOCER-only claim,bkrem/react-d3-tree,3,45226,No drift,256,,256
+75,neither,flowing-abyss/obsidian-hybrid-search,2,47384,No drift,603,,
+76,both,romankurnovskii/BrewMate,1,57343,Drift,107,107,107
+77,DOCER-only claim,OpenWAM-Official/OpenWAM,4,40722,Drift,70,,70
+78,proposed only,cicirello/user-statistician,7,45708,Drift,189,189,
+79,both,just1and0/React-Native-Paystack-WebView,3,49732,No drift,142,142,142
+80,neither,jasrusable/openwrt-configurator,3,49015,No drift,154,,
+81,both,HyperionGray/python-chrome-devtools-protocol,3,38378,No drift,36,36,36
+82,both,hossein-zare/react-native-dropdown-picker,3,48481,No drift,89,89,89
+83,both,OpenWAM-Official/OpenWAM,3,40759,Drift,140,140,140
+84,neither,aerleon/aerleon,7,42621,No drift,632,,
+85,both,srdjan/react-multistep,3,57892,No drift,422,422,422
+86,neither,pathwaycom/serviette,7,55468,No drift,238,,
+87,both,chemplexity/molecules,4,45478,No drift,28,28,28
+88,both,OpenWAM-Official/OpenWAM,2,40832,Drift,140,140,140
+89,proposed only,greenbone/gsa,7,48423,Drift,9545,9545,
+90,both,ddh0/easy-llama,3,46166,Drift,277,277,338
+91,neither,openwisp/netjsongraph.js,4,55093,No drift,457,,
+92,proposed only,Hommy-master/capcut-mate,1,38272,Drift,58,58,
+93,neither,contentful/contentful-export,3,46068,No drift,1916,,
+94,proposed only,keta1930/agent-graph,2,50226,Drift,28,28,
+95,DOCER-only claim,online-ml/deep-river,3,54587,No drift,110,,110
+96,both,AndreaFerrante/Orderflow,3,35522,Drift,315,315,315
+97,both,OpenWAM-Official/OpenWAM,4,40745,Drift,247,247,247
+98,neither,Kludex/python-multipart,3,38598,No drift,261,,
+99,both,eval-sys/mcpmark,4,46868,Drift,252,252,252
+100,proposed only,antoninoLorenzo/AI-OPS,7,43435,Drift,278,278,
+101,neither,zappa/Zappa,2,60998,No drift,1631,,
+102,both,ChiChou/grapefruit,4,35984,Drift,304,304,304
+103,neither,rickbergfalk/postgrator,3,57206,No drift,247,,
+104,neither,mandiant/capa,7,52226,No drift,618,,
+105,DOCER-only claim,Ciuntuc-BIM-Studio/lapin,4,36076,No drift,8,,8
+106,neither,testdouble/testdouble.js,3,59400,No drift,279,,
+107,DOCER-only claim,ddh0/easy-llama,1,46233,No drift,338,,338
+108,both,OpenWAM-Official/OpenWAM,2,40761,Drift,140,140,140
+109,both,just1and0/React-Native-Paystack-WebView,3,49726,Drift,142,142,142
+110,neither,tadashi-aikawa/obsidian-another-quick-switcher,7,58788,No drift,999,,
+111,both,just1and0/React-Native-Paystack-WebView,3,49730,No drift,142,142,142
+112,both,netinvent/npbackup,4,54363,Drift,252,252,252
+113,both,HKUDS/DeepCode,4,37802,No drift,130,130,130
+114,neither,vinta/hal-9000,7,60346,No drift,2368,,
+115,both,just1and0/React-Native-Paystack-WebView,3,49724,No drift,142,142,142
+116,neither,rsi-gear/gear,7,57395,No drift,22,,
+117,both,just1and0/React-Native-Paystack-WebView,3,49727,Drift,142,142,142
+118,DOCER-only claim,OpenWAM-Official/OpenWAM,2,40767,Drift,140,,140
+119,both,eval-sys/mcpmark,4,46864,Drift,252,252,252
+120,neither,stoatchat/for-legacy-web,1,58236,No drift,976,,
+121,DOCER-only item,AlexandrErohin/TP-Link-Archer-C6U,,,No drift,65,,
+122,neither,abnamro/repository-scanner,7,42357,No drift,121,,
+123,DOCER-only claim,marp-team/marpit,3,52337,No drift,117,,117
+124,both,andresayac/botmesh,3,43096,Drift,45,45,45
+125,both,stefanw/bibbot,4,58189,Drift,251,251,251
+126,both,stefanw/bibbot,4,58187,Drift,251,251,251
+127,neither,duckduckgo/autoconsent,1,46312,No drift,213,,
+128,DOCER-only item,adh319/Lunox,,,No drift,203,,
+129,both,OpenWAM-Official/OpenWAM,2,40831,Drift,140,140,140
+130,proposed only,mjswensen/themer,1,53165,No drift,44,44 763,
+131,neither,pmndrs/math,7,56436,No drift,224,,
+132,both,mortennordbye/homelab,4,53835,Drift,492,492,498
+133,both,quasarframework/quasar-testing,4,56710,No drift,93,93 156,93 156
+134,neither,greenbone/gsa,7,48446,No drift,11851,,
+135,neither,andresayac/botmesh,7,43216,No drift,107,,
+136,neither,AlexandrErohin/TP-Link-Archer-C6U,3,35332,No drift,38,,
+137,neither,pawamoy/aria2p,2,55671,No drift,469,,
+138,both,stefanw/bibbot,4,58192,Drift,251,251,251
+139,neither,75lb/command-line-usage,7,34943,No drift,51,,
+140,both,andresayac/botmesh,3,43098,Drift,45,45,45
+141,both,HKUDS/DeepCode,6,37741,Drift,125,125,127
+142,proposed only,greenbone/gsa,7,48432,Drift,11311,11311,
+143,both,eval-sys/mcpmark,4,46867,Drift,252,252,252
+144,DOCER-only item,HyperionGray/python-chrome-devtools-protocol,,,No drift,36,,
+145,neither,Borewit/musicbrainz-api,3,35828,No drift,598,,
+146,DOCER-only item,aws-samples/sample-OpenClaw-on-AWS-with-Bedrock,,,No drift,43,,
+147,neither,kklimuk/docx-cli,2,50565,No drift,44,,
+148,both,pathwaycom/serviette,4,55318,Drift,151,151,151
+149,neither,lobehub/lobe-chat-agents,4,50905,No drift,95,,
+150,neither,OpenWAM-Official/OpenWAM,7,40977,No drift,490,,

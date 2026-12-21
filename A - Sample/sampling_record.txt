@@ -1,0 +1,70 @@
+Sampling record
+
+Source: SEART GitHub Search, https://seart-ghs.si.usi.ch
+Export date: 29 November 2026
+
+Filters (identical for each language):
+- Language: one per search (Python, JavaScript, TypeScript)
+- License: empty; "Has License" ticked (OSI check done afterwards by script)
+- Number of Commits: min 200
+- Number of Stars: min 100
+- Last Commit Between: 29/11/2025 - 29/11/2026
+- Created Between: empty
+- Exclude Forks: ticked
+- All other fields empty; sorting Name, Ascending (default)
+
+Results per language (count shown by SEART):
+- Python: 18,087
+- JavaScript: 7,196 (SEART screen count = CSV rows)
+- TypeScript: 14,942 (SEART screen count = CSV rows)
+
+CSV files: seart_exports/
+Screenshots: seart_records/
+
+CSV check (29 Nov 2026): Python 18,087 rows (= SEART count); all rows meet
+commits >= 200, stars >= 100, last commit >= 29/11/2025, not forks; every row
+has a licence. SEART still lists archived repositories (Python 256,
+JavaScript 155, TypeScript 310); these are removed during the eligibility check.
+Total frame: 40,225 repositories.
+
+Shuffle (29 Nov 2026, 13:19, Python 3.11.8; script scripts/shuffle_repositories.py):
+- The three exports were combined (0 duplicates; 40,225 repositories) and
+  ordered by SHA-256("20261129:" + owner/name in lower case), seed 20261129.
+  This order is reproducible on any computer and Python version (verified
+  identical on Python 3.9.6 and 3.11.8).
+- Input checksums (SHA-256):
+  python      3ec93a11387dbfac1c1ab4aaedd0d1958f765f823a62055f27771b193153bfd5
+  javascript  3088c648a67087e428ac57968cb843af291a86d9cd7a72f359d0bc05b64e0b31
+  typescript  220c1743b6cda47ac0153143ec0d2512ed08d7e9827dbdeaaedc6554b7a3b503
+- Output shuffled_frame.csv, SHA-256
+  94ba8688644a819aca0ba0ef2b3ae689146e5ae626bb878cca50c5740b8ad558
+- Details: shuffle_log.txt
+
+Eligibility check (29 Nov 2026, 18:43-18:46 UTC; script scripts/check_eligibility.py;
+criteria in "Eligibility Checklist.md"; SPDX licence list 4103e93, 154 OSI licences):
+- Checked in shuffled order: ranks 1-369.
+- Included: 220 = 200 study (ranks 1-336) + 20 development (ranks 337-369);
+  6 renamed since the export (current names used).
+- Excluded: 149 - no code block 53; licence not identified by GitHub
+  (NOASSERTION) 38; README not in English 22; README not Markdown 15;
+  archived 11; main language changed 6; not available 2; fork 1;
+  README not in root 1.
+- Study set by language: Python 79, TypeScript 81, JavaScript 40.
+- Study set by licence: MIT 108, Apache-2.0 39, AGPL-3.0 19, GPL-3.0 14,
+  BSD-3-Clause 10, BSD-2-Clause 4, ISC 3, MIT-0 1, MPL-2.0 1, GPL-2.0 1.
+- Verified: 220 unique repositories, none NOASSERTION, same decisions as an
+  independent test run. Files: final_sample.csv, eligibility_results.csv,
+  eligibility_log.txt, cache/.
+
+Estimated size of the eligible population:
+- Because repositories were screened in random order, the share found eligible
+  estimates the share of the whole frame that is eligible: 220 of 369 screened
+  repositories (59.6%; 95% Wilson interval 54.5%-64.5%).
+- Applied to the frame of 40,225 repositories: about 23,980 eligible
+  repositories (95% interval 21,940-25,950).
+
+Sample lists (30 November 2026; script scripts/build_master_list.py):
+- master_list.csv: all 40,225 repositories of the frame with the stage each reached
+  (369 screened: 220 eligible, 149 ineligible; 39,856 not screened).
+- study_set.csv (200 repositories) and development_set.csv (20 repositories),
+  each with the cloned snapshot commit; consistent with the study database.

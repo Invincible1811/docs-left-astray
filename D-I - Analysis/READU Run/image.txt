@@ -1,0 +1,3 @@
+ghcr.io/doehyunbaek/readu@sha256:bb887064e132192b6e95f8f50ffbe6c3f67feac86c28828b3374ce2efd1a12e7
+model deepseek/deepseek-flash
+started 2026-12-19T23:40:53+00:00

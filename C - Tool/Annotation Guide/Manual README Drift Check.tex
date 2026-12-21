@@ -1,0 +1,71 @@
+\documentclass[10.5pt]{article}
+\usepackage[a4paper,margin=2.1cm,top=1.9cm,bottom=1.9cm]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\definecolor{head}{RGB}{52,72,110}
+\setlength{\parindent}{0pt}
+\pagestyle{plain}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcommand{\lbl}[1]{\textit{#1}}
+
+\begin{document}
+
+{\Large\color{head}\textbf{Manual README Drift Check}}\\[2pt]
+{\small Final annotation algorithm}\\[-6pt]
+\rule{\linewidth}{0.6pt}
+
+\vspace{2pt}
+Each row of the labelling sheet is one warning: a README instruction that the detector says became wrong at the breaking commit $c$. The annotator decides whether it really did. Duplicate mentions of the same instruction take the label of their row.
+
+\begin{enumerate}[leftmargin=1.4em,label=\textbf{\arabic*.}]
+
+\item \textbf{Read the warning.} Note the instruction, its claim type, its README section and the evidence message. Open the breaking commit and the README just before it ($c^{-1}$) and at it ($c$): \texttt{git show $c$\^{}:README.md}, \texttt{git show $c$ -{}-stat}.
+
+\item \textbf{Confirm that the line is an instruction.} It must be something the reader is told to run, use, open or set in this repository. It is \emph{not} an instruction when it is a historical mention (``was called'', ``renamed from'', ``moved'', ``deprecated'', changelog text); an example or placeholder (\texttt{my-app/}, \texttt{<path>}, \texttt{YOURPATH}); a file the user creates or that installing or building generates; something outside the repository; or text the parser split wrongly. If it is not an instruction, the label is \lbl{False alarm}.
+
+\textbf{Generated files.} A file that the project creates on the user's machine is not a missing file, even when $c$ deletes the repository's own copy. Before labelling a deleted file as drift, check whether the README says that a command creates it (for example, ``files created by \texttt{init}''), and whether the source code at $c$ still writes it: \texttt{git grep -n -F "<file>" $c$}. If the code still writes it, the label is \lbl{False alarm}, FA3. If the code no longer writes it and the README still promises it, continue with step 3.
+
+\item \textbf{Verify the break.} Check the evidence at $c^{-1}$ and at $c$ with the check for its claim type:
+
+\vspace{3pt}
+{\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Claim type} & \textbf{The instruction holds when} \\
+\midrule
+1 install/build & the script or target exists (\texttt{package.json}, \texttt{Makefile}, \texttt{pyproject.toml}, \ldots) \\
+2 command-line usage & the script exists and the option is defined by its argument parser \\
+3 code name & the name is defined in the project's code (not a language built-in) \\
+4 path & the file or folder exists, case-sensitively: \texttt{git ls-tree $c$ -{}- <path>} \\
+5 version & the requirement matches the package metadata (\texttt{engines}, \texttt{requires-python}, \ldots) \\
+6 environment variable & the code reads it or \texttt{.env.example} lists it: \texttt{git grep <NAME> $c$} \\
+7 internal link & the target file or heading exists \\
+\bottomrule
+\end{tabularx}}
+\vspace{2pt}
+
+The break is confirmed when the instruction holds at $c^{-1}$, fails at $c$, and $c$ changed the evidence. If the evidence still exists where the instruction points (the check missed it), the label is \lbl{False alarm}.
+
+\item \textbf{Take the reader's view.} A reader following the README right after $c$ would see the step fail or be misled. If the same commit corrected the README so that the line is no longer misleading, the label is \lbl{False alarm}.
+
+\item \textbf{Check the end.} Open the fixing commit, or the latest commit if the warning is still open, and confirm how it ended (instruction valid again, README edited, line removed). A wrong end does not change the label; record it in the notes.
+
+\item \textbf{Assign the label.}
+\begin{itemize}[leftmargin=1.2em]
+\item \lbl{True drift:} the line was a valid instruction at $c^{-1}$, became wrong at $c$ because of the change in $c$, and a reader following it would fail or be misled.
+\item \lbl{False alarm:} the README was not wrong at $c$ (steps 2--4).
+\item \lbl{Undetermined:} the repository does not settle it (unclear meaning, depends on an outside system). Resolved by discussion.
+\end{itemize}
+
+\item \textbf{Record the cause and notes.} \textbf{Cause} for true drift: \lbl{removed}, \lbl{renamed or moved}, or \lbl{changed} (option, signature, version). For a false alarm, the pattern: \textbf{FA1} historical mention, \textbf{FA2} example or placeholder, \textbf{FA3} generated or user-created file, \textbf{FA4} outside the repository, \textbf{FA5} evidence still exists, \textbf{FA6} parsing error, \textbf{FA7} other (describe). \textbf{Notes}: one sentence with the reason and the files, lines and commits checked.
+
+\end{enumerate}
+
+\textbf{Rules.} Each annotator labels alone and does not look at the other annotator's column. On the development set, a false-alarm pattern seen in two or more warnings becomes a candidate filter before the tool is locked. On the study set, the tool is not changed; both annotators label the same claims blind, and agreement is measured with Cohen's kappa (at least 0.61) before disagreements are discussed.
+
+\end{document}
