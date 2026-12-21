@@ -15,7 +15,6 @@ The package follows one rule: **it publishes references, never README text**. Th
 | Hand-check labels and repair marks of both researchers, without text | The studies cited in the report (copyrighted; see the report's reference list) |
 | All analysis scripts, the figure script and the seven figures | |
 
-No Excel files are included; all tables are plain CSV (UTF-8).
 
 ## Folder structure
 
