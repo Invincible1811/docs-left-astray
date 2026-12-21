@@ -105,6 +105,10 @@ This clones the repository, runs the detector, asks the LLM judge three times ab
 
 Each analysis folder also has a Markdown file with the full results (`RQ1 RQ2 Results.md`, `RQ3 Results.md`, `READU Results.md`, `Judge Results.md`, `RQ4 Results.md`, `Ablation Results.md`).
 
+## Supplementary analysis: ASTRAY on the DOCER dataset
+
+`D-I - Analysis/DOCER Dataset Sample/` runs ASTRAY on the dataset published with DOCER (Tan et al., 2024; DOCER v1.0.0, https://doi.org/10.5281/zenodo.7384588, MIT licence). Download and unzip that release into `References/DOCER dataset/`; only the project lists, status files and `report/*/outdated/` reports are used. `References/DOCER dataset/readme_findings_projects.csv` lists the 62 projects with DOCER findings in the root README and the 16 Python, JavaScript and TypeScript projects run. `run_sample.py` checks each project at the commit DOCER analysed with the locked tool (no LLM); `compare.py` writes `findings.csv`, `astray_open_drift.csv` and `Comparison Results.md`. The per-project reports are not included because they quote README text. The write-up is `J - Write-up/Docs Left Astray - ASTRAY on the DOCER Dataset.pdf`; its results are automatic and not yet hand-labelled.
+
 ## Licence
 
 - **Code** (all `.py` and `.sh` files, the ASTRAY tool and its prompts): MIT License, see [LICENSE](LICENSE).

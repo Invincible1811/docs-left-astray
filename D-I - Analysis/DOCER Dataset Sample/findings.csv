@@ -1,0 +1,19 @@
+project,element,claim_types,verdict
+google/clicktrackers-panel,AppEngine,,not extracted as an instruction
+google/embedding-tests,eval_data,environment variables,"extracted, invalid"
+google/model_search,"Block(object, metaclass=abc.ABCMeta)",,not extracted as an instruction
+google/model_search,"__init__(self, kernel_size=2)",,not extracted as an instruction
+google/model_search,"get_input_fn(self, hparams, mode, batch_size: int)",,not extracted as an instruction
+google/pytruth,AssertThat(e),code names,"extracted, valid"
+google/pack-n-play,console.log(result),,not extracted as an instruction
+google/pack-n-play,makeHttpRequestData,code names,"extracted, invalid"
+google/pack-n-play,"makeHttpRequestData({}, {}, 5)",,not extracted as an instruction
+google/hypebot,apixu_key,,not extracted as an instruction
+google/stijl,watchify,,not extracted as an instruction
+google/ads-api-report-fetcher,google_ads_queries,,not extracted as an instruction
+google/ads-api-report-fetcher,macro.,,not extracted as an instruction
+graphql/graphql-js,.mjs,,not extracted as an instruction
+google/gnxi,$GOPATH,environment variables,"extracted, invalid"
+google/assetMG,ValueError,,not extracted as an instruction
+google/turbinia,LOG_FILE,,not extracted as an instruction
+hoppscotch/hoppscotch,RAW,,not extracted as an instruction
