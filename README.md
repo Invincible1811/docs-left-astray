@@ -59,7 +59,7 @@ requirements.txt       Python packages and versions
 python verify_results.py
 ```
 
-This recomputes, from the text-free CSV files, the agreement of the two researchers on the 150 hand-checked items (Cohen's kappa 1.00 for the drift label, 0.91 for the cause), the weighted precision, recall and F1 of ASTRAY (0.89, 0.70, 0.78) and DOCER (0.12, 0.38, 0.19), the agreement on the 77 marked repairs (kappa 0.58), and the correct repairs out of 31 per model and prompt after discussion (DeepSeek V4.1 Flash 27 and 14, DeepSeek V4 Pro 27 and 15, Qwen2.5-Coder-7B 21 and 16).
+This recomputes, from the text-free CSV files, the agreement of the two researchers on the 150 hand-checked items (Cohen's kappa 0.82 for the drift label, 0.91 for the cause), the weighted precision, recall and F1 of ASTRAY (0.89, 0.70, 0.78) and DOCER (0.12, 0.38, 0.19), the agreement on the 77 marked repairs (kappa 0.58), and the correct repairs out of 31 per model and prompt after discussion (DeepSeek V4.1 Flash 27 and 14, DeepSeek V4 Pro 27 and 15, Qwen2.5-Coder-7B 21 and 16).
 
 ### 2. Redraw the figures
 
