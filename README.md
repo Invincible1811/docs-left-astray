@@ -105,3 +105,11 @@ This clones the repository, runs the detector, asks the LLM judge three times ab
 | `D-I - Analysis/RQ4 Repair/Repairs - Answers (text-free).csv` | The 186 model answers: model, prompt, action and cost |
 
 Each analysis folder also has a Markdown file with the full results (`RQ1 RQ2 Results.md`, `RQ3 Results.md`, `READU Results.md`, `Judge Results.md`, `RQ4 Results.md`, `Ablation Results.md`).
+
+## Licence
+
+- **Code** (all `.py` and `.sh` files, the ASTRAY tool and its prompts): MIT License, see [LICENSE](LICENSE).
+- **Data, figures and documents** produced by this study (CSV and Markdown results, figures, report and slides): [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+- **Third-party material** keeps the terms of its source: the SEART GitHub Search exports and the repository metadata taken from GitHub, and the open-source projects named in the data, which remain under their own licences.
+
+When using this package, please cite the final report: *Docs Left Astray: Detecting and Repairing Documentation Drift in GitHub README Files* (2026), https://github.com/Invincible1811/docs-left-astray.
